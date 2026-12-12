@@ -4,6 +4,7 @@
   "figmaFile": "https://www.figma.com/design/dVKm2v7y5mG1urRCfkYXf4/",
   "tokens": "tokens.css",
   "fullTokenExport": "figma-tokens-2026-12-10.json",
+  "componentStateTokenExport": "component-state-tokens-2026-12-12.json",
   "components": [
     {
       "id": "button",
@@ -25,7 +26,17 @@
         "disable": "Недоступна через HTML disabled; приглушённые фон и текст."
       },
       "selectors": [".ds-button"],
-      "tokenRefs": ["--color-accent-500", "--color-brand-400", "--color-brand-700", "--color-background-secondary", "--color-background-disabled", "--color-text-disabled", "--color-border-accent", "--font-weight-medium", "--typography-button-s-size", "--typography-button-s-height", "--radius-12"]
+      "tokenRefs": ["--color-button-filled-default", "--color-button-filled-hover", "--color-button-filled-focus", "--color-button-filled-active", "--color-background-brand", "--color-accent-500", "--color-background-secondary", "--color-background-disabled", "--color-text-disabled", "--font-weight-medium", "--typography-button-s-size", "--typography-button-s-height", "--radius-12"]
+    },
+    {
+      "id": "backdrop",
+      "name": "backdrop",
+      "figma": { "componentSet": "87600:520", "platforms": ["1920", "1366", "768", "375"] },
+      "markup": "components/backdrop.html",
+      "styles": "components/backdrop.css",
+      "states": { "default": "Единый полупрозрачный фон для модальных окон." },
+      "selectors": [".ds-backdrop"],
+      "tokenRefs": ["--color-backdrop"]
     },
     {
       "id": "auth-field",

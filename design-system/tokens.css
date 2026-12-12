@@ -21,6 +21,11 @@
   --color-background-primary: #f5f6fa;
   --color-background-secondary: #f0f6fe;
   --color-background-brand: #1c5fa6;
+  --color-button-filled-default: var(--color-background-brand); /* button 2400:1825 */
+  --color-button-filled-hover: var(--color-accent-500); /* button 2400:1834 */
+  --color-button-filled-focus: var(--color-accent-500); /* button 2400:1843 */
+  --color-button-filled-active: var(--color-background-brand); /* button 2400:1855 */
+  --color-backdrop: #1f222680; /* alpha/alpha-black-50; user correction 2026-12-12 */
   --color-border-tertiary: #c1c8d4;
 
   --space-4: 4px;

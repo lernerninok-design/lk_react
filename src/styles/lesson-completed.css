@@ -1,0 +1,103 @@
+html,body{min-width:0}
+.lesson-page{width:100%;max-width:1440px;min-height:100vh;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--color-white);color:var(--color-text-primary);font-family:var(--font-family-base)}
+.lesson-page[data-menu-state="hidden"]{max-width:none;grid-template-columns:60px minmax(0,1fr)}
+.lesson-page__column{min-width:0}
+.lesson-page .topbar{width:100%;margin-left:0;padding:12px 48px 12px 32px}
+
+/* Figma course menu: type4 / close / hidden, composed of sidebar-button variants. */
+.lesson-menu{padding:16px;background:var(--color-white);min-width:0}
+.lesson-menu[data-menu-state="hidden"]{padding:16px 8px}
+.lesson-menu__brand{height:36px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.lesson-menu[data-menu-state="hidden"] .lesson-menu__brand{height:68px;flex-direction:column;gap:12px;justify-content:flex-start}
+.lesson-menu__logo{display:block;width:156.6px;height:36px}
+.lesson-menu[data-menu-state="hidden"] .lesson-menu__logo{width:43px}
+.lesson-menu__collapse{width:20px;height:20px;padding:0;border:0;border-radius:4px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.lesson-menu__collapse img{display:block;width:20px;height:20px}
+.lesson-menu__collapse:hover{background:var(--sidebar-hover-bg)}
+.lesson-menu__collapse:active{background:var(--sidebar-active-bg)}
+.lesson-menu__collapse:focus-visible,.lesson-course-item:focus-visible,.lesson-icon-button:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
+.lesson-menu__course{font:500 14px/18px var(--font-family-base);margin-bottom:12px}
+.lesson-menu__label{font:400 12px/17px var(--font-family-base);margin-bottom:32px}
+.lesson-menu__nav{display:flex;flex-direction:column;gap:4px}
+.lesson-course-item{width:208px;height:34px;padding:8px 12px;border:0;border-radius:var(--radius-12);background:transparent;display:flex;align-items:center;gap:8px;color:var(--sidebar-text);font:500 14px/19px var(--font-family-base);text-align:left;white-space:nowrap;cursor:pointer;transition:background-color .14s ease}
+.lesson-course-item:hover{background:var(--sidebar-hover-bg)}
+.lesson-course-item:active{background:var(--sidebar-pressed-bg)}
+.lesson-course-item[data-selected="true"]{background:var(--sidebar-active-bg)}
+.lesson-course-item__icon,.lesson-course-item__chevron{display:block;width:16px;height:16px;flex:none}
+.lesson-course-item__label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-menu__topics{padding:0 0 16px;display:flex;flex-direction:column}
+.lesson-course-item--secondary{color:var(--sidebar-submenu-text);font-weight:var(--font-weight-regular)}
+.lesson-course-item--secondary:hover{font-weight:var(--typography-body-s-medium-weight)}
+.lesson-course-item--secondary .lesson-course-item__icon{visibility:hidden}
+.lesson-course-item--secondary[data-selected="true"]{color:var(--sidebar-text);font-weight:var(--typography-body-s-medium-weight)}
+
+/* Figma breadcrumbs item: caption M and 16 px chevron. */
+.lesson-main{margin:0 24px 0 0;padding:16px 40px 40px;border-radius:16px;background:var(--color-background-primary);min-height:1592px}
+.lesson-breadcrumbs{height:32px;overflow:hidden;color:var(--color-text-additional);font:400 12px/17px var(--font-family-base)}
+.lesson-breadcrumbs ol{margin:0;padding:0;display:flex;align-items:center;list-style:none;white-space:nowrap}
+.lesson-breadcrumbs__item{display:flex;align-items:center;gap:4px;flex:none}
+.lesson-breadcrumbs__item img{width:16px;height:16px;margin-right:4px}
+.lesson-breadcrumbs__item a{color:inherit;text-decoration:none}
+.lesson-breadcrumbs__item a:hover{color:var(--color-text-secondary);text-decoration:underline}
+.lesson-breadcrumbs__item [aria-current="page"]{color:var(--color-text-primary)}
+
+/* Figma course step: active / disabled, line=true / false. */
+.lesson-steps{height:auto;margin:64px 0 24px;padding:0;display:flex;align-items:center;justify-content:center;list-style:none;gap:4px}
+.lesson-steps__item{display:flex;align-items:center;gap:2px;white-space:nowrap;color:var(--color-text-primary);font:400 12px/17px var(--font-family-base)}
+.lesson-steps__marker{width:32px;height:32px;padding:4px;display:grid;place-items:center;flex:none}
+.lesson-steps__marker-fill{width:24px;height:24px;padding:4px;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--color-white)}
+.lesson-steps__item[data-state="active"] .lesson-steps__marker-fill{background:var(--color-accent-500)}
+.lesson-steps__marker-fill img{width:12px;height:12px;display:block}
+.lesson-steps__line{width:20px;height:1px;margin-left:2px;background:var(--color-border-tertiary);flex:none}
+
+.lesson-article{min-height:1400px;border-radius:16px;background:var(--color-white);padding:40px 24px}
+.lesson-article__inner{max-width:700px;margin:0 auto}
+.lesson-article__header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:40px}
+.lesson-article__header h1{max-width:505px;margin:0 0 6px;font-size:18px;font-weight:500;line-height:26px}
+.lesson-article__header p{margin:0;color:var(--color-text-secondary);font-size:12px;line-height:17px}
+.lesson-article__time{display:flex;align-items:center;gap:8px}
+.lesson-time-dot{width:12px;height:12px;padding:4px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.lesson-time-dot::after{content:"";width:4px;height:4px;display:block;border-radius:50%;background:var(--color-border-tertiary)}
+.lesson-article__tools{display:flex;gap:4px}
+.lesson-icon-button{width:28px;height:28px;padding:6px;border:0;border-radius:var(--radius-8);background:var(--color-background-secondary);display:grid;place-items:center;cursor:pointer}
+.lesson-icon-button__icon{width:16px;height:16px;display:block;background:var(--color-accent-500);mask-position:center;mask-repeat:no-repeat;mask-size:16px 16px}
+.lesson-icon-button__icon--check{mask-image:url('/assets/lesson/check-16.svg')}
+.lesson-icon-button__icon--bookmark{mask-image:url('/assets/lesson/bookmark-16.svg')}
+.lesson-icon-button__icon--like{mask-image:url('/assets/lesson/like-16.svg')}
+.lesson-icon-button__icon--dislike{mask-image:url('/assets/lesson/dislike-16.svg')}
+.lesson-icon-button:disabled{background:var(--color-background-disabled);cursor:default}
+.lesson-icon-button:disabled .lesson-icon-button__icon{background:var(--color-text-disabled)}
+.lesson-icon-button:hover:not(:disabled){background:var(--color-brand-400)}
+.lesson-icon-button:active:not(:disabled),.lesson-icon-button[aria-pressed="true"]{background:var(--color-accent-500)}
+.lesson-icon-button:hover:not(:disabled) .lesson-icon-button__icon,.lesson-icon-button:active:not(:disabled) .lesson-icon-button__icon,.lesson-icon-button[aria-pressed="true"] .lesson-icon-button__icon{background:var(--color-white)}
+.lesson-article__body section+section{margin-top:32px}
+.lesson-article__body h2{margin:0 0 16px;font-size:16px;font-weight:500;line-height:20px}
+.lesson-article__body p{margin:0 0 18px;font-size:14px;font-weight:400;line-height:19px}
+.lesson-article__body p:last-child{margin-bottom:0}
+.lesson-article__footer{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lesson-rating{display:flex;align-items:center;gap:16px;font:500 16px/20px var(--font-family-base);white-space:nowrap}
+.lesson-rating__actions{display:flex;align-items:center;gap:8px}
+.lesson-page__copyright{padding:16px 0 32px;text-align:center;color:var(--color-text-additional);font-size:10px;line-height:14px}
+
+/* Test introduction dialog: Figma 516 px dialog over the shared DS backdrop. */
+.test-dialog-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}
+.test-dialog{position:relative;width:516px;max-width:100%;max-height:calc(100vh - 48px);overflow-y:auto;padding:32px;border-radius:var(--radius-16);background:var(--color-white);color:var(--color-text-primary);display:flex;flex-direction:column;gap:40px;outline:none}
+.test-dialog__close{position:absolute;top:16px;right:16px;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--color-text-additional);display:grid;place-items:center;cursor:pointer}
+.test-dialog__close-art{width:24px;height:24px;display:block;background:currentColor;mask:url('/assets/lesson/test-close-24.svg') center / 24px 24px no-repeat}
+.test-dialog__close:hover{color:var(--color-text-primary)}
+.test-dialog__close:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px;border-radius:4px}
+.test-dialog__header{display:flex;flex-direction:column;gap:12px;text-align:center}
+.test-dialog__header h2{margin:0;font:500 18px/24px var(--font-family-base)}
+.test-dialog__header p{margin:0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
+.test-dialog__details{display:flex;flex-direction:column;gap:24px}
+.test-dialog__row{display:flex;align-items:flex-start;gap:16px}
+.test-dialog__icon{width:40px;height:40px;flex:none;border-radius:var(--radius-12);background:var(--color-background-secondary);color:var(--color-accent-500);display:grid;place-items:center}
+.test-dialog__icon-art{width:20px;height:20px;display:block;background:currentColor;mask-position:center;mask-repeat:no-repeat;mask-size:20px 20px}
+.test-dialog__icon-art--question{mask-image:url('/assets/lesson/test-question-20.svg')}
+.test-dialog__icon-art--pen{mask-image:url('/assets/lesson/test-pen-20.svg')}
+.test-dialog__icon-art--clock{mask-image:url('/assets/lesson/test-clock-20.svg')}
+.test-dialog__icon-art--like{mask-image:url('/assets/lesson/test-like-20.svg')}
+.test-dialog__copy{min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.test-dialog__copy h3{margin:0;font:500 14px/20px var(--font-family-base)}
+.test-dialog__copy p{margin:0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
+.test-dialog__footer{display:flex;justify-content:center}

@@ -1,0 +1,18 @@
+{
+  "source": "https://www.figma.com/design/dVKm2v7y5mG1urRCfkYXf4/?node-id=2008-1191",
+  "checkedAt": "2026-12-12",
+  "button": {
+    "componentSet": "2399:7355",
+    "sizeM": { "height": "44px", "textSize": "14px", "lineHeight": "18px", "weight": 500 },
+    "filled": {
+      "default": { "node": "2400:1825", "background": "#1c5fa6" },
+      "hover": { "node": "2400:1834", "background": "#3b82f6" },
+      "focus": { "node": "2400:1843", "background": "#3b82f6" },
+      "active": { "node": "2400:1855", "background": "#1c5fa6" },
+      "disable": { "node": "2400:1864", "background": "#f5f6fa", "text": "#c4c9d2" }
+    },
+    "outline": { "default": "#1c5fa6", "hover": "#3b82f6", "focus": "#3b82f6", "active": "#1c5fa6" },
+    "ghost": { "defaultText": "#1c5fa6", "hoverText": "#3b82f6", "hoverBackground": "#f0f6fe", "focusText": "#3b82f6", "activeText": "#1c5fa6" }
+  },
+  "backdrop": { "componentSet": "87600:520", "variable": "alpha/alpha-black-50", "color": "#1f222680", "source": "user correction 2026-12-12" }
+}

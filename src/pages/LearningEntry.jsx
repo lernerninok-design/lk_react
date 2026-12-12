@@ -1,7 +1,7 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
-import { Bonus, Button } from '../components/DesignSystem';
+import { Backdrop, Bonus, Button } from '../components/DesignSystem';
 import Sidebar from '../components/Sidebar';
 import WebinarCard from '../components/WebinarCard';
 import ProgramCard from '../components/ProgramCard';
@@ -58,7 +58,7 @@ export default function LearningPage() {
                 </div>
               </div>
               <div className="course-card__actions">
-                <Button className="course-card__start">
+                <Button as="a" href="/features/main/lesson-completed.html" className="course-card__start">
                   {"Начать учиться"}
                 </Button>
                 <button className="course-card__passport" type="button">
@@ -160,8 +160,7 @@ export default function LearningPage() {
         </footer>
       </div>
       <div className="onboarding-layer" id="learning-onboarding" hidden={!onboarding}>
-        <div className="onboarding-backdrop" aria-hidden="true">
-        </div>
+        <Backdrop />
         <section className="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" aria-describedby="onboarding-description" tabIndex="-1">
           <div className="onboarding-illustration" role="img" aria-label="На странице «Моё обучение» подсвечена кнопка «Начать учиться»">
           </div>

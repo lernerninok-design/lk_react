@@ -1,3 +1,1 @@
-.ds-program-button{width:100%;height:44px;background:var(--color-background-brand)!important;color:var(--color-white);font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base)}
-.ds-program-button:hover,.ds-program-button:focus-visible{background:var(--color-brand-400)!important}
-.ds-program-button:active{background:var(--color-background-brand)!important}
+.ds-program-button{width:100%;height:44px}

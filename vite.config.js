@@ -13,6 +13,7 @@ export default defineConfig({
         login: resolve(import.meta.dirname, 'features/main/index.html'),
         entry: resolve(import.meta.dirname, 'features/main/learning-entry.html'),
         continue: resolve(import.meta.dirname, 'features/main/learning-continue.html'),
+        lesson: resolve(import.meta.dirname, 'features/main/lesson-completed.html'),
         root: resolve(import.meta.dirname, 'index.html'),
       },
     },

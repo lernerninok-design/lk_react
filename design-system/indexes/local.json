@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "purpose": "Индекс фактического локального кэша; пересобирать после каждой синхронизации.",
   "sourceOfTruth": "design-system/components.json и design-system/tokens.css",
-  "lastCheckedAgainstFilesAt": "2026-12-11",
-  "componentCount": 15,
-  "tokenCount": 70,
+  "lastCheckedAgainstFilesAt": "2026-12-12",
+  "componentCount": 16,
+  "tokenCount": 75,
   "componentsById": {
     "auth-button": {
       "name": "Основная кнопка входа",
@@ -121,6 +121,31 @@
       ],
       "source": "design-system/components.json"
     },
+    "backdrop": {
+      "name": "backdrop",
+      "markup": "components/backdrop.html",
+      "styles": "components/backdrop.css",
+      "figma": {
+        "componentSet": "87600:520",
+        "platforms": [
+          "1920",
+          "1366",
+          "768",
+          "375"
+        ]
+      },
+      "selectors": [
+        ".ds-backdrop"
+      ],
+      "tokenRefs": [
+        "--color-backdrop"
+      ],
+      "dependencies": [],
+      "states": [
+        "default"
+      ],
+      "source": "design-system/components.json"
+    },
     "bonus": {
       "name": "bonus",
       "markup": "components/bonus.html",
@@ -193,18 +218,21 @@
         ".ds-button"
       ],
       "tokenRefs": [
+        "--color-button-filled-default",
+        "--color-button-filled-hover",
+        "--color-button-filled-focus",
+        "--color-button-filled-active",
+        "--color-background-brand",
         "--color-accent-500",
-        "--color-brand-400",
-        "--color-brand-700",
         "--color-background-secondary",
         "--color-background-disabled",
         "--color-text-disabled",
-        "--color-border-accent",
         "--font-weight-medium",
         "--typography-button-s-size",
         "--typography-button-s-height",
         "--radius-12"
       ],
+      "dependencies": [],
       "states": [
         "default",
         "hover",
@@ -561,6 +589,10 @@
       "value": "#3b82f6",
       "source": "design-system/tokens.css"
     },
+    "--color-backdrop": {
+      "value": "#1f222680",
+      "source": "design-system/tokens.css"
+    },
     "--color-background-brand": {
       "value": "#1c5fa6",
       "source": "design-system/tokens.css"
@@ -595,6 +627,22 @@
     },
     "--color-brand-700": {
       "value": "#1c5fa6",
+      "source": "design-system/tokens.css"
+    },
+    "--color-button-filled-active": {
+      "value": "var(--color-background-brand)",
+      "source": "design-system/tokens.css"
+    },
+    "--color-button-filled-default": {
+      "value": "var(--color-background-brand)",
+      "source": "design-system/tokens.css"
+    },
+    "--color-button-filled-focus": {
+      "value": "var(--color-accent-500)",
+      "source": "design-system/tokens.css"
+    },
+    "--color-button-filled-hover": {
+      "value": "var(--color-accent-500)",
       "source": "design-system/tokens.css"
     },
     "--color-error-bg": {

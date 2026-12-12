@@ -1,8 +1,15 @@
 import React from 'react';
+import '../../design-system/tokens.css';
+import '../../design-system/components/button.css';
+import '../../design-system/components/backdrop.css';
 
 // React counterparts of the existing design-system button, chip and bonus markup.
 export function Button({ as: Element = 'button', size = 's', variant = 'filled', className = '', children, ...props }) {
   return <Element className={`ds-button${className ? ` ${className}` : ''}`} data-size={size} data-style={variant} {...(Element === 'button' ? { type: 'button' } : {})} {...props}>{children}</Element>;
+}
+
+export function Backdrop({ className = '', ...props }) {
+  return <div className={`ds-backdrop${className ? ` ${className}` : ''}`} aria-hidden="true" {...props} />;
 }
 
 export function EventChip({ icon, children }) {
