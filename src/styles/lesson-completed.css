@@ -1,7 +1,7 @@
 html,body{min-width:0}
 .lesson-page{width:100%;max-width:1440px;min-height:100vh;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);background:var(--color-white);color:var(--color-text-primary);font-family:var(--font-family-base)}
 .lesson-page[data-menu-state="hidden"]{max-width:none;grid-template-columns:60px minmax(0,1fr)}
-.lesson-page__column{min-width:0}
+.lesson-page__column{min-width:0;display:flex;flex-direction:column}
 .lesson-page .topbar{width:100%;margin-left:0;padding:12px 48px 12px 32px}
 
 /* Figma course menu: type4 / close / hidden, composed of sidebar-button variants. */
@@ -32,7 +32,7 @@ html,body{min-width:0}
 .lesson-course-item--secondary[data-selected="true"]{color:var(--sidebar-text);font-weight:var(--typography-body-s-medium-weight)}
 
 /* Figma breadcrumbs item: caption M and 16 px chevron. */
-.lesson-main{margin:0 24px 0 0;padding:16px 40px 40px;border-radius:16px;background:var(--color-background-primary);min-height:1592px}
+.lesson-main{flex:1;margin:0 24px 0 0;padding:16px 40px 40px;border-radius:16px;background:var(--color-background-primary);min-height:1592px}
 .lesson-breadcrumbs{height:32px;overflow:hidden;color:var(--color-text-additional);font:400 12px/17px var(--font-family-base)}
 .lesson-breadcrumbs ol{margin:0;padding:0;display:flex;align-items:center;list-style:none;white-space:nowrap}
 .lesson-breadcrumbs__item{display:flex;align-items:center;gap:4px;flex:none}
@@ -79,7 +79,7 @@ html,body{min-width:0}
 .lesson-article__footer{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .lesson-rating{display:flex;align-items:center;gap:16px;font:500 16px/20px var(--font-family-base);white-space:nowrap}
 .lesson-rating__actions{display:flex;align-items:center;gap:8px}
-.lesson-page__copyright{padding:16px 0 32px;text-align:center;color:var(--color-text-additional);font-size:10px;line-height:14px}
+.lesson-page__copyright{flex:none;height:38px;padding:8px 0 16px;text-align:center;color:var(--color-text-additional);font-size:10px;line-height:14px}
 
 /* Test introduction dialog: Figma 516 px dialog over the shared DS backdrop. */
 .test-dialog-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}

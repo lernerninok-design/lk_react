@@ -75,4 +75,4 @@
     .consent-wrap { margin: 18px 0 var(--space-16) var(--space-4); }
     .auth-status:empty { display: none; }
     .auth-status { width: 344px; margin: 10px 0 0; color: var(--auth-muted); font-size: 10px; line-height: 13px; }
-    .footer { position: absolute; bottom: var(--space-24); width: 100%; text-align: center; color: var(--auth-footer); font-size: var(--font-size-10); line-height: 13px; }
+    .footer { position: absolute; bottom: 0; width: 100%; height: 38px; padding: 6px 0; box-sizing: border-box; text-align: center; color: var(--auth-footer); font-size: var(--font-size-10); line-height: 13px; }

@@ -1,6 +1,6 @@
 @import '../../design-system/tokens.css';
     *{box-sizing:border-box} html,body{margin:0;min-width:1366px} body{font-family:Montserrat,Arial,sans-serif;color:#202226;background:white;font-size:14px}
-    .canvas{--layout-sidebar-width:240px;width:100%;min-width:1366px;max-width:1440px;position:relative;margin:auto}
+    .canvas{--layout-sidebar-width:240px;width:100%;min-width:1366px;max-width:1440px;min-height:100vh;position:relative;margin:auto;display:flex;flex-direction:column}
     .topbar{height:64px;margin-left:256px;width:calc(100% - 256px);padding:12px 32px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .topbar__catalog.ds-button{height:36px;min-width:199px;padding:0 16px;border-radius:12px;font:500 14px/18px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer}
     .topbar__catalog svg,.topbar__icon-button img,.topbar__balance img{display:block;width:20px;height:20px;flex:none}
@@ -17,7 +17,7 @@
     .topbar__profile img{display:block;width:40px;height:40px;object-fit:cover}
     .topbar button:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
     .main-shell,.footer{margin-inline:var(--layout-sidebar-width) 8px}
-    .main-shell{border-radius:16px;background:#f5f6fa;padding:40px}
+    .main-shell{flex:1;border-radius:16px;background:#f5f6fa;padding:40px}
     .placeholder{border:1px dashed #dce2ec;border-radius:16px;color:#a0aabc;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
     .course-card{width:100%;max-width:1096px;min-height:296px;padding:8px;border-radius:16px;background:#fff;display:grid;grid-template-columns:minmax(0,543fr) minmax(0,513fr);gap:24px}
     .course-card__content{min-width:0;padding:16px 4px 16px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px}
@@ -110,7 +110,7 @@
 .ds-program-card__description{margin:0;color:var(--color-text-secondary);font:400 var(--typography-body-s-size)/var(--typography-body-s-height) var(--font-family-base)}
 .ds-program-card__details{margin-top:auto;display:flex;flex-direction:column;gap:16px}
 .ds-program-card__meta{display:flex;align-items:center;gap:8px;white-space:nowrap}
-    .footer{padding:8px 0;display:flex;align-items:center;justify-content:space-between}
+    .footer{flex:none;height:38px;padding:8px 0 16px;display:flex;align-items:center;justify-content:space-between}
     .footer__copyright{flex:1;margin:0;text-align:center;color:var(--color-text-additional);font:400 10px/14px var(--font-family-base)}
 
 .ds-sidebar{position:absolute;left:0;top:0;width:240px;height:1664px;padding:var(--space-16);background:var(--color-white);display:flex;flex-direction:column;align-items:flex-start;gap:120px;color:var(--sidebar-text);font-family:var(--font-family-base);z-index:2}
