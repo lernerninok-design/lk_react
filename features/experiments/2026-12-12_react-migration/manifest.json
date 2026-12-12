@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/index.html",
+      "page": "features/main/index.html",
+      "entry": "src/login.jsx",
+      "component": "src/pages/Login.jsx",
+      "style": "src/styles/index.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/learning-entry.html",
+      "page": "features/main/learning-entry.html",
+      "entry": "src/learning-entry.jsx",
+      "component": "src/pages/LearningEntry.jsx",
+      "style": "src/styles/learning-entry.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/learning-continue.html",
+      "page": "features/main/learning-continue.html",
+      "entry": "src/learning-continue.jsx",
+      "component": "src/pages/LearningContinue.jsx",
+      "style": "src/styles/learning-continue.css"
+    }
+  ],
+  "components": {
+    "button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
+    "auth-field": { "module": "src/components/AuthControls.jsx", "symbol": "EmailField" },
+    "auth-checkbox": { "module": "src/components/AuthControls.jsx", "symbol": "AuthCheckbox" },
+    "auth-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
+    "auth-link": { "module": "src/components/AuthControls.jsx", "symbol": "AuthLink" },
+    "sidebar-button": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
+    "mobile-app-promo": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
+    "sidebar-logo": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
+    "bonus": { "module": "src/components/DesignSystem.jsx", "symbol": "Bonus" },
+    "sidebar": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
+    "event-chip": { "module": "src/components/DesignSystem.jsx", "symbol": "EventChip" },
+    "event-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
+    "webinar-card": { "module": "src/components/WebinarCard.jsx", "symbol": "WebinarCard" },
+    "program-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
+    "program-card": { "module": "src/components/ProgramCard.jsx", "symbol": "ProgramCard" }
+  }
+}

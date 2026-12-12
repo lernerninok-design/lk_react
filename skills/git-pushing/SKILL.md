@@ -1,8 +1,9 @@
 ---
 name: git-pushing
 description: Final stage. Validate and show the saved local feature changes, then publish selected files to the approved GitHub branch. A local commit is used only when requested. Trigger when handoff.md exists and Step 12 is next.
-version: 0.2.0
-tags: [pipeline, stage-12, git, github]
+metadata:
+  version: 0.2.0
+  tags: [pipeline, stage-12, git, github]
 ---
 
 ### Workflow
@@ -24,6 +25,13 @@ tags: [pipeline, stage-12, git, github]
    the UX editor gate and final frontend audit to pass. Show the diff summary and
    ask for explicit approval to publish to the named branch. Ask
    separately before opening a PR unless the user already approved it.
+   For the React migration in `lk_react`, run
+   `python scripts/validate.py --react-migration` instead. It checks the three
+   React entries against their saved HTML sources, the component mapping and
+   CSS in the local design-system cache, the local `main` branch, the
+   `lernerninok-design/lk_react` origin, plus the Vite build. The React
+   repository is the confirmed publication target for this migration. This mode does
+   not certify interactive behavior or pixel accuracy; review those in browser.
 5. After approval, use the GitHub plugin by default, or local Git when the
    user explicitly requested a local commit and push, to commit only selected
    files to the confirmed target according to [publication policy](../../knowledge/publication.md). Check the branch

@@ -43,21 +43,38 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--feature", help="Dated experiment folder.")
     parser.add_argument("--page", help="Exact HTML path relative to the project root.")
+    parser.add_argument("--react-migration", action="store_true",
+                        help="Check the React migration manifest, source snapshots, DS cache and build.")
     parser.add_argument("--check-skill", action="store_true",
                         help="Check skill files only, never the page.")
     parser.add_argument("--root", type=Path, default=REPO_ROOT)
     args = parser.parse_args()
     if args.check_skill:
-        if args.feature is not None or args.page is not None:
-            parser.error("--check-skill cannot be combined with --feature or --page")
+        if args.feature is not None or args.page is not None or args.react_migration:
+            parser.error("--check-skill cannot be combined with page or React validation")
         print("Scope: git-pushing skill files only; no page checked", flush=True)
+    elif args.react_migration:
+        if args.feature is not None or args.page is not None:
+            parser.error("--react-migration uses its manifest; omit --feature and --page")
+        print("Scope: React migration of all three active pages", flush=True)
     else:
         if not (args.feature and args.feature.strip() and args.page and args.page.strip()):
             parser.error("page validation requires both --feature and --page; use --check-skill for skill files only")
         print(f"Scope: git-pushing; feature={args.feature}; page={args.page}", flush=True)
 
     failures = check_self()
-    if not args.check_skill:
+    if args.react_migration:
+        root = args.root.resolve()
+        checked = subprocess.run(
+            [sys.executable, str(SKILL_ROOT / "scripts/validate_react.py"), "--root", str(root)],
+            capture_output=True, text=True, check=False,
+        )
+        if checked.returncode or "REACT-MIGRATION: OK" not in checked.stdout.splitlines():
+            failures.append("React migration gate blocked: " +
+                            (checked.stderr.strip() or checked.stdout.strip() or "no verdict").replace("\n", " | "))
+        else:
+            print("REACT-MIGRATION: OK")
+    elif not args.check_skill:
         root = args.root.resolve()
         gate = root / "skills/ux-editing/scripts/editor_gate.py"
         if not gate.is_file():
