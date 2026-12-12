@@ -1,0 +1,48 @@
+import React, { useState } from 'react';
+import Topbar from '../components/Topbar';
+import { Button } from '../components/DesignSystem';
+import { CourseMenu, Breadcrumbs, CourseSteps } from '../components/LessonDesignSystem';
+import '../styles/learning-entry.css';
+import '../styles/lesson-completed.css';
+import '../styles/test-result.css';
+
+const actions = [
+  { icon: 'bolt', title: 'Лучше, чем у 75% учеников по этому же курсу!', description: 'Мы начислим вам дополнительные бонусы и баллы', label: 'Проверить рейтинг' },
+  { icon: 'list', title: 'Разбор ответов', description: 'Посмотрите свои ответы с пояснениями к вопросам', label: 'Смотреть ответы' },
+  { icon: 'dialog', title: 'Задать вопрос преподавателю', description: 'При необходимости Вы можете прикрепить сообщение', label: 'Задать вопрос' },
+];
+
+function ActionIcon({ name }) {
+  return <span className="result-action__icon" aria-hidden="true"><span className={`result-action__art result-action__art--${name}`} /></span>;
+}
+
+function ResultAction({ icon, title, description, label }) {
+  return <div className="result-action">
+    <ActionIcon name={icon} />
+    <div className="result-action__copy"><h2>{title}</h2><p>{description}</p></div>
+    <Button className="result-action__link" size="s" variant="ghost" aria-disabled="true">{label}<span aria-hidden="true" className="result-action__chevron" /></Button>
+  </div>;
+}
+
+export default function TestResult() {
+  const [menuCollapsed, setMenuCollapsed] = useState(false);
+  return <div className="lesson-page result-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
+    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} />
+    <div className="lesson-page__column">
+      <Topbar balance={0} />
+      <main className="lesson-main result-main">
+        <Breadcrumbs />
+        <CourseSteps current="Оценка" />
+        <article className="lesson-article result-article">
+          <div className="result-article__inner">
+            <header className="result-header"><h1>Результаты тестирования</h1><span className="result-status"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>Тест пройден</span></header>
+            <section className="result-score" aria-label="Результат тестирования"><div className="result-score__summary"><h2>Ваш результат:</h2><p className="result-score__value"><strong>36</strong><span>из 40 баллов</span></p><p className="result-score__congratulations">🔥 Молодец! Вы справились с тестированием!</p></div><img className="result-score__medal" src="/assets/test-result-medal.png" width="215" height="234" alt="Голубая медаль с кубком" /></section>
+            <div className="result-actions">{actions.map(action => <ResultAction key={action.label} {...action} />)}</div>
+            <footer className="result-footer"><Button className="result-footer__retry" size="m" variant="ghost" aria-disabled="true">Повторить попытку (2)</Button><Button as="a" href="/features/main/learning-entry.html" className="result-footer__next" size="m">Следующая тема</Button></footer>
+          </div>
+        </article>
+      </main>
+      <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
+    </div>
+  </div>;
+}

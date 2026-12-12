@@ -15,6 +15,7 @@ export default defineConfig({
         continue: resolve(import.meta.dirname, 'features/main/learning-continue.html'),
         lesson: resolve(import.meta.dirname, 'features/main/lesson-completed.html'),
         test: resolve(import.meta.dirname, 'features/main/test-questions.html'),
+        testResult: resolve(import.meta.dirname, 'features/main/test-result.html'),
         root: resolve(import.meta.dirname, 'index.html'),
       },
     },

@@ -44,7 +44,7 @@ export default function TestQuestions() {
             <header className="test-article__header"><h1>Тема 1. Тестовые вопросы</h1><RemainingTime /></header>
             <div className="test-question-list">{questions.map((question, index) => <TestQuestion key={question.title} question={question} number={index + 1} />)}</div>
             <Pagination className="test-pagination" page={1} pages={2} />
-            <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = '/features/main/lesson-completed.html'; }}>Отменить</Button><Button size="m">Далее</Button></footer>
+            <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = '/features/main/lesson-completed.html'; }}>Отменить</Button><Button size="m" onClick={() => { window.location.href = '/features/main/test-result.html'; }}>Далее</Button></footer>
           </div>
         </article>
       </main>
