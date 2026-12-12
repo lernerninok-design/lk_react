@@ -47,7 +47,7 @@ function TestDetailIcon({ name }) {
   return <span className="test-dialog__icon" aria-hidden="true"><span className={`test-dialog__icon-art test-dialog__icon-art--${name}`} /></span>;
 }
 
-function TestIntroductionDialog({ onClose }) {
+function TestIntroductionDialog({ onClose, onStart }) {
   const dialogRef = useRef(null);
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -73,7 +73,7 @@ function TestIntroductionDialog({ onClose }) {
       <button className="test-dialog__close" type="button" aria-label="Закрыть" onClick={onClose}><span className="test-dialog__close-art" aria-hidden="true" /></button>
       <header className="test-dialog__header"><h2 id="test-dialog-title">Тема 1. Тестирование</h2><p id="test-dialog-description">После изучения материала Вам необходимо пройти тестирование, чтобы получить оценку</p></header>
       <div className="test-dialog__details">{testDetails.map(detail => <div className="test-dialog__row" key={detail.icon}><TestDetailIcon name={detail.icon} /><div className="test-dialog__copy"><h3>{detail.title}</h3>{detail.description && <p>{detail.description}</p>}</div></div>)}</div>
-      <div className="test-dialog__footer"><Button className="test-dialog__start" size="m">Начать тестирование</Button></div>
+      <div className="test-dialog__footer"><Button className="test-dialog__start" size="m" onClick={onStart}>Начать тестирование</Button></div>
     </section>
   </div>, document.body);
 }
@@ -99,6 +99,6 @@ export default function LessonCompleted() {
       </main>
       <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
     </div>
-    {testIntroductionOpen && <TestIntroductionDialog onClose={() => setTestIntroductionOpen(false)} />}
+    {testIntroductionOpen && <TestIntroductionDialog onClose={() => setTestIntroductionOpen(false)} onStart={() => { window.location.href = '/features/main/test-questions.html'; }} />}
   </div>;
 }

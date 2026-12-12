@@ -55,12 +55,13 @@ export function Breadcrumbs() {
 }
 
 function CourseStep({ label, state, line }) {
-  return <li className="lesson-steps__item" data-state={state}><span className="lesson-steps__marker"><span className="lesson-steps__marker-fill"><img src={asset(state === 'active' ? 'bolt-12' : 'lock-12')} width="12" height="12" alt="" /></span></span><span className="lesson-steps__text">{label}</span>{line && <span className="lesson-steps__line" aria-hidden="true" />}</li>;
+  return <li className="lesson-steps__item" data-state={state}><span className="lesson-steps__marker"><span className="lesson-steps__marker-fill">{state === 'done' ? <span className="lesson-steps__done-icon" aria-hidden="true" /> : <img src={asset(state === 'active' ? 'bolt-12' : 'lock-12')} width="12" height="12" alt="" />}</span></span><span className="lesson-steps__text">{label}</span>{line && <span className="lesson-steps__line" aria-hidden="true" />}</li>;
 }
 
-export function CourseSteps() {
+export function CourseSteps({ current = 'Лекция' }) {
   const labels = ['Лекция', 'Задание 1', 'Задание 2', 'Практика', 'Тестирование', 'Оценка'];
-  return <ol className="lesson-steps" aria-label="Этапы темы">{labels.map((label, index) => <CourseStep key={label} label={label} state={index === 0 ? 'active' : 'disabled'} line={index < labels.length - 1} />)}</ol>;
+  const activeIndex = labels.indexOf(current);
+  return <ol className="lesson-steps" aria-label="Этапы темы">{labels.map((label, index) => <CourseStep key={label} label={label} state={index < activeIndex ? 'done' : index === activeIndex ? 'active' : 'disabled'} line={index < labels.length - 1} />)}</ol>;
 }
 
 export function LessonIconButton({ icon, label, disabled = false, pressed, onClick }) {

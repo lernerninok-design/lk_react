@@ -1,0 +1,31 @@
+.test-main{min-height:1562px}
+.test-page .lesson-breadcrumbs{height:17px}
+.test-article{min-height:1369px}
+.test-article__inner{width:100%;max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.test-article__header{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.test-article__header h1{margin:0;font:500 18px/24px var(--font-family-base)}
+.test-remaining{display:flex;align-items:center;gap:12px;white-space:nowrap;font:500 14px/20px var(--font-family-base)}
+.test-remaining__chip{min-width:76px;height:36px;padding:8px 12px;border-radius:var(--radius-8);background:var(--color-background-secondary);color:var(--color-accent-500);display:grid;place-items:center;font:500 12px/16px var(--font-family-base)}
+.test-question-list{display:flex;flex-direction:column;gap:34px}
+.test-question{min-width:0;margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px}
+.test-question legend{float:left;width:100%;padding:0 0 0 4px;font:500 14px/16px var(--font-family-base)}
+.test-question__answers{clear:both;position:relative;top:2px;display:flex;flex-direction:column}
+.test-question__option{min-height:40px;display:flex;align-items:center;gap:4px;cursor:pointer;font:400 14px/20px var(--font-family-base)}
+.test-question__check-wrap{width:40px;height:40px;padding:8px;display:grid;place-items:center;flex:none}
+.test-question__option input{appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--color-grey-100);border-radius:var(--radius-8);background:var(--color-white);display:grid;place-items:center;cursor:pointer}
+.test-question__option input:checked{border-color:var(--color-accent-500);background:var(--color-accent-500)}
+.test-question__option input:checked::after{content:"";width:16px;height:16px;background:var(--color-white);mask:url('/assets/lesson/check-16.svg') center / 16px 16px no-repeat}
+.test-question__option input:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
+.test-pagination{height:40px;position:relative;top:2px;display:flex;align-items:center;justify-content:center;gap:4px}
+.test-pagination button{width:40px;height:40px;padding:0;border:0;border-radius:var(--radius-12);background:transparent;color:var(--color-text-primary);display:grid;place-items:center;font:400 16px/20px var(--font-family-base);cursor:pointer}
+.test-pagination__page[aria-current="page"]{background:var(--color-background-secondary);color:var(--color-accent-500);font-weight:500}
+.test-pagination__chevron{width:24px;height:24px;background:currentColor;display:block;mask-position:center;mask-size:24px 24px;mask-repeat:no-repeat}
+.test-pagination__chevron--left{mask-image:url('/assets/lesson/test-chevron-left-24.svg')}
+.test-pagination__chevron--right{mask-image:url('/assets/lesson/test-chevron-right-24.svg')}
+.test-pagination__arrow:disabled{color:var(--color-border-tertiary);cursor:default}
+.test-pagination button[aria-disabled="true"]{cursor:default}
+.test-pagination button:not(:disabled):not([aria-disabled="true"]):hover{background:var(--color-background-secondary)}
+.test-pagination button:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
+.test-article__footer{position:relative;top:2px;display:flex;align-items:center;justify-content:space-between}
+.test-article__cancel.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
+.test-article__cancel.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
