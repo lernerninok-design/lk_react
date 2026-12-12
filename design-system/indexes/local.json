@@ -3,8 +3,8 @@
   "purpose": "Индекс фактического локального кэша; пересобирать после каждой синхронизации.",
   "sourceOfTruth": "design-system/components.json и design-system/tokens.css",
   "lastCheckedAgainstFilesAt": "2026-12-12",
-  "componentCount": 16,
-  "tokenCount": 75,
+  "componentCount": 17,
+  "tokenCount": 76,
   "componentsById": {
     "auth-button": {
       "name": "Основная кнопка входа",
@@ -316,6 +316,46 @@
         "default",
         "hover",
         "pressed"
+      ],
+      "source": "design-system/components.json"
+    },
+    "pagination": {
+      "name": "pagination",
+      "markup": "components/pagination.html",
+      "styles": "components/pagination.css",
+      "figma": {
+        "componentSet": "2412:2248",
+        "itemComponentSet": "2412:2176",
+        "size": "m",
+        "variants": [
+          "number",
+          "icon"
+        ]
+      },
+      "selectors": [
+        ".ds-pagination",
+        ".ds-pagination__item",
+        ".ds-pagination__chevron"
+      ],
+      "tokenRefs": [
+        "--color-pagination-hover",
+        "--color-background-secondary",
+        "--color-accent-500",
+        "--color-text-primary",
+        "--color-text-disabled",
+        "--radius-12",
+        "--font-family-base"
+      ],
+      "assets": [
+        "assets/pagination/chevron-left-24.svg",
+        "assets/pagination/chevron-right-24.svg"
+      ],
+      "dependencies": [],
+      "states": [
+        "default",
+        "hover",
+        "select",
+        "disable"
       ],
       "source": "design-system/components.json"
     },
@@ -659,6 +699,10 @@
     },
     "--color-grey-100": {
       "value": "#e5e9f0",
+      "source": "design-system/tokens.css"
+    },
+    "--color-pagination-hover": {
+      "value": "#f0f6fe80",
       "source": "design-system/tokens.css"
     },
     "--color-text-additional": {

@@ -39,6 +39,17 @@
       "tokenRefs": ["--color-backdrop"]
     },
     {
+      "id": "pagination",
+      "name": "pagination",
+      "figma": { "componentSet": "2412:2248", "itemComponentSet": "2412:2176", "size": "m", "variants": ["number", "icon"] },
+      "markup": "components/pagination.html",
+      "styles": "components/pagination.css",
+      "assets": ["assets/pagination/chevron-left-24.svg", "assets/pagination/chevron-right-24.svg"],
+      "states": { "default": "Прозрачный фон и основной текст.", "hover": "Полупрозрачный фон secondary.", "select": "Сплошной фон secondary и акцентный номер.", "disable": "Приглушённая иконка без действия." },
+      "selectors": [".ds-pagination", ".ds-pagination__item", ".ds-pagination__chevron"],
+      "tokenRefs": ["--color-pagination-hover", "--color-background-secondary", "--color-accent-500", "--color-text-primary", "--color-text-disabled", "--radius-12", "--font-family-base"]
+    },
+    {
       "id": "auth-field",
       "name": "Поле ввода",
       "figma": {

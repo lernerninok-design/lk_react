@@ -1,5 +1,9 @@
 # Design system CHANGELOG
 
+## 2026-12-12 — пагинация теста
+- Компоненты Figma `pagination` (`2412:2248`) и `pagination item` (`2412:2176`) добавлены в локальный кэш и React через общий `Pagination`. Варианты M: number/icon; состояния default/hover/select/disable.
+- Шевроны 24 px перенесены в `assets/pagination/`. Для hover сохранён фон `#f0f6fe80` из компонента; экран теста больше не содержит собственную реализацию пагинации.
+
 ## 2026-12-12 — состояния кнопки и единый бэкдроп
 - По странице Buttons библиотеки Figma обновлены состояния `button` для filled, outline и ghost: filled default/active `#1c5fa6`, hover/focus `#3b82f6`; M использует высоту 44 px и текст 14/18.
 - Добавлен локальный компонент `backdrop` из Figma `87600:520`; по прямому уточнению пользователя его единый токен заменён на `alpha/alpha-black-50` (`#1f222680`).

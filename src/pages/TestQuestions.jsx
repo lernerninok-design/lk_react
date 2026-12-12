@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
 import { Button } from '../components/DesignSystem';
+import Pagination from '../components/Pagination';
 import { CourseMenu, Breadcrumbs, CourseSteps } from '../components/LessonDesignSystem';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
@@ -29,10 +30,6 @@ function TestQuestion({ question, number }) {
   return <fieldset className="test-question"><legend>{number}. {question.title}</legend><div className="test-question__answers">{question.answers.map((answer, index) => <label className="test-question__option" key={answer}><span className="test-question__check-wrap"><input type="checkbox" name={`question-${number}`} value={String(index)} /></span><span>{String.fromCharCode(65 + index)}. {answer}</span></label>)}</div></fieldset>;
 }
 
-function TestPagination() {
-  return <nav className="test-pagination" aria-label="Страницы вопросов"><button type="button" className="test-pagination__arrow" aria-label="Предыдущая страница" disabled><span className="test-pagination__chevron test-pagination__chevron--left" aria-hidden="true" /></button><button type="button" className="test-pagination__page" aria-current="page">1</button><button type="button" className="test-pagination__page" aria-label="Страница 2" aria-disabled="true">2</button><button type="button" className="test-pagination__arrow" aria-label="Следующая страница" aria-disabled="true"><span className="test-pagination__chevron test-pagination__chevron--right" aria-hidden="true" /></button></nav>;
-}
-
 export default function TestQuestions() {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
   return <div className="lesson-page test-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
@@ -46,7 +43,7 @@ export default function TestQuestions() {
           <div className="test-article__inner">
             <header className="test-article__header"><h1>Тема 1. Тестовые вопросы</h1><RemainingTime /></header>
             <div className="test-question-list">{questions.map((question, index) => <TestQuestion key={question.title} question={question} number={index + 1} />)}</div>
-            <TestPagination />
+            <Pagination className="test-pagination" page={1} pages={2} />
             <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = '/features/main/lesson-completed.html'; }}>Отменить</Button><Button size="m">Далее</Button></footer>
           </div>
         </article>

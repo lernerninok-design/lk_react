@@ -26,6 +26,7 @@
   --color-button-filled-focus: var(--color-accent-500); /* button 2400:1843 */
   --color-button-filled-active: var(--color-background-brand); /* button 2400:1855 */
   --color-backdrop: #1f222680; /* alpha/alpha-black-50; user correction 2026-12-12 */
+  --color-pagination-hover: #f0f6fe80; /* pagination item 2412:2191 / 2412:2195 */
   --color-border-tertiary: #c1c8d4;
 
   --space-4: 4px;

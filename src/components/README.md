@@ -11,5 +11,6 @@
 | `event-chip` | `EventChip` в `DesignSystem.jsx` |
 | `webinar-card` | `WebinarCard.jsx` |
 | `program-card` | `ProgramCard.jsx` |
+| `pagination` | `Pagination.jsx` |
 
 Разметка, CSS-классы, состояния и изображения перенесены из рабочих HTML и локального кэша ДС. Исходный `design-system/` сохранён как индекс Figma и справочник компонентов.
