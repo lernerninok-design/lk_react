@@ -33,7 +33,7 @@ html,body{min-width:0}
 
 /* Figma breadcrumbs item: caption M and 16 px chevron. */
 .lesson-main{flex:1;margin:0 24px 0 0;padding:16px 40px 40px;border-radius:16px;background:var(--color-background-primary);min-height:1592px}
-.lesson-breadcrumbs{height:32px;overflow:hidden;color:var(--color-text-additional);font:400 12px/17px var(--font-family-base)}
+.lesson-breadcrumbs{height:17px;overflow:hidden;color:var(--color-text-additional);font:400 12px/17px var(--font-family-base)}
 .lesson-breadcrumbs ol{margin:0;padding:0;display:flex;align-items:center;list-style:none;white-space:nowrap}
 .lesson-breadcrumbs__item{display:flex;align-items:center;gap:4px;flex:none}
 .lesson-breadcrumbs__item img{width:16px;height:16px;margin-right:4px}

@@ -1,5 +1,4 @@
 .test-main{min-height:1562px}
-.test-page .lesson-breadcrumbs{height:17px}
 .test-article{min-height:1369px}
 .test-article__inner{width:100%;max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
 .test-article__header{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
