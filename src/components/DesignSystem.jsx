@@ -1,0 +1,14 @@
+import React from 'react';
+
+// React counterparts of the existing design-system button, chip and bonus markup.
+export function Button({ as: Element = 'button', size = 's', variant = 'filled', className = '', children, ...props }) {
+  return <Element className={`ds-button${className ? ` ${className}` : ''}`} data-size={size} data-style={variant} {...(Element === 'button' ? { type: 'button' } : {})} {...props}>{children}</Element>;
+}
+
+export function EventChip({ icon, children }) {
+  return <span className="ds-event-chip"><img className="ds-event-chip__icon" src={icon} width="16" height="16" alt="" />{children}</span>;
+}
+
+export function Bonus({ icon, title, action, chevron }) {
+  return <li className="ds-bonus"><img className="ds-bonus__icon" src={icon} alt="" width="82" height="82" /><div className="ds-bonus__details"><h3 className="ds-bonus__title">{title}</h3><button className="ds-bonus__action" type="button">{action}<img className="ds-bonus__chevron" src={chevron} alt="" width="20" height="20" /></button></div></li>;
+}

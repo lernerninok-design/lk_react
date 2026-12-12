@@ -19,3 +19,7 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+node_modules/
+dist/
+data/*.sqlite
+data/*.sqlite-*

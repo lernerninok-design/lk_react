@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "purpose": "Индекс фактического локального кэша; пересобирать после каждой синхронизации.",
   "sourceOfTruth": "design-system/components.json и design-system/tokens.css",
-  "lastCheckedAgainstFilesAt": "2026-12-10",
+  "lastCheckedAgainstFilesAt": "2026-12-11",
   "componentCount": 15,
-  "tokenCount": 68,
+  "tokenCount": 70,
   "componentsById": {
     "auth-button": {
       "name": "Основная кнопка входа",
@@ -779,6 +779,14 @@
     },
     "--typography-caption-s-height": {
       "value": "14px",
+      "source": "design-system/tokens.css"
+    },
+    "--typography-heading-h2-weight": {
+      "value": "var(--font-weight-medium)",
+      "source": "design-system/tokens.css"
+    },
+    "--typography-heading-h3-weight": {
+      "value": "var(--font-weight-medium)",
       "source": "design-system/tokens.css"
     },
     "--typography-heading-h5-height": {

@@ -63,6 +63,8 @@
   --typography-body-s-height: 19px;
   --typography-heading-h5-size: 18px;
   --typography-heading-h5-height: 26px;
+  --typography-heading-h2-weight: var(--font-weight-medium);
+  --typography-heading-h3-weight: var(--font-weight-medium);
   --typography-heading-h5-weight: var(--font-weight-medium);
   --typography-caption-s-height: 14px;
   --typography-caption-m-height: 17px;

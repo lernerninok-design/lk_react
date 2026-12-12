@@ -1,5 +1,8 @@
 # Design system CHANGELOG
 
+## 2026-12-12 — отступы сайдбара на страницах обучения
+- По прямому уточнению пользователя `ds-sidebar__group--learning` использует `gap: 4px`, а `ds-sidebar__submenu` — верхний `padding: var(--space-4)`. Локальный CSS-кэш синхронизирован с обеими React-страницами; это уточнение не заявляет новую проверку Figma.
+
 ## 2026-12-10 — синхронизация токенов и состояний двух страниц
 - Source: `features/experiments/2026-12-08_auth-reference/`, `features/experiments/2026-12-09_learning-entry/`; библиотека Figma `dVKm2v7y5mG1urRCfkYXf4`, макеты `Ld4eNtuNmjCwtQdSYnXScG`.
 - Выгружены 247 переменных Figma во всех режимах; добавлены `grey/grey-25`, `accent/accent-400`, `colors/background/sidebar-hover`, `colors/text/sidebar-promo-hover`. Обновлены используемые CSS-псевдонимы, особенно button S = Medium 500 / 14 / 18 и body S = Regular 400 / 14 / 19.
