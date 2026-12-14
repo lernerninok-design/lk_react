@@ -22,6 +22,8 @@
 
 - Дополнение: диалог отправки на проверку с `public/assets/test-result-review-illustration.png`; кнопка «В паспорт курса» ведёт в существующий паспорт, «Следующая тема» — на главную. Статус ожидания использует Figma `Linear clock circle` 16 px. Браузерный маршрут и сборка проверены.
 
-- Final frontend audit: `reviews/frontend-audit.md` — PASS; UX review: `reviews/ux-edit.md` — no copy changes. Publication validator: `EDITOR-GATE: PASS`, `VALIDATE: OK`.
+- Current frontend audit: `reviews/frontend-audit.md` — PASS; UX review: `reviews/ux-edit.md` — updated copy verified at 1440 px.
 
 - Дополнительная проработка: `userflow.md` описывает основной и побочные маршруты; `prototype/low-fi-variants.html` показывает 5 вариантов; `search-evaluation.md` фиксирует экспертную эвристику выбора варианта 2 для пользовательской проверки. Рабочие страницы не изменены.
+
+- Визуальное уточнение: сценарное уведомление выделено красным; из неуспешного результата удалена строка разбора, переход к ответам перенесён в нижнюю правую кнопку «Разобрать ответы». Локальная сборка и браузерный переход проверены.

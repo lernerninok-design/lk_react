@@ -41,8 +41,8 @@
 .result-page--failed .result-score{background:linear-gradient(180deg,#fbfcfe 0%,#fde9eb 100%)}
 .result-page--failed .result-score__value strong{color:#ef4444}
 .result-page--failed .result-score__medal{width:215px;height:auto}
-.result-page--failed .result-action:first-child{min-height:90px;padding-top:24px}
-.result-page--failed .result-footer__next.ds-button{background:var(--color-background-primary);color:var(--color-text-disabled);cursor:default}
+.result-page--failed .result-action__link.ds-button{color:#1c5fa6}
+.result-page--failed .result-action__link.ds-button:hover{color:#174f8c}
 
 .result-page--pending .result-status{background:#fff8e5;color:#e9aa00}
 .result-status__clock{display:block;width:16px;height:16px;flex:none;background:currentColor;mask:url('/assets/lesson/linear-clock-circle-16.svg') center / 16px 16px no-repeat}

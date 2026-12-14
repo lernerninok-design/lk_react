@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 
 const initialNotifications = [
   { id: 1, unread: true },
-  { id: 2, unread: true, action: 'Посмотреть ошибки и пересдать', important: true },
+  { id: 2, unread: true, error: true, action: 'Разобрать ошибки', important: true },
   { id: 3, unread: true },
   { id: 4, unread: false, action: 'Смотреть подробнее' },
   { id: 5, unread: false },
@@ -63,12 +63,12 @@ export default function NotificationDrawer({ onClose }) {
       <button className="notification-drawer__read-all" type="button" onClick={() => setNotifications(items => items.map(item => ({ ...item, unread: false })))}>Прочитать все</button>
     </div>
     <div className="notification-drawer__list" ref={listRef} onScroll={measureScroll} tabIndex={0} aria-label="Список уведомлений">
-      {shown.map(item => <article key={item.id} className={'notification-item' + (item.unread ? ' notification-item--new' : '')}>
-        <span className="notification-item__icon" aria-hidden="true"><img src={item.unread ? "/assets/notification-bell-new.svg" : "/assets/notification-bell-read.svg"} width="20" height="20" alt="" />{item.unread && <span className="notification-item__dot" />}</span>
+      {shown.map(item => <article key={item.id} className={'notification-item' + (item.unread ? ' notification-item--new' : '') + (item.error ? ' notification-item--error' : '')}>
+        <span className="notification-item__icon" aria-hidden="true">{item.error ? <span className="notification-item__error-bell" /> : <img src={item.unread ? "/assets/notification-bell-new.svg" : "/assets/notification-bell-read.svg"} width="20" height="20" alt="" />}{item.unread && <span className="notification-item__dot" />}</span>
         <div className="notification-item__body">
-          <div className="notification-item__line"><h3>Новости о курсе</h3><time>10 сентября</time></div>
-          <p>Изменение названия курса по психологии</p>
-          {item.action && <button className={'notification-item__action' + (item.unread ? ' notification-item__action--accent' : '')} type="button" onClick={() => item.id === 2 ? window.location.assign('/features/main/test-result-failed.html') : markRead(item.id)}>{item.action}</button>}
+          <div className="notification-item__line"><h3>{item.error ? 'Тест не пройден' : 'Новости о курсе'}</h3><time>10 сентября</time></div>
+          <p>{item.error ? 'Результат 10 из 40' : 'Изменение названия курса по психологии'}</p>
+          {item.action && <button className={'notification-item__action' + (item.error ? ' notification-item__action--error' : item.unread ? ' notification-item__action--accent' : '')} type="button" onClick={() => item.error ? window.location.assign('/features/main/test-result-failed.html') : markRead(item.id)}>{item.action}</button>}
         </div>
         <button className="notification-item__more" type="button" aria-label="Отметить уведомление прочитанным" onClick={() => markRead(item.id)}><img src="/assets/notification-menu-dots.svg" width="16" height="16" alt="" /></button>
       </article>)}
