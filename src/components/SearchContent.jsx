@@ -2,6 +2,7 @@ import React from 'react';
 
 export const searchResultHref = '/features/main/lesson-completed.html';
 export const searchResultsHref = query => `/features/main/search-results.html?q=${encodeURIComponent(query.trim())}`;
+export const materialHref = item => item.href || `/features/main/library.html?q=${encodeURIComponent(item.title)}`;
 
 export const searchItems = [
   {

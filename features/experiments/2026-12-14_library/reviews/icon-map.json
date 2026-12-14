@@ -1,0 +1,13 @@
+{
+  "status": "affected material icons checked against live Figma; search covers reconstructed as separate artwork",
+  "scopeFiles": ["src/pages/Library.jsx"],
+  "icons": [
+    {"usage":"точка разделителя", "figmaNode":"2446:6234", "asset":"public/assets/library/material/marker-dot-xs.svg"},
+    {"usage":"закладка на светлой обложке", "figmaNode":"87780:1936", "asset":"public/assets/library/material/bookmark-blue.svg"},
+    {"usage":"закладка на тёмной обложке", "figmaNode":"87780:1936", "asset":"public/assets/library/material/bookmark-white.svg"},
+    {"usage":"закладка без обложки", "figmaNode":"87653:40", "asset":"public/assets/lesson/bookmark-16.svg"},
+    {"usage":"замок платного материала", "figmaNode":"87780:2030", "asset":"public/assets/library/material/lock.svg"},
+    {"usage":"сортировка", "figmaNode":"87774:10", "asset":"public/assets/library/material/sort-20.svg"},
+    {"usage":"очистка поиска и фильтра", "figmaNode":"87653:136", "asset":"public/assets/lesson/test-close-24.svg"}
+  ]
+}

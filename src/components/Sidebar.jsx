@@ -2,7 +2,7 @@ import React from 'react';
 import { useState } from 'react';
 export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
   const [selected, setSelected] = useState(initialNav);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(initialNav === 'learning');
   function choose(nav) {
     if (nav === 'learning') { if (collapsed) setCollapsed(false); setOpen(collapsed || !open); }
     else if (!['current','completed','certificates'].includes(nav)) setOpen(false);
@@ -80,12 +80,12 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
                 {"Новости"}
               </span>
             </button>
-            <button className="ds-sidebar__item ds-sidebar__item--library" type="button" data-nav="library" aria-label="Библиотека" data-selected={String(selected === "library")} onClick={() => choose("library")} aria-current={selected === "library" ? "page" : undefined}>
+            <a className="ds-sidebar__item ds-sidebar__item--library" href="/features/main/library.html" data-nav="library" aria-label="Библиотека" data-selected={String(selected === "library")} aria-current={selected === "library" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "library" ? "/assets/b3f71f10ea322b4a.svg" : "/assets/ea93f52f748834d5.svg"} data-default-src="/assets/ea93f52f748834d5.svg" data-active-src="/assets/b3f71f10ea322b4a.svg" alt="" />
               <span className="ds-sidebar__label">
                 {"Библиотека"}
               </span>
-            </button>
+            </a>
             <button className="ds-sidebar__item" type="button" data-nav="chat" aria-label="Чат слушателей" data-selected={String(selected === "chat")} onClick={() => choose("chat")} aria-current={selected === "chat" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "chat" ? "/assets/2ba925583b4fc746.svg" : "/assets/1e0e8c754d2c0698.svg"} data-default-src="/assets/1e0e8c754d2c0698.svg" data-active-src="/assets/2ba925583b4fc746.svg" alt="" />
               <span className="ds-sidebar__label">

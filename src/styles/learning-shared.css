@@ -124,6 +124,7 @@
 .ds-sidebar__group{display:flex;flex-direction:column;gap:4px;width:208px}
 .ds-sidebar__group--learning{gap:4px}
 .ds-sidebar__item{width:208px;height:35px;padding:8px 12px;border:0;border-radius:var(--radius-12);background:transparent;display:flex;align-items:center;gap:8px;color:var(--sidebar-text);font:var(--typography-body-s-medium-weight) 14px/19px var(--font-family-base);text-align:left;white-space:nowrap;cursor:pointer;transition:background-color .14s ease,color .14s ease}
+    a.ds-sidebar__item{text-decoration:none}
 .ds-sidebar__item .ds-sidebar__icon{width:16px;height:16px;display:block;flex:none}
 .ds-sidebar__item--learning{height:34px;line-height:18px}
 .ds-sidebar__item[data-selected="true"]{background:var(--sidebar-active-bg);font-weight:var(--typography-button-s-weight)}

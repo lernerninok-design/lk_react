@@ -1,16 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from './DesignSystem';
-import { HighlightedText, SearchResultTitle, searchItems, searchResultsHref } from './SearchContent';
+import { HighlightedText, SearchResultTitle, materialHref, searchResultsHref } from './SearchContent';
 
 export default function Topbar({ balance }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const [suggestions, setSuggestions] = useState([]);
   const searchRef = useRef(null);
   useEffect(() => {
     const closeOutside = event => { if (!searchRef.current?.contains(event.target)) setOpen(false); };
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, []);
+  useEffect(() => {
+    if (!query.trim()) { setSuggestions([]); return; }
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/materials?q=${encodeURIComponent(query.trim())}&limit=5`, { signal: controller.signal })
+        .then(response => response.ok ? response.json() : Promise.reject())
+        .then(data => setSuggestions(data.items))
+        .catch(() => { if (!controller.signal.aborted) setSuggestions([]); });
+    }, 180);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [query]);
   const showSuggestions = open && query.trim().length > 0;
   const submit = event => { event.preventDefault(); if (query.trim()) window.location.href = searchResultsHref(query); };
   return (
@@ -26,9 +38,9 @@ export default function Topbar({ balance }) {
           </form>
           {showSuggestions && <div className="search-suggestions" id="global-search-suggestions" role="region" aria-label="Подсказки поиска">
             <div className="search-suggestions__items">
-              {searchItems.map((item, index) => <a className="search-suggestions__item" href={searchResultsHref(query)} key={index}>
+              {suggestions.map(item => <a className="search-suggestions__item" href={materialHref(item)} key={item.id}>
                 <SearchResultTitle item={item} query={query} />
-                <span className="search-suggestions__excerpt"><HighlightedText text={item.excerpt} query={query} /></span>
+                <span className="search-suggestions__excerpt"><HighlightedText text={item.excerpt || item.program} query={query} /></span>
               </a>)}
             </div>
             <div className="search-suggestions__footer"><a className="search-suggestions__all" href={searchResultsHref(query)}>Все результаты
