@@ -21,23 +21,136 @@
       "entry": "src/learning-continue.jsx",
       "component": "src/pages/LearningContinue.jsx",
       "style": "src/styles/learning-continue.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/course-passport.html",
+      "page": "features/main/course-passport.html",
+      "entry": "src/course-passport.jsx",
+      "component": "src/pages/CoursePassport.jsx",
+      "style": "src/styles/course-passport.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/course-passport-continue.html",
+      "page": "features/main/course-passport-continue.html",
+      "entry": "src/course-passport-continue.jsx",
+      "component": "src/pages/CoursePassport.jsx",
+      "style": "src/styles/course-passport.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/lesson-completed.html",
+      "page": "features/main/lesson-completed.html",
+      "entry": "src/lesson-completed.jsx",
+      "component": "src/pages/LessonCompleted.jsx",
+      "style": "src/styles/lesson-completed.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/lesson-completed-continue.html",
+      "page": "features/main/lesson-completed-continue.html",
+      "entry": "src/lesson-completed-continue.jsx",
+      "component": "src/pages/LessonCompleted.jsx",
+      "style": "src/styles/lesson-completed.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/test-questions.html",
+      "page": "features/main/test-questions.html",
+      "entry": "src/test-questions.jsx",
+      "component": "src/pages/TestQuestions.jsx",
+      "style": "src/styles/test-questions.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/test-questions-continue.html",
+      "page": "features/main/test-questions-continue.html",
+      "entry": "src/test-questions-continue.jsx",
+      "component": "src/pages/TestQuestions.jsx",
+      "style": "src/styles/test-questions.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/test-result.html",
+      "page": "features/main/test-result.html",
+      "entry": "src/test-result.jsx",
+      "component": "src/pages/TestResult.jsx",
+      "style": "src/styles/test-result.css"
+    },
+    {
+      "source": "features/experiments/2026-12-12_react-migration/source/test-result-continue.html",
+      "page": "features/main/test-result-continue.html",
+      "entry": "src/test-result-continue.jsx",
+      "component": "src/pages/TestResult.jsx",
+      "style": "src/styles/test-result.css"
     }
   ],
   "components": {
-    "button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
-    "auth-field": { "module": "src/components/AuthControls.jsx", "symbol": "EmailField" },
-    "auth-checkbox": { "module": "src/components/AuthControls.jsx", "symbol": "AuthCheckbox" },
-    "auth-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
-    "auth-link": { "module": "src/components/AuthControls.jsx", "symbol": "AuthLink" },
-    "sidebar-button": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
-    "mobile-app-promo": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
-    "sidebar-logo": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
-    "bonus": { "module": "src/components/DesignSystem.jsx", "symbol": "Bonus" },
-    "sidebar": { "module": "src/components/Sidebar.jsx", "symbol": "Sidebar" },
-    "event-chip": { "module": "src/components/DesignSystem.jsx", "symbol": "EventChip" },
-    "event-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
-    "webinar-card": { "module": "src/components/WebinarCard.jsx", "symbol": "WebinarCard" },
-    "program-button": { "module": "src/components/DesignSystem.jsx", "symbol": "Button" },
-    "program-card": { "module": "src/components/ProgramCard.jsx", "symbol": "ProgramCard" }
+    "button": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Button"
+    },
+    "auth-field": {
+      "module": "src/components/AuthControls.jsx",
+      "symbol": "EmailField"
+    },
+    "auth-checkbox": {
+      "module": "src/components/AuthControls.jsx",
+      "symbol": "AuthCheckbox"
+    },
+    "auth-button": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Button"
+    },
+    "auth-link": {
+      "module": "src/components/AuthControls.jsx",
+      "symbol": "AuthLink"
+    },
+    "sidebar-button": {
+      "module": "src/components/Sidebar.jsx",
+      "symbol": "Sidebar"
+    },
+    "mobile-app-promo": {
+      "module": "src/components/Sidebar.jsx",
+      "symbol": "Sidebar"
+    },
+    "sidebar-logo": {
+      "module": "src/components/Sidebar.jsx",
+      "symbol": "Sidebar"
+    },
+    "bonus": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Bonus"
+    },
+    "sidebar": {
+      "module": "src/components/Sidebar.jsx",
+      "symbol": "Sidebar"
+    },
+    "event-chip": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "EventChip"
+    },
+    "event-button": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Button"
+    },
+    "webinar-card": {
+      "module": "src/components/WebinarCard.jsx",
+      "symbol": "WebinarCard"
+    },
+    "program-button": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Button"
+    },
+    "program-card": {
+      "module": "src/components/ProgramCard.jsx",
+      "symbol": "ProgramCard"
+    },
+    "backdrop": {
+      "module": "src/components/DesignSystem.jsx",
+      "symbol": "Backdrop"
+    },
+    "pagination": {
+      "module": "src/components/Pagination.jsx",
+      "symbol": "Pagination"
+    },
+    "tab-item": {
+      "module": "src/pages/CoursePassport.jsx",
+      "symbol": "CoursePassport"
+    }
   }
 }

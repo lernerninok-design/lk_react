@@ -128,7 +128,7 @@ function Curriculum({ continuing, lessonHref }) {
 
 export default function CoursePassport({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
-  const isContinuing = continuing || new URLSearchParams(window.location.search).get('from') === 'continue';
+  const isContinuing = continuing || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('from') === 'continue');
   const homeHref = `/features/main/${isContinuing ? 'learning-continue' : 'learning-entry'}.html`;
   const lessonHref = `/features/main/lesson-completed${isContinuing ? '-continue' : ''}.html`;
   return <div className={`lesson-page passport-page${isContinuing ? ' passport-page--continuing' : ''}`} data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
