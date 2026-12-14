@@ -24,21 +24,24 @@ function ResultAction({ icon, title, description, label }) {
   </div>;
 }
 
-export default function TestResult() {
+export default function TestResult({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
+  const moduleNumber = continuing ? 2 : 1;
+  const topicNumber = continuing ? 4 : 1;
+  const homeHref = `/features/main/learning-${continuing ? 'continue' : 'entry'}.html`;
   return <div className="lesson-page result-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
-    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} />
+    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} activeModule={moduleNumber} activeTopic={topicNumber} homeHref={homeHref} />
     <div className="lesson-page__column">
-      <Topbar balance={0} />
+      <Topbar balance={continuing ? 36 : 0} />
       <main className="lesson-main result-main">
-        <Breadcrumbs />
+        <Breadcrumbs homeHref={homeHref} moduleNumber={moduleNumber} topicNumber={topicNumber} />
         <CourseSteps current="Оценка" />
         <article className="lesson-article result-article">
           <div className="result-article__inner">
-            <header className="result-header"><h1>Результаты тестирования</h1><span className="result-status"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8 3 3 7-7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>Тест пройден</span></header>
+            <header className="result-header"><h1>Результаты тестирования</h1><span className="result-status"><span className="result-status__check" aria-hidden="true" />Тест пройден</span></header>
             <section className="result-score" aria-label="Результат тестирования"><div className="result-score__summary"><h2>Ваш результат:</h2><p className="result-score__value"><strong>36</strong><span>из 40 баллов</span></p><p className="result-score__congratulations">🔥 Молодец! Вы справились с тестированием!</p></div><img className="result-score__medal" src="/assets/test-result-medal.png" width="215" height="234" alt="Голубая медаль с кубком" /></section>
             <div className="result-actions">{actions.map(action => <ResultAction key={action.label} {...action} />)}</div>
-            <footer className="result-footer"><Button className="result-footer__retry" size="m" variant="ghost" aria-disabled="true">Повторить попытку (2)</Button><Button as="a" href="/features/main/learning-entry.html" className="result-footer__next" size="m">Следующая тема</Button></footer>
+            <footer className="result-footer"><Button className="result-footer__retry" size="m" variant="ghost" aria-disabled="true">Повторить попытку (2)</Button><Button as="a" href={homeHref} className="result-footer__next" size="m">Следующая тема</Button></footer>
           </div>
         </article>
       </main>

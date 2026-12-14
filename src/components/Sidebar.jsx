@@ -12,8 +12,10 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
     <aside className="ds-sidebar" aria-label="Боковое меню" data-sidebar-state={collapsed ? "collapsed" : "expanded"}>
       <div className="ds-sidebar__upper">
         <div className="ds-sidebar__brand">
-          <img className="ds-sidebar__logo ds-sidebar__logo--full" src="/assets/4dd404db214c01d6.svg" alt="Национальный исследовательский институт дополнительного образования и профессионального обучения" />
-          <img className="ds-sidebar__logo ds-sidebar__logo--icon" src="/assets/cab50d245f06b7f3.svg" alt="Национальный исследовательский институт" />
+          <a className="ds-sidebar__logo-link" href="/features/main/learning-entry.html" aria-label="Моё обучение">
+            <img className="ds-sidebar__logo ds-sidebar__logo--full" src="/assets/4dd404db214c01d6.svg" alt="" />
+            <img className="ds-sidebar__logo ds-sidebar__logo--icon" src="/assets/cab50d245f06b7f3.svg" alt="" />
+          </a>
           <button className="ds-sidebar__collapse-btn" type="button" aria-label={collapsed ? "Развернуть боковое меню" : "Свернуть боковое меню"} aria-expanded={String(!collapsed)} onClick={() => { setCollapsed(!collapsed); if (!collapsed) setOpen(false); }}>
             <img src="/assets/f883d3c32551f61c.svg" alt="" />
           </button>

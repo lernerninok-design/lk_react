@@ -1,0 +1,5 @@
+.ds-tab-item{height:40px;min-width:0;padding:8px 16px;display:grid;place-items:center;border:0;border-bottom:1.5px solid var(--color-grey-100);background:transparent;color:var(--color-text-secondary);font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base);white-space:nowrap}
+.ds-tab-item[data-state="active"]{border-bottom-color:var(--color-border-accent);color:var(--color-accent-500)}
+.ds-tab-item[data-state="hover"],.ds-tab-item:is(button):not(:disabled):hover{background:var(--color-background-secondary)}
+.ds-tab-item[data-state="focus"],.ds-tab-item:is(button):focus-visible{border:1.5px solid var(--color-border-accent);border-radius:4px;outline:0}
+.ds-tab-item[data-state="disable"],.ds-tab-item:is(button):disabled{border-bottom-color:var(--color-grey-100);color:var(--color-text-disabled);cursor:default}

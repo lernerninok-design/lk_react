@@ -550,6 +550,22 @@
         "--radius-12",
         "--radius-8"
       ]
+    },
+    {
+      "id": "tab-item",
+      "name": "tab item",
+      "figma": {"componentSet": "2406:313", "tabs": "87881:5529"},
+      "markup": "components/tab-item.html",
+      "styles": "components/tab-item.css",
+      "states": {
+        "default": "40 px, secondary text, 1.5 px bottom border.",
+        "hover": "Secondary background from the Figma variant.",
+        "focus": "1.5 px accent outline and 4 px radius.",
+        "active": "Accent text and accent bottom border.",
+        "disable": "Disabled text and neutral bottom border."
+      },
+      "selectors": [".ds-tab-item"],
+      "tokenRefs": ["--color-grey-100", "--color-border-accent", "--color-text-secondary", "--color-text-disabled", "--color-background-secondary", "--color-accent-500", "--font-family-base", "--typography-button-s-weight", "--typography-button-s-size", "--typography-button-s-height"]
     }
   ],
   "pageOnlyElements": [

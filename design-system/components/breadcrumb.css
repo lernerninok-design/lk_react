@@ -1,0 +1,8 @@
+/* Shared course breadcrumb: 10 px label and 12 px separator. */
+.lesson-breadcrumbs{height:17px;overflow:hidden;color:var(--color-text-additional);font:400 10px/17px var(--font-family-base)}
+.lesson-breadcrumbs ol{margin:0;padding:0;display:flex;align-items:center;list-style:none;white-space:nowrap}
+.lesson-breadcrumbs__item{display:flex;align-items:center;gap:4px;flex:none}
+.lesson-breadcrumbs__item img{width:12px;height:12px;margin-right:4px}
+.lesson-breadcrumbs__item a{color:inherit;text-decoration:none}
+.lesson-breadcrumbs__item a:hover{color:var(--color-text-secondary);text-decoration:none}
+.lesson-breadcrumbs__item [aria-current="page"]{color:var(--color-text-primary)}

@@ -3,10 +3,10 @@ import { Button } from './DesignSystem';
 export default function Topbar({ balance }) {
   return (
     <header className="topbar" aria-label="Верхняя панель">
-      <Button className="topbar__catalog" variant="outline">
+      <Button className="topbar__catalog" variant="outline" size="xs">
         {"Каталог программ"}
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="m4.2 7.5 5.8 5 5.8-5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M12.6667 6 8 10 3.33333 6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
 
         </svg>
       </Button>
@@ -24,15 +24,15 @@ export default function Topbar({ balance }) {
               <img src="/assets/ef07de3021a8428f.svg" width="20" height="20" alt="" />
             </button>
           </div>
-          <button className="topbar__balance" type="button" aria-label={`Баланс: ${balance} рублей`}>
-            <img src="/assets/5365322bc23905c9.svg" width="20" height="20" alt="" />
+          <button className="topbar__balance" type="button" aria-label={`Баланс: ${balance} рублей`} onClick={() => window.history.back()}>
+            <img src="/assets/ruble-bold.svg" width="20" height="20" alt="" />
             <span>
               {balance}
             </span>
           </button>
         </div>
         <button className="topbar__profile" type="button" aria-label="Профиль">
-          <img src="/assets/5f44938fef9844b8.png" width="40" height="40" alt="" />
+          <img src="/assets/header-avatar.png" width="28" height="28" alt="" />
         </button>
       </div>
     </header>

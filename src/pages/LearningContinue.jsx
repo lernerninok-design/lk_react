@@ -23,7 +23,7 @@ export default function LearningPage() {
     <>
       <div className={"canvas" + (collapsed ? " sidebar-collapsed" : "")}>
         <Topbar balance={36} />
-        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="current" />
+        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="learning" />
         <main className="main-shell" aria-label="Содержимое страницы">
           <section className="course-card" aria-label="Текущий курс">
             <div className="course-card__content">
@@ -54,16 +54,16 @@ export default function LearningPage() {
                 </div>
               </div>
               <div className="course-card__actions">
-                <Button className="course-card__start">
+                <Button as="a" href="/features/main/lesson-completed-continue.html" className="course-card__start">
                   {"Продолжить обучение"}
                 </Button>
-                <button className="course-card__passport" type="button">
+                <a className="course-card__passport" href="/features/main/course-passport-continue.html">
                   {"В паспорт курса"}
                   <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="m7.5 4.2 5 5.8-5 5.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
 
                   </svg>
-                </button>
+                </a>
               </div>
             </div>
             <section className="course-card__panel" aria-labelledby="course-progress-title">

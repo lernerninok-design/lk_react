@@ -16674,11 +16674,13 @@
       "source": "design-system/figma-tokens-2026-12-10.json"
     }
   },
-  "unresolvedReferences": {
+  "unresolvedReferences": {},
+  "liveVerifiedReferences": {
     "87780:745": {
       "id": "87780:745",
-      "status": "requires-live-verification",
-      "source": "design-system/components.json",
+      "name": "Linear chevron right, bonus instance",
+      "source": "live Figma dVKm2v7y5mG1urRCfkYXf4",
+      "verifiedAt": "2026-12-13",
       "referencedBy": [
         {
           "componentId": "bonus",
@@ -16688,8 +16690,9 @@
     },
     "87805:3327": {
       "id": "87805:3327",
-      "status": "requires-live-verification",
-      "source": "design-system/components.json",
+      "name": "sidebar button, first menu hover",
+      "source": "live Figma dVKm2v7y5mG1urRCfkYXf4",
+      "verifiedAt": "2026-12-13",
       "referencedBy": [
         {
           "componentId": "sidebar-button",
@@ -16699,8 +16702,9 @@
     },
     "87805:3332": {
       "id": "87805:3332",
-      "status": "requires-live-verification",
-      "source": "design-system/components.json",
+      "name": "sidebar button, secondary menu hover",
+      "source": "live Figma dVKm2v7y5mG1urRCfkYXf4",
+      "verifiedAt": "2026-12-13",
       "referencedBy": [
         {
           "componentId": "sidebar-button",
@@ -16710,8 +16714,9 @@
     },
     "87806:3326": {
       "id": "87806:3326",
-      "status": "requires-live-verification",
-      "source": "design-system/components.json",
+      "name": "mobile app promo, hover",
+      "source": "live Figma dVKm2v7y5mG1urRCfkYXf4",
+      "verifiedAt": "2026-12-13",
       "referencedBy": [
         {
           "componentId": "mobile-app-promo",
@@ -16721,8 +16726,9 @@
     },
     "87806:3331": {
       "id": "87806:3331",
-      "status": "requires-live-verification",
-      "source": "design-system/components.json",
+      "name": "mobile app promo, state set",
+      "source": "live Figma dVKm2v7y5mG1urRCfkYXf4",
+      "verifiedAt": "2026-12-13",
       "referencedBy": [
         {
           "componentId": "mobile-app-promo",

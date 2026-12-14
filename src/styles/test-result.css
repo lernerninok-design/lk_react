@@ -4,6 +4,7 @@
 .result-header{min-height:47px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
 .result-header h1{margin:0;font:500 18px/24px var(--font-family-base)}
 .result-status{height:24px;padding:4px 8px;display:flex;align-items:center;gap:4px;white-space:nowrap;border-radius:8px;background:#e8f8ef;color:#22c55e;font:500 12px/16px var(--font-family-base)}
+.result-status__check{display:block;width:16px;height:16px;flex:none;background:currentColor;mask:url('/assets/lesson/check-16.svg') center / 16px 16px no-repeat}
 .result-score{height:164px;margin-top:12px;padding:24px 32px;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#fbfcfe 0%,#edf4ff 100%)}
 .result-score__summary{position:relative;z-index:1}
 .result-score__summary h2{margin:0;font:500 16px/20px var(--font-family-base)}
@@ -23,7 +24,8 @@
 .result-action__copy{min-width:0;flex:1}
 .result-action__copy h2{margin:0 0 4px;font:500 14px/16px var(--font-family-base)}
 .result-action__copy p{margin:0;font:400 14px/20px var(--font-family-base)}
-.result-action__link.ds-button{flex:none;border:0;cursor:default}
+.result-action__link.ds-button{flex:none;border:0;background:transparent;color:var(--color-text-secondary);cursor:pointer;text-decoration:none}
+.result-action__link.ds-button:hover{background:transparent;color:var(--color-text-primary);text-decoration:none}
 .result-action__chevron{width:20px;height:20px;flex:none;background:currentColor;mask:url('/assets/lesson/result-chevron-right-20.svg') center / 20px 20px no-repeat}
 .result-footer{margin-top:40px;display:flex;justify-content:space-between;align-items:center}
 .result-footer .ds-button{height:44px;padding:8px 24px;font:500 14px/16px var(--font-family-base);cursor:default}

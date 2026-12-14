@@ -1,0 +1,56 @@
+[
+  {
+    "id": "header-react",
+    "name": "header",
+    "figma": "87780:1035",
+    "files": ["src/components/Topbar.jsx", "src/styles/learning-shared.css", "src/styles/lesson-completed.css"],
+    "selectors": [".topbar", ".lesson-page .topbar"],
+    "implementedStates": ["default", "balance-0", "balance-36"],
+    "verification": "Live node checked 2026-12-13; geometry and avatar 28 px checked, full visual matrix not certified."
+  },
+  {
+    "id": "course-menu-react",
+    "name": "course menu",
+    "figma": "87780:1182",
+    "files": ["src/components/LessonDesignSystem.jsx", "src/styles/lesson-completed.css"],
+    "selectors": [".lesson-menu"],
+    "implementedStates": ["open", "close", "hidden", "module-complete", "module-in-progress"],
+    "verification": "Live node checked 2026-12-13; widths 240/60 px checked, full visual matrix not certified."
+  },
+  {
+    "id": "breadcrumbs-item-react",
+    "name": "breadcrumbs item",
+    "figma": "2398:2578",
+    "files": ["src/components/LessonDesignSystem.jsx", "src/styles/lesson-completed.css"],
+    "selectors": [".lesson-breadcrumbs__item"],
+    "implementedStates": ["link", "current"],
+    "verification": "Live node checked 2026-12-13; 10 px text and 12 px chevron checked, full visual matrix not certified."
+  },
+  {
+    "id": "tabs-react",
+    "name": "tabs",
+    "figma": "87881:5529",
+    "files": ["src/pages/CoursePassport.jsx", "src/styles/course-passport.css", "design-system/components/tab-item.css"],
+    "selectors": [".passport-curriculum__tabs", ".ds-tab-item"],
+    "implementedStates": ["active", "default"],
+    "verification": "Live node and tab item variants checked 2026-12-13; passport demo keeps static tabs by user decision."
+  },
+  {
+    "id": "plan-accordion-react",
+    "name": "plan accordion",
+    "figma": "87780:1349",
+    "files": ["src/pages/CoursePassport.jsx", "src/styles/course-passport.css"],
+    "selectors": [".passport-module"],
+    "implementedStates": ["open", "close", "complete", "in-progress", "not-started"],
+    "verification": "Live node checked 2026-12-13; open/close block geometry checked, full visual matrix not certified."
+  },
+  {
+    "id": "result-banner-react",
+    "name": "result banner",
+    "figma": "87780:1432",
+    "files": ["src/pages/TestResult.jsx", "src/styles/test-result.css"],
+    "selectors": [".result-score"],
+    "implementedStates": ["result-demo"],
+    "verification": "Live node checked 2026-12-13; component trace only, no full pixel comparison."
+  }
+]

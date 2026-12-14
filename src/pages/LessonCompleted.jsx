@@ -6,12 +6,12 @@ import { CourseMenu, Breadcrumbs, CourseSteps, LessonIconButton, LessonFeedback 
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 
-const title = 'Тема 1. Семейные сценарии и созависимость: диагностика, динамика, терапия';
+const title = 'Семейные сценарии и созависимость: диагностика, динамика, терапия';
 const sections = [
   {
     heading: 'Как формируются семейные сценарии',
     paragraphs: [
-      'Семейный сценарий — это повторяющийся способ строить отношения, который человек усваивает в раннем опыте. Он может проявляться в выборе партнёра, распределении ответственности, привычных реакциях на конфликт и ожиданиях от близких. Важно рассматривать такой сценарий как гипотезу для исследования, а не как неизменную черту личности.',
+      'Семейный сценарий — это повторяющийся способ строить отношения, который человек усваивает в раннем опыте. Он может проявляться в выборе партнёра, распределении ответственности, привычных реакциях на конфликт и ожиданиях от близких. Важно рассматривать такой сценарий как гипотезу для исследования, а не как неизменную черту личности.',
       'В клинической беседе обратите внимание на повторяющиеся эпизоды: кто первым замечает напряжение, кто пытается его снять и что происходит после ссоры. Полезно спросить: «Бывали ли похожие ситуации в других отношениях?» Так становится заметно, какую роль человек берёт на себя и каких последствий ожидает.',
       'Исследуйте, как в семье говорили о чувствах, просьбах и границах. Например, ребёнок мог привыкнуть отвечать за настроение взрослых или избегать несогласия, чтобы сохранить близость. Во взрослом возрасте эта стратегия иногда сохраняется, хотя обстоятельства уже изменились.',
       'Не делайте вывод по одному эпизоду. Сопоставьте рассказ человека с его текущими отношениями, обратите внимание на исключения и обсудите свои наблюдения бережно. Задача специалиста — помочь увидеть закономерность и пространство для выбора, а не назначить виновного.',
@@ -47,7 +47,7 @@ function TestDetailIcon({ name }) {
   return <span className="test-dialog__icon" aria-hidden="true"><span className={`test-dialog__icon-art test-dialog__icon-art--${name}`} /></span>;
 }
 
-function TestIntroductionDialog({ onClose, onStart }) {
+function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
   const dialogRef = useRef(null);
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -71,27 +71,30 @@ function TestIntroductionDialog({ onClose, onStart }) {
     <Backdrop onClick={onClose} />
     <section ref={dialogRef} className="test-dialog" role="dialog" aria-modal="true" aria-labelledby="test-dialog-title" aria-describedby="test-dialog-description" tabIndex={-1}>
       <button className="test-dialog__close" type="button" aria-label="Закрыть" onClick={onClose}><span className="test-dialog__close-art" aria-hidden="true" /></button>
-      <header className="test-dialog__header"><h2 id="test-dialog-title">Тема 1. Тестирование</h2><p id="test-dialog-description">После изучения материала Вам необходимо пройти тестирование, чтобы получить оценку</p></header>
+      <header className="test-dialog__header"><h2 id="test-dialog-title">Тема {topicNumber}. Тестирование</h2><p id="test-dialog-description">После изучения материала Вам необходимо пройти тестирование, чтобы получить оценку</p></header>
       <div className="test-dialog__details">{testDetails.map(detail => <div className="test-dialog__row" key={detail.icon}><TestDetailIcon name={detail.icon} /><div className="test-dialog__copy"><h3>{detail.title}</h3>{detail.description && <p>{detail.description}</p>}</div></div>)}</div>
       <div className="test-dialog__footer"><Button className="test-dialog__start" size="m" onClick={onStart}>Начать тестирование</Button></div>
     </section>
   </div>, document.body);
 }
 
-export default function LessonCompleted() {
+export default function LessonCompleted({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [testIntroductionOpen, setTestIntroductionOpen] = useState(false);
+  const moduleNumber = continuing ? 2 : 1;
+  const topicNumber = continuing ? 4 : 1;
+  const homeHref = `/features/main/learning-${continuing ? 'continue' : 'entry'}.html`;
   return <div className="lesson-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
-    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} />
+    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} activeModule={moduleNumber} activeTopic={topicNumber} homeHref={homeHref} />
     <div className="lesson-page__column">
-      <Topbar balance={0} />
+      <Topbar balance={continuing ? 36 : 0} />
       <main className="lesson-main">
-        <Breadcrumbs />
+        <Breadcrumbs homeHref={homeHref} moduleNumber={moduleNumber} topicNumber={topicNumber} />
         <CourseSteps />
         <article className="lesson-article">
           <div className="lesson-article__inner">
-            <header className="lesson-article__header"><div><h1>{title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div><div className="lesson-article__tools"><LessonIconButton icon="check" label="Отметить выполненным" disabled /><LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} /></div></header>
+            <header className="lesson-article__header"><div><h1>Тема {topicNumber}. {title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div><div className="lesson-article__tools"><LessonIconButton icon="check" label="Отметить выполненным" disabled /><LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} /></div></header>
             <div className="lesson-article__body">{sections.map(section => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}</div>
             <footer className="lesson-article__footer"><LessonFeedback /><Button className="lesson-next" size="m" onClick={() => setTestIntroductionOpen(true)}>Следующее задание</Button></footer>
           </div>
@@ -99,6 +102,6 @@ export default function LessonCompleted() {
       </main>
       <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
     </div>
-    {testIntroductionOpen && <TestIntroductionDialog onClose={() => setTestIntroductionOpen(false)} onStart={() => { window.location.href = '/features/main/test-questions.html'; }} />}
+    {testIntroductionOpen && <TestIntroductionDialog topicNumber={topicNumber} onClose={() => setTestIntroductionOpen(false)} onStart={() => { window.location.href = `/features/main/test-questions${continuing ? '-continue' : ''}.html`; }} />}
   </div>;
 }

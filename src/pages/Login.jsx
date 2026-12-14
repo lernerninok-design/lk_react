@@ -84,7 +84,7 @@ export default function Login() {
             {"Новый пользователь"}
           </Button>
           <Button as="a" className="ds-auth-button" href="/features/main/learning-continue.html">
-            {"Уже прошёл курс"}
+            {"Уже прохожу курс"}
           </Button>
         </div>
       </section>

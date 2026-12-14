@@ -62,6 +62,12 @@ def check(root: Path, pages: list[str] | None) -> tuple[list[str], list[str]]:
     figma = read_json(ds / "indexes/figma.json")
     failures = []
     source_components = by_id(catalog["components"], "components.json")
+    adapter_source = by_id(read_json(ds / "react-adapters.json"), "React adapters")
+    failures += difference("React adapters", adapter_source, local.get("reactAdaptersById", {}))
+    for adapter in adapter_source.values():
+        for name in adapter["files"]:
+            if not local_path(root, name).is_file():
+                failures.append(f"{adapter['id']}: missing adapter file: {name}")
     actual_components = {}
     shared_tokens = tokens(local_path(ds, catalog["tokens"]).read_text(encoding="utf-8"))
     for identifier, entry in source_components.items():

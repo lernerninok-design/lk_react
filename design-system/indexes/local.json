@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "purpose": "Индекс фактического локального кэша; пересобирать после каждой синхронизации.",
   "sourceOfTruth": "design-system/components.json и design-system/tokens.css",
-  "lastCheckedAgainstFilesAt": "2026-12-12",
-  "componentCount": 17,
+  "lastCheckedAgainstFilesAt": "2026-12-13",
+  "componentCount": 18,
   "tokenCount": 76,
   "componentsById": {
     "auth-button": {
@@ -586,6 +586,152 @@
         "default"
       ],
       "source": "design-system/components.json"
+    },
+    "tab-item": {
+      "name": "tab item",
+      "markup": "components/tab-item.html",
+      "styles": "components/tab-item.css",
+      "figma": {
+        "componentSet": "2406:313",
+        "tabs": "87881:5529"
+      },
+      "selectors": [
+        ".ds-tab-item"
+      ],
+      "tokenRefs": [
+        "--color-grey-100",
+        "--color-border-accent",
+        "--color-text-secondary",
+        "--color-text-disabled",
+        "--color-background-secondary",
+        "--color-accent-500",
+        "--font-family-base",
+        "--typography-button-s-weight",
+        "--typography-button-s-size",
+        "--typography-button-s-height"
+      ],
+      "dependencies": [],
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disable"
+      ]
+    }
+  },
+  "reactAdaptersById": {
+    "header-react": {
+      "id": "header-react",
+      "name": "header",
+      "figma": "87780:1035",
+      "files": [
+        "src/components/Topbar.jsx",
+        "src/styles/learning-shared.css",
+        "src/styles/lesson-completed.css"
+      ],
+      "selectors": [
+        ".topbar",
+        ".lesson-page .topbar"
+      ],
+      "implementedStates": [
+        "default",
+        "balance-0",
+        "balance-36"
+      ],
+      "verification": "Live node checked 2026-12-13; geometry and avatar 28 px checked, full visual matrix not certified."
+    },
+    "course-menu-react": {
+      "id": "course-menu-react",
+      "name": "course menu",
+      "figma": "87780:1182",
+      "files": [
+        "src/components/LessonDesignSystem.jsx",
+        "src/styles/lesson-completed.css"
+      ],
+      "selectors": [
+        ".lesson-menu"
+      ],
+      "implementedStates": [
+        "open",
+        "close",
+        "hidden",
+        "module-complete",
+        "module-in-progress"
+      ],
+      "verification": "Live node checked 2026-12-13; widths 240/60 px checked, full visual matrix not certified."
+    },
+    "breadcrumbs-item-react": {
+      "id": "breadcrumbs-item-react",
+      "name": "breadcrumbs item",
+      "figma": "2398:2578",
+      "files": [
+        "src/components/LessonDesignSystem.jsx",
+        "src/styles/lesson-completed.css"
+      ],
+      "selectors": [
+        ".lesson-breadcrumbs__item"
+      ],
+      "implementedStates": [
+        "link",
+        "current"
+      ],
+      "verification": "Live node checked 2026-12-13; 10 px text and 12 px chevron checked, full visual matrix not certified."
+    },
+    "tabs-react": {
+      "id": "tabs-react",
+      "name": "tabs",
+      "figma": "87881:5529",
+      "files": [
+        "src/pages/CoursePassport.jsx",
+        "src/styles/course-passport.css",
+        "design-system/components/tab-item.css"
+      ],
+      "selectors": [
+        ".passport-curriculum__tabs",
+        ".ds-tab-item"
+      ],
+      "implementedStates": [
+        "active",
+        "default"
+      ],
+      "verification": "Live node and tab item variants checked 2026-12-13; passport demo keeps static tabs by user decision."
+    },
+    "plan-accordion-react": {
+      "id": "plan-accordion-react",
+      "name": "plan accordion",
+      "figma": "87780:1349",
+      "files": [
+        "src/pages/CoursePassport.jsx",
+        "src/styles/course-passport.css"
+      ],
+      "selectors": [
+        ".passport-module"
+      ],
+      "implementedStates": [
+        "open",
+        "close",
+        "complete",
+        "in-progress",
+        "not-started"
+      ],
+      "verification": "Live node checked 2026-12-13; open/close block geometry checked, full visual matrix not certified."
+    },
+    "result-banner-react": {
+      "id": "result-banner-react",
+      "name": "result banner",
+      "figma": "87780:1432",
+      "files": [
+        "src/pages/TestResult.jsx",
+        "src/styles/test-result.css"
+      ],
+      "selectors": [
+        ".result-score"
+      ],
+      "implementedStates": [
+        "result-demo"
+      ],
+      "verification": "Live node checked 2026-12-13; component trace only, no full pixel comparison."
     }
   },
   "tokensByName": {

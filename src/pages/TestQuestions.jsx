@@ -30,21 +30,24 @@ function TestQuestion({ question, number }) {
   return <fieldset className="test-question"><legend>{number}. {question.title}</legend><div className="test-question__answers">{question.answers.map((answer, index) => <label className="test-question__option" key={answer}><span className="test-question__check-wrap"><input type="checkbox" name={`question-${number}`} value={String(index)} /></span><span>{String.fromCharCode(65 + index)}. {answer}</span></label>)}</div></fieldset>;
 }
 
-export default function TestQuestions() {
+export default function TestQuestions({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
+  const moduleNumber = continuing ? 2 : 1;
+  const topicNumber = continuing ? 4 : 1;
+  const homeHref = `/features/main/learning-${continuing ? 'continue' : 'entry'}.html`;
   return <div className="lesson-page test-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
-    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} />
+    <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} activeModule={moduleNumber} activeTopic={topicNumber} homeHref={homeHref} />
     <div className="lesson-page__column">
-      <Topbar balance={0} />
+      <Topbar balance={continuing ? 36 : 0} />
       <main className="lesson-main test-main">
-        <Breadcrumbs />
+        <Breadcrumbs homeHref={homeHref} moduleNumber={moduleNumber} topicNumber={topicNumber} />
         <CourseSteps current="Тестирование" />
         <article className="lesson-article test-article">
           <div className="test-article__inner">
-            <header className="test-article__header"><h1>Тема 1. Тестовые вопросы</h1><RemainingTime /></header>
+            <header className="test-article__header"><h1>Тема {topicNumber}. Тестовые вопросы</h1><RemainingTime /></header>
             <div className="test-question-list">{questions.map((question, index) => <TestQuestion key={question.title} question={question} number={index + 1} />)}</div>
             <Pagination className="test-pagination" page={1} pages={2} />
-            <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = '/features/main/lesson-completed.html'; }}>Отменить</Button><Button size="m" onClick={() => { window.location.href = '/features/main/test-result.html'; }}>Далее</Button></footer>
+            <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = `/features/main/lesson-completed${continuing ? '-continue' : ''}.html`; }}>Отменить</Button><Button size="m" onClick={() => { window.location.href = `/features/main/test-result${continuing ? '-continue' : ''}.html`; }}>Далее</Button></footer>
           </div>
         </article>
       </main>
