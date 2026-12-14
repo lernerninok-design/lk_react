@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пять низкодетальных вариантов — ошибка и пересдача</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#24262a;background:#f1f2f4}*{box-sizing:border-box}
+    body{margin:0}.page{max-width:1360px;margin:auto;padding:32px 28px 64px}
+    h1{font-size:28px;margin:0 0 10px}h2{font-size:19px;margin:0}p{line-height:1.45}
+    .intro{max-width:850px;color:#5d626a;margin:0 0 24px}.path{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+    .path span{padding:7px 10px;border:1px solid #c8cbd0;border-radius:99px;background:white;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .variant{background:#fff;border:1px solid #c7cbd0;border-radius:14px;padding:20px;min-width:0}
+    .variant.chosen{border:2px solid #454a52;box-shadow:0 6px 22px #24262a15}
+    .variant-header{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:8px}
+    .tag{font-size:11px;white-space:nowrap;padding:5px 8px;border:1px solid #9ca1a8;border-radius:20px;background:#f4f5f6}
+    .variant p{font-size:13px;color:#626770;margin:0 0 16px}.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .frame{height:300px;min-width:0;border:1px solid #cdd0d5;border-radius:8px;background:#fafafa;overflow:hidden;display:flex;flex-direction:column}
+    .frame-label{font-size:11px;padding:8px 9px;border-bottom:1px solid #d9dce0;color:#50555d;background:#f1f2f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .frame-body{position:relative;padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+    .line{height:8px;background:#d7dade;border-radius:2px;flex:none}.line.short{width:55%}.line.medium{width:78%}
+    .block{border:1px solid #d1d4d8;background:white;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:7px;font-size:11px}
+    .block strong{font-size:12px}.button{border:1px solid #7d838c;background:#d9dce0;border-radius:5px;padding:7px;text-align:center;font-size:11px;font-weight:600}
+    .button.primary{background:#555b64;color:#fff;border-color:#555b64}.button.soft{background:#f2f3f4}
+    .small{font-size:10px;color:#737882}.spacer{flex:1}.row{display:flex;gap:6px}.row>*{flex:1}
+    .pill{align-self:start;border:1px solid #aeb3b9;border-radius:20px;padding:4px 7px;font-size:10px;background:#f0f1f2}
+    .bar{height:22px;background:#e6e8ea;border-radius:4px}.sidebar{position:absolute;left:0;top:0;bottom:0;width:30%;border-right:1px solid #d3d6da;background:#eceef0}
+    .sidebar:before{content:"";display:block;width:68%;height:8px;background:#c3c7cd;margin:18px auto;border-radius:2px;box-shadow:0 28px #c3c7cd,0 56px #c3c7cd}
+    .with-sidebar{padding-left:34%}.drawer{position:absolute;right:4px;top:5px;bottom:5px;width:62%;background:#fff;border:1px solid #aeb3b9;border-radius:7px;padding:9px;display:flex;flex-direction:column;gap:8px;box-shadow:-5px 0 8px #0001}
+    .overlay{position:absolute;inset:0;background:#4449;display:grid;place-items:center;padding:8px}
+    .modal{width:92%;background:#fff;border:1px solid #aeb3b9;border-radius:7px;padding:12px;display:flex;flex-direction:column;gap:9px;text-align:center;font-size:11px}
+    .steps{display:flex;gap:4px}.steps span{height:6px;flex:1;background:#d6d9dd;border-radius:4px}.steps .on{background:#60666e}
+    .checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}.checklist li{font-size:10px;border:1px solid #d4d7db;border-radius:5px;background:white;padding:6px}
+    .checklist li:before{content:"○";margin-right:5px}.checklist li.done:before{content:"✓"}
+    .selected-note{font-size:11px;margin-top:12px;padding:8px 10px;border-left:3px solid #555b64;background:#f2f3f4}
+    .score-rail{display:grid;grid-template-columns:1.3fr .7fr;gap:6px;flex:1}.rail{border-left:1px solid #cbd0d5;padding-left:6px;display:flex;flex-direction:column;gap:6px}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}@media(max-width:520px){.page{padding:18px}.variant{padding:13px}.frames{gap:5px}.frame{height:290px}.frame-body{padding:6px}.block{padding:5px}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <h1>Ошибка теста → пересдача</h1>
+  <p class="intro">Низкодетальные варианты одного UserFlow. Серые прямоугольники показывают структуру и приоритет действий; типографика, цвета и детали дизайн-системы здесь намеренно не прорабатываются. Все варианты сохраняют два обязательных диалога: начало повторного теста и отправку результата.</p>
+  <div class="path" aria-label="Основной маршрут"><span>Уведомление</span><span>Оценка 10/40</span><span>Разбор ошибок</span><span>Диалог: 2 попытки</span><span>Повторный тест</span><span>В ожидании</span><span>Отправлено</span><span>Главная</span></div>
+  <div class="grid">
+    <article class="variant">
+      <div class="variant-header"><h2>1. Текущий путь</h2><span class="tag">Базовый</span></div>
+      <p>Существующие страницы и боковое окно. Минимум изменений, но смысл следующего шага распределён между экранами.</p>
+      <div class="frames">
+        <div class="frame"><div class="frame-label">Главная + окно</div><div class="frame-body"><div class="sidebar"></div><div class="with-sidebar"><div class="line medium"></div><div class="line"></div></div><div class="drawer"><strong>Уведомления</strong><div class="line"></div><div class="block"><span>Новости о курсе</span><div class="button soft">Посмотреть ошибки и пересдать</div></div><div class="block"><div class="line medium"></div></div></div></div></div>
+        <div class="frame"><div class="frame-label">Оценка → разбор</div><div class="frame-body"><div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><div class="block"><strong>Тест не пройден</strong><div class="line short"></div><div>10 из 40 баллов</div></div><div class="button soft">Смотреть ответы</div><div class="block"><strong>Ошибка 1 / правильный ответ</strong><div class="line"></div></div><div class="spacer"></div><div class="button primary">Далее</div></div></div>
+        <div class="frame"><div class="frame-label">Пересдача → отправка</div><div class="frame-body"><div class="overlay"><div class="modal"><strong>Тестирование</strong><span>2 попытки · 30 минут</span><div class="button primary">Начать тестирование</div></div></div></div></div>
+      </div>
+    </article>
+
+    <article class="variant chosen">
+      <div class="variant-header"><h2>2. Очередь действий</h2><span class="tag">Кандидат для проверки</span></div>
+      <p>На результате и в разборе виден один следующий шаг. Уже знакомые страницы остаются, а путь ученика становится явным.</p>
+      <div class="frames">
+        <div class="frame"><div class="frame-label">Уведомление</div><div class="frame-body"><div class="block"><strong>Тест не пройден</strong><span>Результат: 10 из 40</span><span>Сначала посмотрите ошибки</span><div class="button primary">Разобрать ошибки</div></div><div class="spacer"></div><div class="small">Остальные уведомления ниже</div></div></div>
+        <div class="frame"><div class="frame-label">Разбор + следующий шаг</div><div class="frame-body"><div class="pill">Шаг 1 из 2 · Разбор</div><div class="block"><strong>Вопрос 1</strong><span>Ваш ответ — неверно</span><span>Правильный ответ + пояснение</span></div><div class="block"><strong>Вопрос 2</strong><div class="line medium"></div></div><div class="spacer"></div><div class="button primary">Перейти к пересдаче</div></div></div>
+        <div class="frame"><div class="frame-label">Диалог → ожидание</div><div class="frame-body"><div class="pill">Шаг 2 из 2 · Пересдача</div><div class="block"><strong>Перед началом</strong><span>Осталось 2 попытки · 30 минут</span><div class="button primary">Начать тестирование</div></div><div class="spacer"></div><div class="block"><strong>В ожидании</strong><span>– из 40 · осталось 1</span><div class="button primary">Отправить на проверку</div></div></div></div>
+      </div>
+      <div class="selected-note">Выбран для следующей пользовательской проверки: ясный следующий шаг при небольшой цене изменений.</div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-header"><h2>3. Статусная шкала</h2><span class="tag">Навигация</span></div>
+      <p>Одна видимая шкала состояния связывает ошибку, разбор, пересдачу и ожидание. Хороша для ориентации, но добавляет новый повторяющийся блок.</p>
+      <div class="frames">
+        <div class="frame"><div class="frame-label">Уведомление</div><div class="frame-body"><div class="block"><strong>Тест: действие нужно</strong><div class="steps"><span class="on"></span><span></span><span></span></div><span>Разбор → повтор → проверка</span><div class="button primary">Продолжить</div></div></div></div>
+        <div class="frame"><div class="frame-label">Разбор</div><div class="frame-body"><div class="steps"><span class="on"></span><span class="on"></span><span></span></div><div class="block"><strong>1. Ошибка и ответ</strong><div class="line"></div><div class="line medium"></div></div><div class="block"><strong>2. Ошибка и ответ</strong><div class="line"></div></div><div class="spacer"></div><div class="button primary">Следующий шаг</div></div></div>
+        <div class="frame"><div class="frame-label">Ожидание</div><div class="frame-body"><div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span></div><div class="block"><strong>На проверке</strong><span>До 48 часов</span></div><div class="spacer"></div><div class="button primary">Следующая тема</div></div></div>
+      </div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-header"><h2>4. Разбор с боковой опорой</h2><span class="tag">Контекст</span></div>
+      <p>Вопросы и счёт видны одновременно. Полезно при длинном разборе, но требует перестройки центрального блока и хуже сжимается.</p>
+      <div class="frames">
+        <div class="frame"><div class="frame-label">Сводка</div><div class="frame-body"><div class="score-rail"><div class="block"><strong>Уведомление</strong><span>Ошибки в тесте</span><div class="button primary">Открыть разбор</div></div><div class="rail"><div class="pill">10/40</div><div class="line"></div></div></div></div></div>
+        <div class="frame"><div class="frame-label">Вопросы + счёт</div><div class="frame-body"><div class="score-rail"><div class="block"><strong>Вопрос 1</strong><span>Ваш ответ</span><span>Правильный ответ</span><div class="line"></div><strong>Вопрос 2</strong><div class="line"></div></div><div class="rail"><strong>10/40</strong><span class="small">2 ошибки</span><div class="button primary">Повторить</div></div></div></div></div>
+        <div class="frame"><div class="frame-label">Результат</div><div class="frame-body"><div class="score-rail"><div class="block"><strong>В ожидании</strong><span>– из 40</span><div class="button primary">Отправить</div></div><div class="rail"><span class="small">1 попытка</span><span class="small">До 48 часов</span></div></div></div></div>
+      </div>
+    </article>
+
+    <article class="variant">
+      <div class="variant-header"><h2>5. Сценарий по шагам</h2><span class="tag">Фокус</span></div>
+      <p>По одному решению на экране. Снижает нагрузку, но заменяет привычную навигацию и создаёт больше новых страниц.</p>
+      <div class="frames">
+        <div class="frame"><div class="frame-label">Шаг 1 · понять ошибку</div><div class="frame-body"><div class="pill">1 / 4</div><div class="spacer"></div><div class="block"><strong>Тест не пройден</strong><span>10 из 40 баллов</span></div><div class="button primary">Разобрать ответы</div><div class="spacer"></div></div></div>
+        <div class="frame"><div class="frame-label">Шаг 2 · исправить</div><div class="frame-body"><div class="pill">2 / 4</div><div class="block"><strong>Что пошло не так</strong><div class="line"></div><div class="line medium"></div></div><div class="spacer"></div><div class="button primary">Повторить тест</div></div></div>
+        <div class="frame"><div class="frame-label">Шаги 3–4 · завершить</div><div class="frame-body"><div class="pill">3 / 4</div><div class="block"><strong>Осталось 2 попытки</strong><div class="button primary">Начать</div></div><div class="spacer"></div><div class="block"><strong>Отправлено</strong><span>Проверка до 48 часов</span></div></div></div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>
