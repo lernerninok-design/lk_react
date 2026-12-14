@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Button } from './DesignSystem';
 import { HighlightedText, SearchResultTitle, searchItems, searchResultsHref } from './SearchContent';
 
-export default function Topbar({ balance }) {
+export default function Topbar({ balance, notificationsOpen = false, onNotificationsToggle }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const searchRef = useRef(null);
@@ -39,7 +39,7 @@ export default function Topbar({ balance }) {
         <div className="topbar__actions">
           <div className="topbar__utility" aria-label="Быстрые действия">
             <button className="topbar__icon-button" type="button" aria-label="Избранное"><img src="/assets/a21549819ddbfecc.svg" width="20" height="20" alt="" /></button>
-            <button className="topbar__icon-button" type="button" aria-label="Уведомления"><img src="/assets/7fb09fea141869d6.svg" width="20" height="20" alt="" /></button>
+            <button className="topbar__icon-button topbar__notification-button" type="button" aria-label="Уведомления" aria-expanded={onNotificationsToggle ? notificationsOpen : undefined} aria-controls={onNotificationsToggle ? "notification-drawer" : undefined} onClick={onNotificationsToggle}><img src="/assets/7fb09fea141869d6.svg" width="20" height="20" alt="" />{onNotificationsToggle && <span className="topbar__notification-badge" aria-hidden="true" />}</button>
             <button className="topbar__icon-button" type="button" aria-label="Сообщения"><img src="/assets/ef07de3021a8428f.svg" width="20" height="20" alt="" /></button>
           </div>
           <button className="topbar__balance" type="button" aria-label={`Баланс: ${balance} рублей`} onClick={() => window.history.back()}><img src="/assets/ruble-bold.svg" width="20" height="20" alt="" /><span>{balance}</span></button>

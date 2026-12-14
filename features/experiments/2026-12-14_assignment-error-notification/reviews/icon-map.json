@@ -1,0 +1,29 @@
+{
+  "icons": [
+    {
+      "usage": "topbar active bell",
+      "figmaNode": "36655:47592",
+      "asset": "public/assets/7fb09fea141869d6.svg",
+      "source": "src/components/Topbar.jsx"
+    },
+    {
+      "usage": "unread notification bell",
+      "figmaNode": "87780:1854",
+      "asset": "public/assets/notification-bell-new.svg",
+      "source": "src/components/NotificationDrawer.jsx"
+    },
+    {
+      "usage": "read notification bell",
+      "figmaNode": "87780:1841",
+      "asset": "public/assets/notification-bell-read.svg",
+      "source": "src/components/NotificationDrawer.jsx"
+    },
+    {
+      "usage": "notification menu dots",
+      "figmaNode": "87780:1854",
+      "asset": "public/assets/notification-menu-dots.svg",
+      "source": "src/components/NotificationDrawer.jsx"
+    }
+  ],
+  "gap": "Close X is drawn with CSS from supplied drawer reference; no exported Figma asset was provided."
+}

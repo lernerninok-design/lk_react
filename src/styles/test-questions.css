@@ -19,3 +19,15 @@
 .test-article__footer{position:relative;top:2px;display:flex;align-items:center;justify-content:space-between}
 .test-article__cancel.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
 .test-article__cancel.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
+
+.test-page--review .test-remaining{color:#b4bdcb}
+.test-page--review .test-remaining__chip{background:var(--color-background-primary);color:#b4bdcb;font:500 16px/20px var(--font-family-base)}
+.test-page--review .test-question__option{cursor:default}
+.test-page--review .test-question__option input{cursor:default}
+.test-page--review .test-question__option input:disabled{opacity:1}
+.test-page--review .test-question__option--incorrect input{border-color:#ffebed;background:#ffebed}
+.test-page--review .test-question__option--incorrect input:checked::after{background:#ef4444}
+.test-page--review .test-question__option--correct input{border-color:#22c55e;background:var(--color-white)}
+.test-question__explanation{margin:8px 0 0 44px;color:#ef4444;font:400 14px/20px var(--font-family-base)}
+.test-question__explanation a,.test-question__reference{color:inherit;text-decoration:underline}
+.test-page--review .test-article__cancel.ds-button{min-width:215px}

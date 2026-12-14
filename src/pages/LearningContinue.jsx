@@ -1,6 +1,8 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
+import NotificationDrawer from '../components/NotificationDrawer';
+import '../styles/notifications.css';
 import { Bonus, Button } from '../components/DesignSystem';
 import Sidebar from '../components/Sidebar';
 import WebinarCard from '../components/WebinarCard';
@@ -11,6 +13,7 @@ import { get, set } from '../storage';
 import '../styles/learning-continue.css';
 export default function LearningPage() {
   const [collapsed, setCollapsed] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [webinars, setWebinars] = useState(initialWebinars);
   const [programs, setPrograms] = useState(initialPrograms);
   const [onboarding, setOnboarding] = useState(false);
@@ -22,7 +25,8 @@ export default function LearningPage() {
   return (
     <>
       <div className={"canvas" + (collapsed ? " sidebar-collapsed" : "")}>
-        <Topbar balance={36} />
+        <Topbar balance={36} notificationsOpen={notificationsOpen} onNotificationsToggle={() => setNotificationsOpen(value => !value)} />
+        {notificationsOpen && <NotificationDrawer onClose={() => setNotificationsOpen(false)} />}
         <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="learning" />
         <main className="main-shell" aria-label="Содержимое страницы">
           <section className="course-card" aria-label="Текущий курс">

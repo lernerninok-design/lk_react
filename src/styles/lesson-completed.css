@@ -100,3 +100,5 @@ html,body{min-width:0}
 .test-dialog__copy h3{margin:0;font:500 14px/20px var(--font-family-base)}
 .test-dialog__copy p{margin:0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
 .test-dialog__footer{display:flex;justify-content:center}
+
+.lesson-steps__item[data-state="failed"] .lesson-steps__marker-fill{background:#ef4444}

@@ -47,7 +47,7 @@ function TestDetailIcon({ name }) {
   return <span className="test-dialog__icon" aria-hidden="true"><span className={`test-dialog__icon-art test-dialog__icon-art--${name}`} /></span>;
 }
 
-function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
+export function TestIntroductionDialog({ onClose, onStart, topicNumber, attempts = 3 }) {
   const dialogRef = useRef(null);
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -72,7 +72,7 @@ function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
     <section ref={dialogRef} className="test-dialog" role="dialog" aria-modal="true" aria-labelledby="test-dialog-title" aria-describedby="test-dialog-description" tabIndex={-1}>
       <button className="test-dialog__close" type="button" aria-label="Закрыть" onClick={onClose}><span className="test-dialog__close-art" aria-hidden="true" /></button>
       <header className="test-dialog__header"><h2 id="test-dialog-title">Тема {topicNumber}. Тестирование</h2><p id="test-dialog-description">После изучения материала Вам необходимо пройти тестирование, чтобы получить оценку</p></header>
-      <div className="test-dialog__details">{testDetails.map(detail => <div className="test-dialog__row" key={detail.icon}><TestDetailIcon name={detail.icon} /><div className="test-dialog__copy"><h3>{detail.title}</h3>{detail.description && <p>{detail.description}</p>}</div></div>)}</div>
+      <div className="test-dialog__details">{testDetails.map(detail => <div className="test-dialog__row" key={detail.icon}><TestDetailIcon name={detail.icon} /><div className="test-dialog__copy"><h3>{detail.icon === "pen" ? `У Вас будет ${attempts} попытки.` : detail.title}</h3>{detail.description && <p>{detail.description}</p>}</div></div>)}</div>
       <div className="test-dialog__footer"><Button className="test-dialog__start" size="m" onClick={onStart}>Начать тестирование</Button></div>
     </section>
   </div>, document.body);
