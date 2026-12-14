@@ -21,6 +21,7 @@ export default defineConfig({
         testResultContinue: resolve(import.meta.dirname, 'features/main/test-result-continue.html'),
         coursePassport: resolve(import.meta.dirname, 'features/main/course-passport.html'),
         coursePassportContinue: resolve(import.meta.dirname, 'features/main/course-passport-continue.html'),
+        searchResults: resolve(import.meta.dirname, 'features/main/search-results.html'),
         root: resolve(import.meta.dirname, 'index.html'),
       },
     },

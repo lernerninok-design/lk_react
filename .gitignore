@@ -3,7 +3,7 @@ config/
 !config/README.md
 
 # rag index (rebuildable)
-.rag/
+.rag/*
 !.rag/README.md
 
 # traces

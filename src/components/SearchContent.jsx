@@ -1,0 +1,62 @@
+import React from 'react';
+
+export const searchResultHref = '/features/main/lesson-completed.html';
+export const searchResultsHref = query => `/features/main/search-results.html?q=${encodeURIComponent(query.trim())}`;
+
+export const searchItems = [
+  {
+    title: 'Психология общения: как строится диалог',
+    course: 'Основы психологического консультирования',
+    excerpt: 'Психология общения помогает замечать, как вопросы, паузы и интонация меняют ход разговора. Разберём примеры из практики.',
+  },
+  {
+    title: 'Клиническая психология: методы наблюдения',
+    course: 'Клиническая психология',
+    excerpt: 'На занятии сравним беседу и наблюдение, а затем обсудим, как психология помогает описывать поведение без поспешных выводов.',
+  },
+  {
+    title: 'Семейные отношения и психология привязанности',
+    course: 'Психоаналитический подход в клинической практике',
+    excerpt: 'Как ранний опыт влияет на близость во взрослом возрасте? Психология привязанности предлагает несколько способов исследовать эту связь.',
+  },
+  {
+    title: 'Эмоции и стресс: психология саморегуляции',
+    course: 'Практика психологического консультирования',
+    excerpt: 'Изучим признаки стресса и простые способы восстановить внимание. Отдельно рассмотрим, где психология саморегуляции полезна специалисту.',
+  },
+  {
+    title: 'Психология развития: возрастные изменения',
+    course: 'Психология развития личности',
+    excerpt: 'Психология развития рассматривает изменения мышления и поведения на разных этапах жизни. В уроке есть примеры для подросткового возраста.',
+  },
+  {
+    title: 'Практика консультирования: психология запроса',
+    course: 'Основы психологического консультирования',
+    excerpt: 'Клиент начинает разговор с общей жалобы. Покажем, как уточнить запрос и какую роль здесь играет психология мотивации.',
+  },
+  {
+    title: 'Психология обучения и память',
+    course: 'Когнитивные процессы',
+    excerpt: 'Почему одни сведения запоминаются надолго, а другие быстро забываются? Психология обучения связывает это с вниманием и повторением.',
+  },
+];
+
+export function HighlightedText({ text, query }) {
+  const term = query.trim();
+  if (!term) return text;
+  const parts = [];
+  let start = 0;
+  let matchAt = text.toLocaleLowerCase('ru').indexOf(term.toLocaleLowerCase('ru'));
+  while (matchAt !== -1) {
+    if (matchAt > start) parts.push(text.slice(start, matchAt));
+    parts.push(<mark key={matchAt}>{text.slice(matchAt, matchAt + term.length)}</mark>);
+    start = matchAt + term.length;
+    matchAt = text.toLocaleLowerCase('ru').indexOf(term.toLocaleLowerCase('ru'), start);
+  }
+  if (start < text.length) parts.push(text.slice(start));
+  return parts;
+}
+
+export function SearchResultTitle({ item, query }) {
+  return <span className="search-result__title"><HighlightedText text={item.title} query={query} /></span>;
+}

@@ -1,0 +1,18 @@
+{
+  "scopeFiles": [
+    "src/components/Topbar.jsx",
+    "src/pages/SearchResults.jsx",
+    "src/styles/learning-shared.css",
+    "src/styles/search.css"
+  ],
+  "icons": [
+    {"usage":"шеврон каталога", "figmaNode":"87646:5860", "asset":"public/assets/lesson/chevron-down-primary-16.svg"},
+    {"usage":"ссылка «Все результаты»", "figmaNode":"87653:25", "asset":"public/assets/lesson/result-chevron-right-20.svg"},
+    {"usage":"очистка поискового запроса", "figmaNode":"87653:136", "asset":"public/assets/lesson/test-close-24.svg"},
+    {"usage":"избранное в шапке", "figmaNode":"87653:59", "asset":"public/assets/a21549819ddbfecc.svg"},
+    {"usage":"уведомления в шапке", "figmaNode":"87653:148", "asset":"public/assets/7fb09fea141869d6.svg"},
+    {"usage":"сообщения в шапке", "figmaNode":"87653:152", "asset":"public/assets/ef07de3021a8428f.svg"},
+    {"usage":"баланс в шапке", "figmaNode":"87721:1680", "asset":"public/assets/ruble-bold.svg"},
+    {"usage":"логотип страницы выдачи", "figmaNode":"87780:1055", "asset":"public/assets/cab50d245f06b7f3.svg"}
+  ]
+}

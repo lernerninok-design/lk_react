@@ -77,6 +77,13 @@
       "entry": "src/test-result-continue.jsx",
       "component": "src/pages/TestResult.jsx",
       "style": "src/styles/test-result.css"
+    },
+    {
+      "source": "features/experiments/2026-12-14_global-search/prototype/index.html",
+      "page": "features/main/search-results.html",
+      "entry": "src/search-results.jsx",
+      "component": "src/pages/SearchResults.jsx",
+      "style": "src/styles/search.css"
     }
   ],
   "components": {

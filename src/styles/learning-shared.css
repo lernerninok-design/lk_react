@@ -1,9 +1,10 @@
 @import '../../design-system/tokens.css';
+@import './search.css';
     *{box-sizing:border-box} html,body{margin:0} body{font-family:Montserrat,Arial,sans-serif;color:#202226;background:white;font-size:14px}
     .canvas{--layout-sidebar-width:240px;width:100%;min-width:0;max-width:1440px;min-height:100vh;position:relative;margin:auto;display:flex;flex-direction:column}
     .topbar{height:50px;margin-left:240px;width:calc(100% - 256px);padding:8px 32px 8px 40px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .topbar__catalog.ds-button{height:32px;min-height:32px;width:181px;padding:0 12px;border-radius:12px;font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer}
-    .topbar__catalog svg{display:block;width:16px;height:16px;flex:none}
+    .topbar__catalog-chevron{display:block;width:16px;height:16px;flex:none;background:currentColor;mask:url('/assets/lesson/chevron-down-primary-16.svg') center/16px 16px no-repeat}
     .topbar__icon-button img,.topbar__balance img{display:block;width:20px;height:20px;flex:none}
     .topbar__right{margin-left:auto;display:flex;align-items:center;gap:40px}
     .topbar__search{width:230px;height:32px;padding:0 16px;border:1px solid #e5e9f0;border-radius:12px;background:#fff;color:#1f2226;font:400 var(--typography-body-s-size)/var(--typography-body-s-height) var(--font-family-base);outline:none}
@@ -35,7 +36,7 @@
     .course-card__actions{display:flex;align-items:center;gap:24px}
     .course-card__start.ds-button{min-height:44px;padding:8px 24px;border:0;border-radius:12px;font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base);white-space:nowrap;cursor:pointer;text-decoration:none}
     .course-card__start.ds-button:hover{text-decoration:none}
-    .course-card__passport{padding:0;border:0;border-radius:8px;background:transparent;color:var(--color-text-secondary);font:var(--typography-body-s-medium-weight) 14px/19px var(--font-family-base);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;text-decoration:none}
+    .course-card__passport{padding:0;border:0;border-radius:8px;background:transparent;color:var(--color-text-secondary);font:var(--font-weight-regular) 14px/19px var(--font-family-base);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;text-decoration:none}
     .course-card__passport:hover{color:var(--color-text-primary)}
     .course-card button:focus-visible,.course-card__passport:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
     .course-card__panel-title img{display:block;width:16px;height:16px;flex:none}

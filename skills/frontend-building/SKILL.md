@@ -19,6 +19,7 @@ Progress:
 - [ ] 0. Run `python3 scripts/preflight.py`; require `PREFLIGHT: OK`.
 - [ ] 1. Select the route: approved reference page or chosen hypothesis.
 - [ ] 2. Inventory the supplied source and design-system matches.
+- [ ] 2a. Map every icon to a verified design-system variant and replace provisional icons.
 - [ ] 3. Define the semantic page tree and reusable component boundaries.
 - [ ] 4. Build the page or block and keep candidate/snapshot identical.
 - [ ] 5. Compare the result over local HTTP and write `reviews/frontend-build.md`.
@@ -37,6 +38,14 @@ use it as evidence, then rewrite it as production markup. Do not scan the
 whole Figma file when the supplied code/reference is sufficient. A plugin
 export does not by itself prove that a value is a design-system token.
 
+**2a. Icons.** Inspect every icon in the affected page or block. Find its exact
+design-system component, variant, size and color in Figma; use the exported
+local asset or verified local cache. Do not leave Unicode glyphs, emoji,
+hand-drawn inline SVGs or visually similar substitutes. Record each icon's
+usage, Figma node and local asset, plus the affected source files, in
+`reviews/icon-map.json`. If no exact match is available, report the gap and
+leave the icon check blocked.
+
 **3–4. Build.** Follow [component architecture](additional/component-architecture.md).
 Compose repeated cards from one component/template and instance data. Use
 semantic elements, a coherent heading hierarchy, Grid/Flex for layout,
@@ -48,7 +57,9 @@ approved process; never label a guessed value as a Figma match.
 **5–6. Verify.** Serve the actual page from the project root over HTTP at the
 approved viewport. Check component geometry, text wrapping, states and the
 requested width range. Record source, component tree, token mapping, deliberate
-exceptions and browser evidence in `reviews/frontend-build.md`. Include
+exceptions and browser evidence in `reviews/frontend-build.md`. Include a
+`## Icon mapping` section with `Icon verification: PASS` only after checking
+every affected icon in the browser. Include
 `Built SHA-256: <hex>` for the candidate file. Run:
 `python3 skills/frontend-building/scripts/validate.py --feature <folder> --page <relative-html-path>`.
 

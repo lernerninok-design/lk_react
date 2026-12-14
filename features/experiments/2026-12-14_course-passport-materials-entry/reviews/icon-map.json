@@ -1,0 +1,20 @@
+{
+  "scopeFiles": [
+    "src/components/PassportMaterials.jsx",
+    "src/styles/passport-materials.css"
+  ],
+  "icons": [
+    {"usage":"метка вебинара","figmaNode":"87646:5817","asset":"public/assets/course-passport/material-webinar.svg"},
+    {"usage":"метка лекции","figmaNode":"87646:5828","asset":"public/assets/course-passport/material-lecture.svg"},
+    {"usage":"метка чек-листа","figmaNode":"87646:5837","asset":"public/assets/course-passport/material-checklist.svg"},
+    {"usage":"метка презентации","figmaNode":"87646:5844","asset":"public/assets/course-passport/material-presentation.svg"},
+    {"usage":"ссылка на материал","figmaNode":"87653:48","asset":"public/assets/course-passport/material-link.svg"},
+    {"usage":"шеврон фильтра","figmaNode":"87646:5862","asset":"public/assets/course-passport/material-filter-chevron.svg"},
+    {"usage":"статус завершено","figmaNode":"87780:1168","asset":"public/assets/lesson/progress-complete-16.svg"},
+    {"usage":"статус в процессе","figmaNode":"87780:1170","asset":"public/assets/lesson/progress-half-16.svg"},
+    {"usage":"статус не начато","figmaNode":"87780:1173","asset":"public/assets/lesson/progress-16.svg"},
+    {"usage":"тема закрыта","figmaNode":"87646:5860","asset":"public/assets/lesson/chevron-down-primary-16.svg"},
+    {"usage":"тема открыта","figmaNode":"87652:14","asset":"public/assets/lesson/chevron-up-16.svg"},
+    {"usage":"модуль закрыт","figmaNode":"87646:5860","asset":"public/assets/lesson/chevron-down-primary-16.svg"}
+  ]
+}

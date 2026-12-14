@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Topbar from '../components/Topbar';
 import { Button } from '../components/DesignSystem';
 import { Breadcrumbs, CourseMenu } from '../components/LessonDesignSystem';
+import PassportMaterials from '../components/PassportMaterials';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 import '../styles/course-passport.css';
@@ -96,15 +97,16 @@ function ModuleTopics({ moduleNumber, topics, continuing, lessonHref }) {
 }
 
 function Curriculum({ continuing, lessonHref }) {
+  const [activeTab, setActiveTab] = useState(continuing ? 'Материалы' : 'Учебный план');
   const [openModules, setOpenModules] = useState(() => new Set([continuing ? 2 : 1]));
   const toggleModule = number => setOpenModules(current => {
     const next = new Set(current);
     if (next.has(number)) next.delete(number); else next.add(number);
     return next;
   });
-  return <section className="passport-curriculum" aria-label="Учебный план курса">
-    <div className="passport-curriculum__tabs">{curriculumTabs.map((tab, index) => <span className="ds-tab-item passport-curriculum__tab" data-state={index === 0 ? 'active' : 'default'} key={tab}>{tab}</span>)}</div>
-    <div className="passport-curriculum__modules">
+  return <section className="passport-curriculum" aria-label="Разделы паспорта курса">
+    <div className="passport-curriculum__tabs" role="tablist" aria-label="Разделы паспорта курса">{curriculumTabs.map(tab => tab === 'Учебный план' || tab === 'Материалы' ? <button className="ds-tab-item passport-curriculum__tab" role="tab" aria-selected={activeTab === tab} data-state={activeTab === tab ? 'active' : 'default'} onClick={() => setActiveTab(tab)} key={tab}>{tab}</button> : <span className="ds-tab-item passport-curriculum__tab" data-state="default" key={tab}>{tab}</span>)}</div>
+    {activeTab === 'Материалы' ? <PassportMaterials lessonHref={lessonHref} continuing={continuing} /> : <div className="passport-curriculum__modules">
       {curriculumModules.map((total, index) => <article className="passport-module" data-open={openModules.has(index + 1)} key={index}>
         <button className="passport-module__toggle" type="button" aria-expanded={openModules.has(index + 1)} aria-controls={`passport-module-${index + 1}-topics`} onClick={() => toggleModule(index + 1)}>
           <span className="passport-module__main">
@@ -122,7 +124,7 @@ function Curriculum({ continuing, lessonHref }) {
         </div>
         <Button className="passport-module__final-button" size="s" disabled>Перейти</Button>
       </article>
-    </div>
+    </div>}
   </section>;
 }
 

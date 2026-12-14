@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -33,6 +34,7 @@ REPORT_SECTIONS = (
     "## Source",
     "## Component hierarchy",
     "## Design-system mapping",
+    "## Icon mapping",
     "## Layout decisions",
     "## Verification",
     "## Audit handoff",
@@ -62,6 +64,78 @@ def relative_path(root: Path, value: str) -> Path:
     if path.is_absolute() or ".." in path.parts:
         raise ValueError(f"path must stay inside the project: {value}")
     return root / path
+
+
+def validate_icons(root: Path, base: Path, report_text: str) -> list[str]:
+    failures: list[str] = []
+    manifest_path = base / "reviews" / "icon-map.json"
+    if not manifest_path.is_file():
+        return [f"missing: {manifest_path.relative_to(root)}"]
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeError) as exc:
+        return [f"invalid icon-map.json: {exc}"]
+    scopes = manifest.get("scopeFiles")
+    icons = manifest.get("icons")
+    if not isinstance(scopes, list) or not scopes:
+        failures.append("icon-map.json needs nonempty scopeFiles")
+    if not isinstance(icons, list):
+        failures.append("icon-map.json needs an icons list")
+    if "Icon verification: PASS" not in report_text:
+        failures.append("frontend-build.md needs Icon verification: PASS")
+    referenced_assets: set[str] = set()
+    has_icon_markup = False
+    try:
+        index = json.loads((root / "design-system" / "indexes" / "figma.json").read_text(encoding="utf-8"))
+        known_nodes = index["componentsById"]
+    except (OSError, ValueError, KeyError) as exc:
+        return failures + [f"cannot load design-system Figma index: {exc}"]
+    for value in scopes if isinstance(scopes, list) else []:
+        if not isinstance(value, str):
+            failures.append("scopeFiles entries must be paths")
+            continue
+        try:
+            path = relative_path(root, value)
+        except ValueError as exc:
+            failures.append(str(exc))
+            continue
+        if not path.is_file():
+            failures.append(f"missing icon scope file: {value}")
+            continue
+        source = path.read_text(encoding="utf-8")
+        has_icon_markup = has_icon_markup or bool(re.search(r"<(?:img|svg)\b|mask\s*:", source, re.I))
+        referenced_assets.update("public" + match for match in re.findall(r"/assets/[A-Za-z0-9_./-]+\.svg", source))
+        if re.search(r"<svg\b", source, re.I) or any(symbol in source for symbol in ("▣", "▤", "☷", "▱")):
+            failures.append(f"provisional inline or glyph icon in {value}")
+        if "figma.com/api/mcp/asset/" in source:
+            failures.append(f"temporary Figma asset URL in {value}")
+    if has_icon_markup and isinstance(icons, list) and not icons:
+        failures.append("icon-map.json has no icons for icon-bearing source files")
+    mapped_assets: set[str] = set()
+    for item in icons if isinstance(icons, list) else []:
+        if not isinstance(item, dict) or not isinstance(item.get("usage"), str) or not item["usage"].strip():
+            failures.append("each icon needs a usage")
+            continue
+        node = item.get("figmaNode")
+        asset = item.get("asset")
+        if not isinstance(node, str) or node not in known_nodes:
+            failures.append(f"unindexed design-system node for {item['usage']}: {node}")
+        if not isinstance(asset, str) or not asset.startswith(("public/assets/", "design-system/assets/")):
+            failures.append(f"invalid local asset for {item['usage']}: {asset}")
+            continue
+        mapped_assets.add(asset)
+        try:
+            asset_path = relative_path(root, asset)
+        except ValueError as exc:
+            failures.append(str(exc))
+            continue
+        if not asset_path.is_file() or asset_path.stat().st_size == 0:
+            failures.append(f"missing or empty icon asset: {asset}")
+        elif asset_path.suffix == ".svg" and "<svg" not in asset_path.read_text(encoding="utf-8")[:500]:
+            failures.append(f"invalid SVG icon asset: {asset}")
+    for asset in sorted(referenced_assets - mapped_assets):
+        failures.append(f"unmapped SVG reference: {asset}")
+    return failures
 
 
 def validate_feature(root: Path, feature: str, page: str) -> list[str]:
@@ -95,6 +169,7 @@ def validate_feature(root: Path, feature: str, page: str) -> list[str]:
         failures.append("duplicate HTML ids: " + ", ".join(sorted(parser.duplicate_ids)))
     if parser.images_without_alt:
         failures.append(f"images without alt attribute: {parser.images_without_alt}")
+    failures.extend(validate_icons(root, base, report_text))
     return failures
 
 
