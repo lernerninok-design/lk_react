@@ -23,6 +23,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        install: resolve(import.meta.dirname, 'install.html'),
         login: resolve(import.meta.dirname, 'features/main/index.html'),
         entry: resolve(import.meta.dirname, 'features/main/learning-entry.html'),
         continue: resolve(import.meta.dirname, 'features/main/learning-continue.html'),

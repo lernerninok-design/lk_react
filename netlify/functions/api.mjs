@@ -1,10 +1,9 @@
 import { getDatabase } from '@netlify/database';
-import { materialTypes, validateMaterial } from '../../server/materials.mjs';
+import { materialTypes } from '../../server/materials.mjs';
 
 export const config = { path: '/api/*' };
 
 const fields = ['id', 'type', 'title', 'program', 'module', 'topic', 'teacher', 'length', 'source', 'available', 'cover', 'keywords', 'excerpt', 'href'];
-const editable = fields.filter(field => field !== 'id');
 const materialColumns = fields.join(', ');
 
 function json(value, status = 200) {
@@ -77,17 +76,7 @@ async function handle(request) {
   if (path === '/api/material-types' && method === 'GET') return json({ items: materialTypes });
   if (path === '/api/materials') {
     if (method === 'GET') return json(await listMaterials(db, url.searchParams));
-    if (method === 'POST') {
-      const item = validateMaterial(await body(request));
-      const values = fields.map(field => field === 'available' ? Boolean(item.available) : item[field]);
-      try {
-        const rows = await db.sql.unsafe(`INSERT INTO materials (${materialColumns}) VALUES (${fields.map((_, index) => `$${index + 1}`).join(', ')}) RETURNING ${materialColumns}`, values);
-        return json(rows[0], 201);
-      } catch (error) {
-        if (error.code === '23505') return json({ error: 'Материал с таким id уже существует' }, 409);
-        throw error;
-      }
-    }
+    if (method === 'POST') return json({ error: 'Изменение общей библиотеки в публичном демо отключено' }, 403);
     return json({ error: 'Метод не поддерживается' }, 405);
   }
   if (path.startsWith('/api/materials/')) {
@@ -97,16 +86,7 @@ async function handle(request) {
       const item = await getMaterial(db, id);
       return json(item ?? { error: 'Материал не найден' }, item ? 200 : 404);
     }
-    if (method === 'PUT') {
-      const item = validateMaterial(await body(request), id);
-      const values = [...editable.map(field => field === 'available' ? Boolean(item.available) : item[field]), id];
-      const rows = await db.sql.unsafe(`UPDATE materials SET ${editable.map((field, index) => `${field} = $${index + 1}`).join(', ')}, updated_at = now() WHERE id = $${values.length} RETURNING ${materialColumns}`, values);
-      return json(rows[0] ?? { error: 'Материал не найден' }, rows[0] ? 200 : 404);
-    }
-    if (method === 'DELETE') {
-      const rows = await db.sql.unsafe('DELETE FROM materials WHERE id = $1 RETURNING id', [id]);
-      return json(rows[0] ? { deleted: true } : { error: 'Материал не найден' }, rows[0] ? 200 : 404);
-    }
+    if (method === 'PUT' || method === 'DELETE') return json({ error: 'Изменение общей библиотеки в публичном демо отключено' }, 403);
     return json({ error: 'Метод не поддерживается' }, 405);
   }
   if (path.startsWith('/api/state/')) {
@@ -116,12 +96,7 @@ async function handle(request) {
       const rows = await db.sql.unsafe('SELECT value_json FROM app_state WHERE key = $1', [key]);
       return json({ value: rows[0] ? JSON.parse(rows[0].value_json) : null });
     }
-    if (method === 'PUT') {
-      const input = await body(request);
-      if (!input || typeof input !== 'object' || !Object.hasOwn(input, 'value')) throw { status: 400, message: 'Поле value обязательно' };
-      await db.sql.unsafe('INSERT INTO app_state (key, value_json) VALUES ($1, $2) ON CONFLICT (key) DO UPDATE SET value_json = EXCLUDED.value_json, updated_at = now()', [key, JSON.stringify(input.value)]);
-      return json({ value: input.value });
-    }
+    if (method === 'PUT') return json({ error: 'Личные данные сохраняются в браузере' }, 403);
     return json({ error: 'Метод не поддерживается' }, 405);
   }
   return json({ error: 'Неизвестный API' }, 404);
