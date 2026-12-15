@@ -17,7 +17,8 @@ async function files(dir) {
 const output = await files(dist);
 const precache = output
   .map(path => '/' + relative(dist, path).split('\\').join('/'))
-  .filter(path => path === '/features/main/index.html' || path === '/index.html' || path === '/offline.html' ||
+  .filter(path => path.startsWith('/features/main/') && path.endsWith('.html') ||
+    path === '/index.html' || path === '/install.html' || path === '/offline.html' ||
     path.startsWith('/assets/') && /\.(?:js|css)$/.test(path) ||
     path.startsWith('/icons/') || path === '/manifest.webmanifest' || path === '/register-sw.js')
   .sort();
@@ -32,7 +33,11 @@ const PAGES = 'lk-pages-${version}';
 const PRECACHE = ${JSON.stringify(precache)};
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)));
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
