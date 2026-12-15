@@ -63,10 +63,10 @@ async function staticFile(request, response, pathname) {
   const target = resolve(dist, '.' + (name.endsWith('/') ? `${name}index.html` : name));
   const pathWithinDist = relative(dist, target);
   if (pathWithinDist.startsWith('..') || isAbsolute(pathWithinDist)) return json(response, 403, { error: 'Доступ запрещён' });
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json; charset=utf-8' };
   try {
     const bytes = await readFile(target);
-    response.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'Cache-Control': name === '/sw.js' ? 'no-cache' : 'public, max-age=0', 'X-Content-Type-Options': 'nosniff' });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch { json(response, 404, { error: 'Файл не найден. Запустите npm run build.' }); }
 }
