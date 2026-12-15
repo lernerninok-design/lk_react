@@ -84,6 +84,22 @@
       "entry": "src/search-results.jsx",
       "component": "src/pages/SearchResults.jsx",
       "style": "src/styles/search.css"
+    },
+    {
+      "source": "features/experiments/2026-12-14_library/prototype/index.html",
+      "page": "features/main/library.html",
+      "entry": "src/library.jsx",
+      "component": "src/pages/Library.jsx",
+      "style": "src/styles/library.css",
+      "expectedHeadings": ["Библиотека"]
+    },
+    {
+      "source": "features/experiments/2026-12-14_materials-crud-interface/prototype/index.html",
+      "page": "features/main/materials-admin.html",
+      "entry": "src/materials-admin.jsx",
+      "component": "src/pages/MaterialsAdmin.jsx",
+      "style": "src/styles/materials-admin.css",
+      "expectedHeadings": ["Проверка CRUD материалов"]
     }
   ],
   "components": {

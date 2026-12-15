@@ -6,5 +6,5 @@
 - Демо-вход: `demo@example.com` / `demo12345`.
 - `npm ci`, затем `npm run dev` для просмотра; `npm run build` для сборки.
 - Git: `origin` указывает на `lernerninok-design/lk_react`, прежний адрес сохранён как `legacy`. Перенос опубликован в `main` коммитом `ebd2897`.
-- Валидатор переноса: `python3 skills/git-pushing/scripts/validate.py --react-migration`; карта трёх страниц и компонентов — в `manifest.json`.
+- Валидатор переноса: `python3 skills/git-pushing/scripts/validate.py --react-migration`; карта всех активных страниц и компонентов — в `manifest.json`.
 - Проверка: сборка Vite прошла; в браузере проверены вход, обе страницы обучения, меню, вводное окно и сохранение избранного после перезагрузки.

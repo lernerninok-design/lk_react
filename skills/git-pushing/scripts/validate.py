@@ -56,7 +56,7 @@ def main() -> int:
     elif args.react_migration:
         if args.feature is not None or args.page is not None:
             parser.error("--react-migration uses its manifest; omit --feature and --page")
-        print("Scope: React migration of all three active pages", flush=True)
+        print("Scope: React migration of all active pages", flush=True)
     else:
         if not (args.feature and args.feature.strip() and args.page and args.page.strip()):
             parser.error("page validation requires both --feature and --page; use --check-skill for skill files only")
