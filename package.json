@@ -3,7 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "engines": { "node": ">=24.15.0" },
+  "engines": {
+    "node": ">=24.15.0"
+  },
   "scripts": {
     "dev": "node server/dev.mjs",
     "dev:frontend": "vite --host 127.0.0.1 --port 5173 --strictPort",
@@ -13,6 +15,7 @@
     "start": "node server/index.mjs"
   },
   "dependencies": {
+    "@netlify/database": "^2.0.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
