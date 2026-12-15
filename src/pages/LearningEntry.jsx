@@ -144,9 +144,9 @@ export default function LearningPage() {
               <h2 className="recommendations-section__title" id="recommendations-title">
                 {"Рекомендации специально для вас"}
               </h2>
-              <button className="recommendations-section__all" type="button">
+              <a className="recommendations-section__all" href="/features/main/library.html#library-recommendations-title">
                 {"все программы"}
-              </button>
+              </a>
             </div>
             <div className="recommendations-section__cards" id="program-cards">
               {[...programs, ...programs.slice(-1), ...programs.slice(-1)].map((item, index) => <ProgramCard key={index} item={item} inert={index >= programs.length} />)}

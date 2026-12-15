@@ -27,7 +27,7 @@ export default function Topbar({ balance }) {
   const submit = event => { event.preventDefault(); if (query.trim()) window.location.href = searchResultsHref(query); };
   return (
     <header className="topbar" aria-label="Верхняя панель">
-      <Button className="topbar__catalog" variant="outline" size="xs">
+      <Button as="a" href="/features/main/library.html#library-recommendations-title" className="topbar__catalog" variant="outline" size="xs">
         Каталог программ
         <span className="topbar__catalog-chevron" aria-hidden="true" />
       </Button>

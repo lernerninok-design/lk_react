@@ -30,11 +30,11 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
               <img className="ds-sidebar__chevron" src={open ? "/assets/2349901bbbe7b24d.svg" : "/assets/fdcb1b074bc8d1e6.svg"} data-collapsed-src="/assets/fdcb1b074bc8d1e6.svg" data-expanded-src="/assets/2349901bbbe7b24d.svg" alt="" />
             </button>
             <div className="ds-sidebar__submenu" id="sidebar-learning-submenu" hidden={!open}>
-              <button className="ds-sidebar__item ds-sidebar__subitem" type="button" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} onClick={() => choose("current")} aria-current={selected === "current" ? "page" : undefined}>
+              <a className="ds-sidebar__item ds-sidebar__subitem" href="/features/main/learning-continue.html" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} aria-current={selected === "current" ? "page" : undefined}>
                 <span className="ds-sidebar__label">
                   {"Прохожу сейчас"}
                 </span>
-              </button>
+              </a>
               <button className="ds-sidebar__item ds-sidebar__subitem" type="button" data-nav="completed" data-selected={String(selected === "completed")} aria-current={selected === "completed" ? "page" : undefined} aria-label="Завершенные курсы" onClick={() => choose("completed")}>
                 <span className="ds-sidebar__label">
                   {"Завершенные курсы"}
@@ -96,7 +96,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
         </nav>
       </div>
       <div className="ds-sidebar__lower">
-        <button className="ds-sidebar__promo" type="button" data-nav="mobile" aria-label="Мобильное приложение" data-selected={String(selected === "mobile")} onClick={() => choose("mobile")} aria-current={selected === "mobile" ? "page" : undefined}>
+        <a className="ds-sidebar__promo" href="/install.html" data-nav="mobile" aria-label="Мобильное приложение">
           <span className="ds-sidebar__promo-label">
             {"Мобильное"}
             <br />
@@ -104,7 +104,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
           </span>
           <img className="ds-sidebar__phone" src="/assets/029d2dcd5cb4fd93.png" alt="" />
           <img className="ds-sidebar__smartphone" src="/assets/ce51c41d15329eff.svg" alt="" />
-        </button>
+        </a>
         <button className="ds-sidebar__item ds-sidebar__support" type="button" data-nav="support" aria-label="Служба поддержки" data-selected={String(selected === "support")} onClick={() => choose("support")} aria-current={selected === "support" ? "page" : undefined}>
           <img className="ds-sidebar__icon" src={selected === "support" ? "/assets/1193fbc880fd5336.svg" : "/assets/99c9b48bc840c552.svg"} data-default-src="/assets/99c9b48bc840c552.svg" data-active-src="/assets/1193fbc880fd5336.svg" alt="" />
           <span className="ds-sidebar__label">

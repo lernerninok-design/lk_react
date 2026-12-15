@@ -68,6 +68,11 @@ export default function Library() {
   const [materials, setMaterials] = useState(libraryMaterials);
   const [loadError, setLoadError] = useState('');
   useEffect(() => {
+    if (window.location.hash === '#library-recommendations-title') {
+      document.getElementById('library-recommendations-title')?.scrollIntoView();
+    }
+  }, []);
+  useEffect(() => {
     const controller = new AbortController();
     fetch('/api/materials?limit=100', { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error('Не удалось загрузить материалы'); return response.json(); })

@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import { get, set } from '../storage';
 
 export default function ProgramCard({ item, inert = false }) {
+  const passportHref = typeof window !== 'undefined' && window.location.pathname.includes('learning-continue')
+    ? '/features/main/course-passport-continue.html'
+    : '/features/main/course-passport.html';
   const [favorite, setFavorite] = useState(false);
   const changed = useRef(false);
   useEffect(() => {
@@ -46,7 +49,9 @@ export default function ProgramCard({ item, inert = false }) {
             <EventChip icon="/assets/185a903b4d958f90.svg">5 месяцев</EventChip>
             <EventChip icon="/assets/562d9763dccdf4d3.svg">3 потока</EventChip>
           </div>
-          <Button className="ds-program-button">Посмотреть программу</Button>
+          {item.title === 'Психоаналитический подход в клинической практике'
+            ? <Button as="a" href={passportHref} className="ds-program-button">Посмотреть программу</Button>
+            : <Button className="ds-program-button" disabled title="Паспорт этой программы пока не добавлен">Программа пока недоступна</Button>}
         </div>
       </div>
     </article>

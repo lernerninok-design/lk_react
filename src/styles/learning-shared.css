@@ -3,7 +3,7 @@
     *{box-sizing:border-box} html,body{margin:0} body{font-family:Montserrat,Arial,sans-serif;color:#202226;background:white;font-size:14px}
     .canvas{--layout-sidebar-width:240px;width:100%;min-width:0;max-width:1440px;min-height:100vh;position:relative;margin:auto;display:flex;flex-direction:column}
     .topbar{height:50px;margin-left:240px;width:calc(100% - 256px);padding:8px 32px 8px 40px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .topbar__catalog.ds-button{height:32px;min-height:32px;width:181px;padding:0 12px;border-radius:12px;font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer}
+    .topbar__catalog.ds-button{height:32px;min-height:32px;width:181px;padding:0 12px;border-radius:12px;font:var(--typography-button-s-weight) var(--typography-button-s-size)/var(--typography-button-s-height) var(--font-family-base);font-synthesis:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer;text-decoration:none}
     .topbar__catalog-chevron{display:block;width:16px;height:16px;flex:none;background:currentColor;mask:url('/assets/lesson/chevron-down-primary-16.svg') center/16px 16px no-repeat}
     .topbar__icon-button img,.topbar__balance img{display:block;width:20px;height:20px;flex:none}
     .topbar__right{margin-left:auto;display:flex;align-items:center;gap:40px}
@@ -98,9 +98,10 @@
 .ds-program-card__media-actions{grid-area:stack;z-index:1;align-self:start;padding:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .ds-program-card__category{min-height:28px;padding:6px 8px;border-radius:var(--radius-8);background:rgba(255,255,255,.5);color:var(--color-text-primary);font:var(--typography-body-s-medium-weight) 12px/17px var(--font-family-base);white-space:nowrap}
 .ds-program-card__category--solid{background:var(--color-white)}
-.ds-program-card__favorite{width:28px;height:28px;flex:none;padding:6px;border:0;border-radius:var(--radius-8);background:rgba(255,255,255,.25);display:grid;place-items:center;cursor:pointer}
-.ds-program-card__favorite:hover{background:rgba(255,255,255,.4)}.ds-program-card__favorite:active,.ds-program-card__favorite[aria-pressed="true"]{background:rgba(255,255,255,.55)}
+.ds-program-card__favorite{width:28px;height:28px;flex:none;padding:6px;border:0;border-radius:var(--radius-8);background:rgba(26,43,73,.72);display:grid;place-items:center;cursor:pointer}
+.ds-program-card__favorite:hover{background:rgba(26,43,73,.9)}.ds-program-card__favorite:active,.ds-program-card__favorite[aria-pressed="true"]{background:var(--color-accent-500)}
 .ds-program-card__favorite-icon{width:16px;height:16px;display:block}
+.ds-program-button{text-decoration:none}
 .ds-program-card__body{min-height:0;flex:1;padding:16px;display:flex;flex-direction:column;gap:16px}
 .ds-program-card__copy{display:flex;flex-direction:column;gap:8px}
 .ds-program-card__title{margin:0;color:var(--color-text-primary);font:var(--font-weight-medium) var(--typography-button-m-size)/var(--typography-button-m-height) var(--font-family-base)}
@@ -137,7 +138,7 @@
 .ds-sidebar__subitem[data-selected="true"]{color:var(--sidebar-text);font-weight:var(--typography-body-s-medium-weight)}
 .ds-sidebar__item--library{height:34px}
 .ds-sidebar__lower{width:208px;display:flex;flex-direction:column;gap:12px}
-.ds-sidebar__promo{width:208px;height:52px;border:0;border-radius:var(--radius-12);background:var(--sidebar-promo-bg);position:relative;overflow:visible;padding:8px 16px;color:var(--color-accent-500);font:var(--typography-button-s-weight) 14px/18px var(--font-family-base);text-align:left;cursor:pointer;transition:color .14s ease,background-color .14s ease}
+.ds-sidebar__promo{display:block;width:208px;height:52px;border:0;border-radius:var(--radius-12);background:var(--sidebar-promo-bg);position:relative;overflow:visible;padding:8px 16px;color:var(--color-accent-500);font:var(--typography-button-s-weight) 14px/18px var(--font-family-base);text-align:left;cursor:pointer;text-decoration:none;transition:color .14s ease,background-color .14s ease}
 .ds-sidebar__promo:hover{color:var(--sidebar-promo-hover-text)}
 .ds-sidebar__promo:active{background:var(--sidebar-hover-bg)}
 .ds-sidebar__promo-label{position:relative;z-index:1}
