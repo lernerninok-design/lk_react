@@ -7,7 +7,7 @@ export default defineConfig({
     transformIndexHtml() {
       return [
         { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' }, injectTo: 'head' },
-        { tag: 'link', attrs: { rel: 'icon', href: '/icons/icon-192.png', type: 'image/png' }, injectTo: 'head' },
+        { tag: 'link', attrs: { rel: 'icon', href: '/icons/favicon.svg', type: 'image/svg+xml' }, injectTo: 'head' },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/icons/icon-192.png' }, injectTo: 'head' },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#1c5fa6' }, injectTo: 'head' },
         { tag: 'script', attrs: { src: '/register-sw.js', defer: true }, injectTo: 'body' },
