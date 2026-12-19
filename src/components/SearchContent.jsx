@@ -4,6 +4,26 @@ export const searchResultHref = '/features/main/lesson-completed.html';
 export const searchResultsHref = query => `/features/main/search-results.html?q=${encodeURIComponent(query.trim())}`;
 export const materialHref = item => item.href || `/features/main/library.html?q=${encodeURIComponent(item.title)}`;
 
+export const searchablePages = [
+  { title: 'Моё обучение', excerpt: 'Главная страница нового слушателя, курсы и рекомендации', href: '/features/main/learning-entry.html' },
+  { title: 'Прохожу сейчас', excerpt: 'Текущие курсы и продолжение обучения', href: '/features/main/learning-continue.html' },
+  { title: 'Библиотека', excerpt: 'Учебные материалы, лекции, вебинары и презентации', href: '/features/main/library.html' },
+  { title: 'Паспорт курса', excerpt: 'Программа, учебный план и материалы курса', href: '/features/main/course-passport.html' },
+  { title: 'Паспорт текущего курса', excerpt: 'Программа и прогресс продолжающего обучение', href: '/features/main/course-passport-continue.html' },
+  { title: 'Урок', excerpt: 'Содержание занятия и переход к тесту', href: '/features/main/lesson-completed.html' },
+  { title: 'Урок текущего курса', excerpt: 'Содержание занятия продолжающего обучение', href: '/features/main/lesson-completed-continue.html' },
+  { title: 'Тест', excerpt: 'Вопросы по пройденному уроку', href: '/features/main/test-questions.html' },
+  { title: 'Тест текущего курса', excerpt: 'Вопросы по пройденному уроку продолжающего обучение', href: '/features/main/test-questions-continue.html' },
+  { title: 'Результат теста', excerpt: 'Баллы и разбор ответов', href: '/features/main/test-result.html' },
+  { title: 'Результат теста текущего курса', excerpt: 'Баллы и разбор ответов продолжающего обучение', href: '/features/main/test-result-continue.html' },
+  { title: 'Мобильное приложение', excerpt: 'Установка приложения', href: '/install.html' },
+];
+
+export function findPages(query) {
+  const term = query.trim().toLocaleLowerCase('ru');
+  return term ? searchablePages.filter(page => `${page.title} ${page.excerpt}`.toLocaleLowerCase('ru').includes(term)) : [];
+}
+
 export const searchItems = [
   {
     title: 'Психология общения: как строится диалог',

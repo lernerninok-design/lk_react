@@ -1,18 +1,8 @@
 import React, { useState } from 'react';
 import '../styles/passport-materials.css';
+import { courseModules } from '../data/courseCurriculum';
 
-const moduleProgress = [15, 13, 0, 0, 0];
-const topics = [
-  { title: 'Тема 1. Интерпретация травмы', status: 'done' },
-  { title: 'Тема 2. Исследование развития репрезентации эмоций у детей раннего возраста методом хабитуации', status: 'done' },
-  { title: 'Тема 3. Интерпретация травмы у детей', status: 'half' },
-];
-const materials = [
-  { type: 'webinar', label: 'Вебинар', title: 'Детская травма: клинический разбор', action: 'Смотреть', status: 'done' },
-  { type: 'lecture', label: 'Лекция', title: 'Интерпретация травмы', action: 'Смотреть', status: 'done' },
-  { type: 'checklist', label: 'Чек-лист', title: 'Признаки пережитой травмы у детей', action: 'Продолжить', status: 'half' },
-  { type: 'presentation', label: 'Презентация', title: 'Проявления детской травмы в отношениях', action: 'Смотреть', status: 'none' },
-];
+const topicStatus = (continuing, moduleNumber, topicNumber) => continuing && moduleNumber === 1 ? 'done' : continuing && moduleNumber === 2 && topicNumber <= 3 ? 'done' : continuing && moduleNumber === 2 && topicNumber === 4 ? 'half' : 'none';
 
 function MaterialIcon({ type }) {
   // Figma DS: material chip (87780:1985), colour bg variants.
@@ -36,11 +26,9 @@ function MaterialRow({ item, lessonHref, available }) {
 
 export default function PassportMaterials({ lessonHref, continuing }) {
   const [openModules, setOpenModules] = useState(() => new Set([continuing ? 2 : 1]));
-  const [openTopics, setOpenTopics] = useState(() => new Set([continuing ? '2-3' : '1-1']));
+  const [openTopics, setOpenTopics] = useState(() => new Set([continuing ? '2-4' : '1-1']));
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
-  const visibleMaterials = continuing ? materials : materials.map(item => ({ ...item, action: 'Смотреть', status: 'none' }));
-  const filtered = visibleMaterials.filter(item => (typeFilter === 'all' || item.type === typeFilter) && (statusFilter === 'all' || item.status === statusFilter));
   const toggle = (setter, number) => setter(current => { const next = new Set(current); if (next.has(number)) next.delete(number); else next.add(number); return next; });
 
   return <div className="passport-materials" aria-label="Материалы курса">
@@ -48,27 +36,27 @@ export default function PassportMaterials({ lessonHref, continuing }) {
       <label><span className="sr-only">Тип материала</span><select value={typeFilter} onChange={event => setTypeFilter(event.target.value)}><option value="all">Все материалы</option><option value="webinar">Вебинар</option><option value="lecture">Лекция</option><option value="checklist">Чек-лист</option><option value="presentation">Презентация</option></select></label>
       <label><span className="sr-only">Статус материала</span><select value={statusFilter} onChange={event => setStatusFilter(event.target.value)}><option value="all">Все статусы</option><option value="done">Завершено</option><option value="half">В процессе</option><option value="none">Не начато</option></select></label>
     </div>
-    <div className="passport-materials__modules">{moduleProgress.map((progress, index) => {
-      const number = index + 1;
-      const completed = continuing ? progress : 0;
+    <div className="passport-materials__modules">{courseModules.map(module => {
+      const number = module.number;
+      const completed = continuing ? number === 1 ? 5 : number === 2 ? 3 : 0 : 0;
       const open = openModules.has(number);
       return <article className="passport-materials__module" key={number} data-open={open}>
         <button className="passport-materials__module-toggle" type="button" aria-expanded={open} aria-controls={`passport-materials-module-${number}`} onClick={() => toggle(setOpenModules, number)}>
-          <span>Модуль {number}. Введение в психоанализ</span>
-          <span className="passport-materials__module-progress"><span>{completed} из 15</span><span className="passport-materials__track" aria-hidden="true"><span style={{ width: `${completed / 15 * 100}%` }} /></span><img src={`/assets/lesson/chevron-${open ? 'up' : 'down-primary'}-16.svg`} width="20" height="20" alt="" /></span>
+          <span>{module.title}</span>
+          <span className="passport-materials__module-progress"><span>{completed} из {module.topics.length}</span><span className="passport-materials__track" aria-hidden="true"><span style={{ width: `${completed / module.topics.length * 100}%` }} /></span><img src={`/assets/lesson/chevron-${open ? 'up' : 'down-primary'}-16.svg`} width="20" height="20" alt="" /></span>
         </button>
         {open && <div className="passport-materials__module-body" id={`passport-materials-module-${number}`}>
-          {topics.map((topic, topicIndex) => {
-            const topicNumber = topicIndex + 1;
+          {module.topics.map(topic => {
+            const topicNumber = topic.number;
             const topicKey = `${number}-${topicNumber}`;
             const topicOpen = openTopics.has(topicKey);
             return <div className="passport-materials__topic" key={topic.title}>
               <button className="passport-materials__topic-toggle" type="button" aria-expanded={topicOpen} aria-controls={`passport-materials-topic-${topicKey}`} onClick={() => toggle(setOpenTopics, topicKey)}>
                 <img src={`/assets/lesson/chevron-${topicOpen ? 'up' : 'down-primary'}-16.svg`} width="20" height="20" alt="" />
-                <span>{topic.title}</span><ProgressIcon state={continuing ? topic.status : 'none'} />
+                <span>{topic.title}</span><ProgressIcon state={topicStatus(continuing, number, topicNumber)} />
               </button>
               {topicOpen && <div id={`passport-materials-topic-${topicKey}`} className="passport-materials__topic-body">
-                {filtered.length ? <ul>{filtered.map(item => <MaterialRow key={item.type} item={item} lessonHref={lessonHref} available={continuing || number === 1} />)}</ul> : <p>Материалы по выбранным фильтрам не найдены</p>}
+                {topic.materials.filter(item => (typeFilter === 'all' || item.type === typeFilter) && (statusFilter === 'all' || topicStatus(continuing, number, topicNumber) === statusFilter)).length ? <ul>{topic.materials.filter(item => (typeFilter === 'all' || item.type === typeFilter) && (statusFilter === 'all' || topicStatus(continuing, number, topicNumber) === statusFilter)).map(item => <MaterialRow key={item.key} item={{ ...item, action: 'Смотреть', status: topicStatus(continuing, number, topicNumber) }} lessonHref={lessonHref} available={continuing ? number === 2 && topicNumber === 4 : number === 1 && topicNumber === 1} />)}</ul> : <p>Материалы по выбранным фильтрам не найдены</p>}
               </div>}
             </div>;
           })}

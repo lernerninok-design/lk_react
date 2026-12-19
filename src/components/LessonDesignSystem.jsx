@@ -1,16 +1,9 @@
 import React, { useState } from 'react';
 import '../../design-system/components/breadcrumb.css';
 import breadcrumbChevron from '../../design-system/assets/breadcrumb/chevron-right-12.svg';
+import { courseModules, courseTitle, passportHref } from '../data/courseCurriculum';
 
 const asset = name => `/assets/lesson/${name}.svg`;
-const moduleLabels = [1, 2, 3, 4].map(number => `Модуль ${number}. Практика клинической психологии`);
-const topics = [
-  'Тема 1. Семейные сценарии и созависимость',
-  'Тема 2. Семейные сценарии',
-  'Тема 3. Семейные сценарии',
-  'Тема 4. Семейные сценарии',
-  'Итоговое тестирование',
-];
 
 function CourseMenuItem({ children, level = 'first', icon, chevron, expanded, onClick, selected = false, href, disabled = false }) {
   const Element = href ? 'a' : 'button';
@@ -30,20 +23,20 @@ export function CourseMenu({ collapsed, onCollapse, initialModuleOpen = true, in
       <button className="lesson-menu__collapse" type="button" onClick={onCollapse} aria-label={collapsed ? 'Развернуть боковое меню' : 'Свернуть боковое меню'} aria-expanded={!collapsed}><img src={asset('window-menu-20')} width="20" height="20" alt="" /></button>
     </div>
     {!collapsed && <>
-      <div className="lesson-menu__course">Психоаналитический подход в клинической практике</div>
+      <a className="lesson-menu__course" href={passportHref(activeModule === 2)}>{courseTitle}</a>
       <div className="lesson-menu__label">Учебный план:</div>
       <nav className="lesson-menu__nav" aria-label="Модули курса">
-        {moduleLabels.map((label, index) => {
-          const number = index + 1;
+        {courseModules.map(module => {
+          const number = module.number;
           const expanded = number === openModule;
           const progressIcon = activeModule > 1
             ? number < activeModule ? 'progress-complete-16' : number === activeModule ? 'progress-half-16' : 'progress-16'
             : 'progress-16';
-          return <React.Fragment key={label}>
-            <CourseMenuItem icon={progressIcon} chevron={expanded ? 'chevron-up-16' : number === activeModule ? 'chevron-down-primary-16' : 'chevron-down-16'} expanded={expanded} onClick={() => setOpenModule(current => current === number ? null : number)}>{label}</CourseMenuItem>
-            {expanded && <div className="lesson-menu__topics">{topics.map((topic, topicIndex) => {
+          return <React.Fragment key={module.title}>
+            <CourseMenuItem icon={progressIcon} chevron={expanded ? 'chevron-up-16' : number === activeModule ? 'chevron-down-primary-16' : 'chevron-down-16'} expanded={expanded} onClick={() => setOpenModule(current => current === number ? null : number)}>{module.title}</CourseMenuItem>
+            {expanded && <div className="lesson-menu__topics">{module.topics.map((topic, topicIndex) => {
               const available = number === activeModule && topicIndex === activeTopic - 1;
-              return <CourseMenuItem key={topic} level="secondary" icon="progress-topic-16" selected={available && initialTopicSelected} href={available ? lessonHref : undefined} disabled={!available}>{topic}</CourseMenuItem>;
+              return <CourseMenuItem key={topic.title} level="secondary" icon="progress-topic-16" selected={available && initialTopicSelected} href={available ? lessonHref : undefined} disabled={!available}>{topic.title}</CourseMenuItem>;
             })}</div>}
           </React.Fragment>;
         })}
@@ -58,12 +51,13 @@ function BreadcrumbItem({ children, href, current = false }) {
 }
 
 export function Breadcrumbs({ coursePassport = false, homeHref = '/features/main/learning-entry.html', moduleNumber = 1, topicNumber = 1 }) {
+  const passport = passportHref(moduleNumber === 2 || homeHref.includes('continue'));
   return <nav className="lesson-breadcrumbs" aria-label="Навигация"><ol>
     <BreadcrumbItem href={homeHref}>Моё обучение</BreadcrumbItem>
     <BreadcrumbItem>Прохожу сейчас</BreadcrumbItem>
-    {coursePassport ? <BreadcrumbItem current>Психоаналитический подход в клинической практике</BreadcrumbItem> : <>
-      <BreadcrumbItem>Психоаналитический подход в клинической практике</BreadcrumbItem>
-      <BreadcrumbItem>Модуль {moduleNumber}</BreadcrumbItem>
+    {coursePassport ? <BreadcrumbItem current>{courseTitle}</BreadcrumbItem> : <>
+      <BreadcrumbItem href={passport}>{courseTitle}</BreadcrumbItem>
+      <BreadcrumbItem href={`${passport}?tab=plan#passport-module-${moduleNumber}`}>Модуль {moduleNumber}</BreadcrumbItem>
       <BreadcrumbItem current>Тема {topicNumber}</BreadcrumbItem>
     </>}
   </ol></nav>;

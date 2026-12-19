@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom';
 import Topbar from '../components/Topbar';
 import { Backdrop, Button } from '../components/DesignSystem';
 import { CourseMenu, Breadcrumbs, CourseSteps, LessonIconButton, LessonFeedback } from '../components/LessonDesignSystem';
+import { currentTopic } from '../data/courseCurriculum';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 
-const title = 'Семейные сценарии и созависимость: диагностика, динамика, терапия';
 const sections = [
   {
     heading: 'Как формируются семейные сценарии',
@@ -47,7 +47,7 @@ function TestDetailIcon({ name }) {
   return <span className="test-dialog__icon" aria-hidden="true"><span className={`test-dialog__icon-art test-dialog__icon-art--${name}`} /></span>;
 }
 
-function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
+export function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
   const dialogRef = useRef(null);
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -82,6 +82,18 @@ export default function LessonCompleted({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [testIntroductionOpen, setTestIntroductionOpen] = useState(false);
+  const readKey = `lessonRead-${continuing ? 'continue' : 'entry'}`;
+  const [read, setRead] = useState(() => window.sessionStorage.getItem(readKey) === 'true');
+  useEffect(() => {
+    const markAtEnd = () => {
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        setRead(true);
+        window.sessionStorage.setItem(readKey, 'true');
+      }
+    };
+    window.addEventListener('scroll', markAtEnd, { passive: true });
+    return () => window.removeEventListener('scroll', markAtEnd);
+  }, [readKey]);
   const moduleNumber = continuing ? 2 : 1;
   const topicNumber = continuing ? 4 : 1;
   const homeHref = `/features/main/learning-${continuing ? 'continue' : 'entry'}.html`;
@@ -94,7 +106,7 @@ export default function LessonCompleted({ continuing = false }) {
         <CourseSteps />
         <article className="lesson-article">
           <div className="lesson-article__inner">
-            <header className="lesson-article__header"><div><h1>Тема {topicNumber}. {title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div><div className="lesson-article__tools"><LessonIconButton icon="check" label="Отметить выполненным" disabled /><LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} /></div></header>
+            <header className="lesson-article__header"><div><h1>{currentTopic(continuing).title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div><div className="lesson-article__tools"><LessonIconButton icon="check" label={read ? 'Лекция прочитана' : 'Лекция не прочитана'} pressed={read} disabled={!read} /><LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} /></div></header>
             <div className="lesson-article__body">{sections.map(section => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}</div>
             <footer className="lesson-article__footer"><LessonFeedback /><Button className="lesson-next" size="m" onClick={() => setTestIntroductionOpen(true)}>Следующее задание</Button></footer>
           </div>

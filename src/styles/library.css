@@ -1,4 +1,4 @@
-.library-canvas .ds-sidebar{height:100%}
+.library-canvas .ds-sidebar{height:100dvh}
 .library-canvas{--layout-sidebar-width:256px;min-height:0}
 .library-canvas .topbar{height:44px;margin-left:256px;width:calc(100% - 272px);padding-left:32px}
 .library-canvas .ds-sidebar__item--library{text-decoration:none}

@@ -8,6 +8,7 @@ import ProgramCard from '../components/ProgramCard';
 import initialWebinars from '../data/learning-continue-webinars.json';
 import initialPrograms from '../data/learning-continue-programs.json';
 import { get, set } from '../storage';
+import { currentTopic } from '../data/courseCurriculum';
 import '../styles/learning-continue.css';
 export default function LearningPage() {
   const [collapsed, setCollapsed] = useState(false);
@@ -37,7 +38,7 @@ export default function LearningPage() {
                   </span>
                   <div className="course-card__heading">
                     <h1 className="course-card__title">
-                      {"Тема 4. Семейные сценарии и созависимость: диагностика, динамика, терапия"}
+                      {currentTopic(true).title}
                     </h1>
                     <p className="course-card__subtitle">
                       {"Психоаналитический подход в клинической практике"}
@@ -46,6 +47,7 @@ export default function LearningPage() {
                 </div>
                 <div className="course-card__progress" aria-label="Прогресс курса: 25 процентов">
                   <span className="course-card__segments" aria-hidden="true">
+                    {Array.from({ length: 80 }, (_, index) => <span className={index < 20 ? 'is-complete' : undefined} key={index} />)}
                   </span>
                   <span className="course-card__progress-value">
                     {"25%"}

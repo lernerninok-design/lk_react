@@ -22,13 +22,13 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
         </div>
         <nav className="ds-sidebar__groups" aria-label="Разделы кабинета">
           <div className="ds-sidebar__group ds-sidebar__group--learning">
-            <button className="ds-sidebar__item ds-sidebar__item--learning" type="button" data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-expanded={String(open)} aria-controls="sidebar-learning-submenu" onClick={() => choose("learning")} aria-current={selected === "learning" ? "page" : undefined}>
+            <a className="ds-sidebar__item ds-sidebar__item--learning" href="/features/main/learning-entry.html" data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-current={selected === "learning" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "learning" ? "/assets/bfaa518118924214.svg" : "/assets/4823777bbec65077.svg"} data-default-src="/assets/4823777bbec65077.svg" data-active-src="/assets/bfaa518118924214.svg" alt="" />
               <span className="ds-sidebar__label">
                 {"Мое обучение"}
               </span>
               <img className="ds-sidebar__chevron" src={open ? "/assets/2349901bbbe7b24d.svg" : "/assets/fdcb1b074bc8d1e6.svg"} data-collapsed-src="/assets/fdcb1b074bc8d1e6.svg" data-expanded-src="/assets/2349901bbbe7b24d.svg" alt="" />
-            </button>
+            </a>
             <div className="ds-sidebar__submenu" id="sidebar-learning-submenu" hidden={!open}>
               <a className="ds-sidebar__item ds-sidebar__subitem" href="/features/main/learning-continue.html" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} aria-current={selected === "current" ? "page" : undefined}>
                 <span className="ds-sidebar__label">

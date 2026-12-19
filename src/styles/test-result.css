@@ -29,7 +29,13 @@
 .result-action__chevron{width:20px;height:20px;flex:none;background:currentColor;mask:url('/assets/lesson/result-chevron-right-20.svg') center / 20px 20px no-repeat}
 .result-footer{margin-top:40px;display:flex;justify-content:space-between;align-items:center}
 .result-footer .ds-button{height:44px;padding:8px 24px;font:500 14px/16px var(--font-family-base);cursor:default}
+.result-footer__retry-wrap{position:relative}
 .result-footer__retry.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
+.result-footer__retry.ds-button{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .result-footer__retry.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
+.result-footer__retry-chevron{width:16px;height:16px;background:currentColor;mask:url('/assets/lesson/chevron-down-16.svg') center / 16px 16px no-repeat}
+.result-footer__retry-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:3;min-width:220px;padding:4px;border:1px solid var(--color-border-tertiary);border-radius:12px;background:var(--color-white);box-shadow:0 8px 24px rgba(31,34,38,.12)}
+.result-footer__retry-menu button{width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--color-text-primary);font:500 14px/20px var(--font-family-base);text-align:left;cursor:pointer}
+.result-footer__retry-menu button:hover,.result-footer__retry-menu button:focus-visible{background:var(--color-background-secondary)}
 .result-footer__next.ds-button{cursor:pointer;text-decoration:none}
 .result-footer__next.ds-button:hover{background:var(--color-button-filled-hover);text-decoration:none}

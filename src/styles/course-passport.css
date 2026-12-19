@@ -10,12 +10,16 @@
 .passport-introduction h1{margin:0 0 12px;color:var(--color-text-primary);font:500 18px/24px var(--font-family-base)}
 .passport-introduction p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;color:var(--color-text-secondary);font:400 14px/19px var(--font-family-base)}
 .passport-page--continuing .passport-introduction p{-webkit-line-clamp:4}
-.passport-more{display:inline-block;margin-top:4px;color:var(--color-background-brand);font:500 14px/20px var(--font-family-base)}
+.passport-information[data-expanded="true"]{height:auto;min-height:391px;gap:28px}
+.passport-information[data-expanded="true"] .passport-introduction p{-webkit-line-clamp:8}
+.passport-page--continuing .passport-information[data-expanded="true"] .passport-introduction p{-webkit-line-clamp:9}
+.passport-more{display:inline-block;margin-top:4px;padding:0;border:0;background:transparent;color:var(--color-background-brand);font:500 14px/20px var(--font-family-base);cursor:pointer}
 .passport-facts{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .passport-fact{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
 .passport-fact__label{color:var(--color-text-secondary);font:400 10px/16px var(--font-family-base)}
 .passport-fact__value{display:inline-flex;align-items:center;gap:4px;color:var(--color-text-primary);font:500 14px/20px var(--font-family-base)}
 .passport-info-icon{width:14px;height:14px;border:1px solid var(--color-text-secondary);border-radius:50%;display:inline-grid;place-items:center;color:var(--color-text-secondary);font:500 10px/12px var(--font-family-base)}
+.passport-info-icon{padding:0;background:transparent;cursor:help}
 .passport-teachers{height:20px;display:flex;align-items:center;padding-left:2px}
 .passport-teachers img{display:block;width:20px;height:20px;border:1px solid white;border-radius:50%;object-fit:cover}
 .passport-teachers img+img{margin-left:-5px}
@@ -46,6 +50,7 @@
 .passport-curriculum__tabs{height:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .passport-curriculum__modules{margin-top:24px;display:flex;flex-direction:column;gap:8px}
 .passport-module{min-height:93px;padding:24px;border-radius:16px;background:var(--color-white)}
+.passport-module{scroll-margin-top:72px}
 .passport-module[data-open="true"]{padding-bottom:23px}
 .passport-module__toggle{width:100%;min-height:45px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;cursor:pointer}
 .passport-module__toggle:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:4px;border-radius:8px}

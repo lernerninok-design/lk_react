@@ -5,7 +5,7 @@ html,body{min-width:0}
 .lesson-page .topbar{width:calc(100% - 16px);margin-left:0;padding:8px 32px 8px 40px}
 
 /* Figma course menu: type4 / close / hidden, composed of sidebar-button variants. */
-.lesson-menu{padding:16px;background:var(--color-white);min-width:0}
+.lesson-menu{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:16px;background:var(--color-white);min-width:0}
 .lesson-menu[data-menu-state="hidden"]{padding:16px 8px}
 .lesson-menu__brand{height:36px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
 .lesson-menu[data-menu-state="hidden"] .lesson-menu__brand{height:68px;flex-direction:column;gap:12px;justify-content:flex-start}
@@ -18,7 +18,7 @@ html,body{min-width:0}
 .lesson-menu__collapse:hover{background:var(--sidebar-hover-bg)}
 .lesson-menu__collapse:active{background:var(--sidebar-active-bg)}
 .lesson-menu__collapse:focus-visible,.lesson-course-item:focus-visible,.lesson-icon-button:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
-.lesson-menu__course{font:500 12px/17px var(--font-family-base);margin-bottom:12px}
+.lesson-menu__course{display:block;color:var(--color-text-primary);text-decoration:none;font:500 12px/17px var(--font-family-base);margin-bottom:12px}
 .lesson-menu__label{font:400 12px/17px var(--font-family-base);margin-bottom:32px}
 .lesson-menu__nav{display:flex;flex-direction:column;gap:4px}
 .lesson-course-item{width:208px;height:34px;padding:8px 12px;border:0;border-radius:var(--radius-12);background:transparent;display:flex;align-items:center;gap:8px;color:var(--sidebar-text);font:500 14px/19px var(--font-family-base);text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .14s ease}
