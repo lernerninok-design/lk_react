@@ -1,0 +1,256 @@
+<div data-layer="course card" data-type="full" className="CourseCard w-[540px] p-2 bg-grey-white rounded-2xl inline-flex justify-start items-start gap-6">
+  <div data-layer="Course content" className="CourseContent flex-1 self-stretch p-4 inline-flex flex-col justify-start items-start gap-6">
+    <div data-layer="Course overview" className="CourseOverview self-stretch flex flex-col justify-start items-start gap-6">
+      <div data-layer="Course details" className="CourseDetails self-stretch flex flex-col justify-start items-start gap-6">
+        <div data-layer="double chip" className="DoubleChip h-6 px-2 py-1 bg-colors-background-primary rounded-lg inline-flex justify-center items-center gap-0.5">
+          <div data-layer="Module label" className="ModuleLabel text-center justify-center text-colors-text-secondary text-xs font-medium font-['Montserrat'] leading-4">Модуль 2</div>
+          <div data-layer="marker dot" data-size="xs" className="MarkerDot size- p-1 flex justify-center items-center gap-1">
+            <div data-layer="Ellipse 4" className="Ellipse4 size-1 bg-grey-grey-200 rounded-full" />
+          </div>
+          <div data-layer="Lesson count" className="LessonCount text-center justify-center text-colors-text-secondary text-xs font-medium font-['Montserrat'] leading-4">Занятие 12 из 25</div>
+        </div>
+        <div data-layer="Course heading" className="CourseHeading self-stretch flex flex-col justify-start items-start gap-2">
+          <div data-layer="Lesson title" className="LessonTitle self-stretch justify-start text-colors-text-primary text-base font-medium font-['Montserrat'] leading-5">Тема 4. Семейные сценарии и созависимость: диагностика, динамика, терапия</div>
+          <div data-layer="Course title" className="CourseTitle self-stretch justify-start text-colors-text-secondary text-sm font-normal font-['Montserrat'] leading-5">Психоаналитический подход в клинической практике</div>
+        </div>
+      </div>
+      <div data-layer="Course progress" data-state="none" className="CourseProgress self-stretch inline-flex justify-start items-center gap-3">
+        <div data-layer="Progress segments" className="ProgressSegments size- flex justify-start items-center gap-0.5">
+          <div data-layer="Progress segment 01" data-state="active" className="ProgressSegment01 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 02" data-state="active" className="ProgressSegment02 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 03" data-state="active" className="ProgressSegment03 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 04" data-state="active" className="ProgressSegment04 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 05" data-state="active" className="ProgressSegment05 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 06" data-state="active" className="ProgressSegment06 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 07" data-state="active" className="ProgressSegment07 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 08" data-state="active" className="ProgressSegment08 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 09" data-state="active" className="ProgressSegment09 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 10" data-state="active" className="ProgressSegment10 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 11" data-state="active" className="ProgressSegment11 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 12" data-state="active" className="ProgressSegment12 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 13" data-state="active" className="ProgressSegment13 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 14" data-state="active" className="ProgressSegment14 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 15" data-state="active" className="ProgressSegment15 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 16" data-state="active" className="ProgressSegment16 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 17" data-state="active" className="ProgressSegment17 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 18" data-state="active" className="ProgressSegment18 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 19" data-state="active" className="ProgressSegment19 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 20" data-state="active" className="ProgressSegment20 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 21" data-state="active" className="ProgressSegment21 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 22" data-state="active" className="ProgressSegment22 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 23" data-state="active" className="ProgressSegment23 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 24" data-state="active" className="ProgressSegment24 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 25" data-state="active" className="ProgressSegment25 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 26" data-state="active" className="ProgressSegment26 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 27" data-state="active" className="ProgressSegment27 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 28" data-state="active" className="ProgressSegment28 w-1 h-4 relative">
+            <div data-layer="Rectangle 468" className="Rectangle468 w-1 h-4 left-0 top-0 absolute bg-colors-background-accent rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 29" data-state="default" className="ProgressSegment29 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 30" data-state="default" className="ProgressSegment30 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 31" data-state="default" className="ProgressSegment31 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 32" data-state="default" className="ProgressSegment32 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 33" data-state="default" className="ProgressSegment33 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 34" data-state="default" className="ProgressSegment34 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 35" data-state="default" className="ProgressSegment35 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 36" data-state="default" className="ProgressSegment36 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 37" data-state="default" className="ProgressSegment37 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 38" data-state="default" className="ProgressSegment38 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 39" data-state="default" className="ProgressSegment39 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 40" data-state="default" className="ProgressSegment40 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 47" data-state="default" className="ProgressSegment47 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 48" data-state="default" className="ProgressSegment48 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 49" data-state="default" className="ProgressSegment49 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 50" data-state="default" className="ProgressSegment50 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 51" data-state="default" className="ProgressSegment51 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 52" data-state="default" className="ProgressSegment52 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 53" data-state="default" className="ProgressSegment53 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 54" data-state="default" className="ProgressSegment54 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 55" data-state="default" className="ProgressSegment55 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 56" data-state="default" className="ProgressSegment56 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 57" data-state="default" className="ProgressSegment57 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 58" data-state="default" className="ProgressSegment58 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 59" data-state="default" className="ProgressSegment59 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 60" data-state="default" className="ProgressSegment60 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 61" data-state="default" className="ProgressSegment61 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 62" data-state="default" className="ProgressSegment62 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 63" data-state="default" className="ProgressSegment63 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 64" data-state="default" className="ProgressSegment64 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 65" data-state="default" className="ProgressSegment65 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 66" data-state="default" className="ProgressSegment66 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 67" data-state="default" className="ProgressSegment67 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 68" data-state="default" className="ProgressSegment68 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 69" data-state="default" className="ProgressSegment69 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 70" data-state="default" className="ProgressSegment70 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 71" data-state="default" className="ProgressSegment71 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 72" data-state="default" className="ProgressSegment72 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 73" data-state="default" className="ProgressSegment73 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 74" data-state="default" className="ProgressSegment74 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 75" data-state="default" className="ProgressSegment75 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 76" data-state="default" className="ProgressSegment76 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 77" data-state="default" className="ProgressSegment77 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+          <div data-layer="Progress segment 78" data-state="default" className="ProgressSegment78 w-1 h-4 relative">
+            <div data-layer="Segment fill" className="SegmentFill w-1 h-4 left-0 top-0 absolute bg-colors-background-secondary rounded-[20px]" />
+          </div>
+        </div>
+        <div data-layer="Progress value" className="ProgressValue size- flex justify-start items-center gap-0.5">
+          <div data-layer="Completion percentage" className="CompletionPercentage justify-start text-colors-text-accent text-base font-medium font-['Montserrat'] leading-5">25%</div>
+          <div data-layer="Lightning icon" data-size="20" className="LightningIcon size-5 relative">
+            <div data-layer="Lightning path" className="LightningPath w-3.5 h-4 left-[3.33px] top-[1.67px] absolute outline outline-[1.20px] outline-offset-[-0.60px] outline-colors-icon-accent" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-layer="Course actions" className="CourseActions self-stretch inline-flex justify-start items-center gap-6">
+      <div data-layer="Start learning button" data-icon="false" data-size="m" data-state="default" data-style="filled" className="StartLearningButton h-11 px-6 py-2 bg-colors-background-brand rounded-xl flex justify-center items-center gap-2">
+        <div data-layer="Start learning label" className="StartLearningLabel justify-start text-colors-icon-inverse text-sm font-medium font-['Montserrat'] leading-4">Продолжить обучение</div>
+      </div>
+      <div data-layer="Course overview link" className="CourseOverviewLink size- rounded-lg flex justify-center items-center gap-1">
+        <div data-layer="Course overview label" className="CourseOverviewLabel justify-start text-colors-text-secondary text-sm font-normal font-['Montserrat'] leading-5">В паспорт курса</div>
+        <div data-layer="Chevron right icon" data-size="20" className="ChevronRightIcon size-5 relative">
+          <div data-layer="Chevron right path" className="ChevronRightPath w-[5px] h-3 left-[7.50px] top-[4.17px] absolute outline outline-[1.20px] outline-offset-[-0.60px] outline-colors-icon-secondary" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+@import './learning-shared.css';
+
+.current-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:var(--space-16);max-width:1096px;margin-top:2px}
+.current-courses .course-card{display:flex;min-height:0}
+.current-courses .course-card__content{flex:1;padding:var(--space-16)}
+.current-courses .course-card__subtitle{line-height:20px}
+.current-courses .course-card__progress{width:auto;align-self:stretch;margin-inline-end:-4px}
+.current-courses .course-card__actions{flex-wrap:wrap}
+.current-courses .course-card__start[aria-disabled="true"]{background:var(--color-button-filled-default);cursor:default}
+.current-courses .course-card__passport[aria-disabled="true"]{color:var(--color-text-secondary);cursor:default}

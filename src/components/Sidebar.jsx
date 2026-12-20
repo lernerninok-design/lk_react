@@ -2,7 +2,7 @@ import React from 'react';
 import { useState } from 'react';
 export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
   const [selected, setSelected] = useState(initialNav);
-  const [open, setOpen] = useState(initialNav === 'learning');
+  const [open, setOpen] = useState(initialNav === 'learning' || initialNav === 'current');
   function choose(nav) {
     if (nav === 'learning') { if (collapsed) setCollapsed(false); setOpen(collapsed || !open); }
     else if (!['current','completed','certificates'].includes(nav)) setOpen(false);
