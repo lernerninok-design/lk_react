@@ -3,7 +3,7 @@ import Topbar from '../components/Topbar';
 import { Button } from '../components/DesignSystem';
 import { CourseMenu, Breadcrumbs, CourseSteps } from '../components/LessonDesignSystem';
 import { TestIntroductionDialog } from '../components/TestDialogs';
-import { getRemainingAttempts, setRemainingAttempts } from '../data/testAttempts';
+import { clearActiveAttempt, getRemainingAttempts, setRemainingAttempts } from '../data/testAttempts';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 import '../styles/test-result.css';
@@ -50,6 +50,7 @@ export default function TestResult({ continuing = false }) {
     setAttempts(currentAttempts);
     if (!currentAttempts) return;
     setRemainingAttempts(continuing, currentAttempts);
+    clearActiveAttempt(continuing);
     window.location.href = `/features/main/test-questions${suffix}.html`;
   }
 
