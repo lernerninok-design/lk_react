@@ -99,6 +99,7 @@ export default function Library() {
   }, [materials, query, availableOnly, type, teacher, program, sortDesc]);
   const pageCount = Math.max(1, Math.ceil(results.length / 4));
   const visible = results.slice((page - 1) * 4, page * 4);
+  const allMaterialsSelected = !type && !teacher;
   function submit(event) { event.preventDefault(); setQuery(input.trim()); setPage(1); }
   function reset() { setInput(''); setQuery(''); setAvailableOnly(false); setType(''); setTeacher(''); setProgram(''); setSortDesc(false); setPage(1); }
   function toggleSaved(id) { setSaved(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]); }
@@ -113,7 +114,7 @@ export default function Library() {
       </form>
       <div className="library-filters" aria-label="Фильтры материалов">
         <div className="library-filters__primary">
-          <button type="button" className={`library-filter${!type ? ' is-active' : ''}`} onClick={() => { setType(''); setPage(1); }}>Все материалы</button>
+          <button type="button" className={`library-filter${allMaterialsSelected ? ' is-active' : ''}`} aria-pressed={allMaterialsSelected} onClick={() => { setType(''); setTeacher(''); setPage(1); }}>Все материалы</button>
           <FilterSelect label="Тип материала" options={typeOptions} value={type} onChange={value => { setType(value); setPage(1); }} />
           <FilterSelect label="Преподаватель" options={teacherOptions} value={teacher} onChange={value => { setTeacher(value); setPage(1); }} />
           <select className="library-filter" aria-label="Программа" value={program} onChange={event => { setProgram(event.target.value); setPage(1); }}>
