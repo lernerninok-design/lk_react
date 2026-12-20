@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Topbar from '../components/Topbar';
 import { Button } from '../components/DesignSystem';
 import Pagination from '../components/Pagination';
+import { TestCancellationDialog } from '../components/TestDialogs';
+import { getRemainingAttempts, setRemainingAttempts } from '../data/testAttempts';
 import { CourseMenu, Breadcrumbs, CourseSteps } from '../components/LessonDesignSystem';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
@@ -32,9 +34,33 @@ function TestQuestion({ question, number }) {
 
 export default function TestQuestions({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
+  const [cancellationOpen, setCancellationOpen] = useState(false);
+  const leaving = useRef(false);
+  const suffix = continuing ? '-continue' : '';
+  const lessonHref = `/features/main/lesson-completed${suffix}.html`;
+  const hasAttempts = getRemainingAttempts(continuing) > 0;
   const moduleNumber = continuing ? 2 : 1;
   const topicNumber = continuing ? 4 : 1;
   const homeHref = `/features/main/learning-${continuing ? 'continue' : 'entry'}.html`;
+
+  useEffect(() => {
+    if (!hasAttempts) window.location.replace(lessonHref);
+  }, [hasAttempts, lessonHref]);
+
+  function finishAttempt(page) {
+    if (leaving.current) return;
+    leaving.current = true;
+    const attempts = getRemainingAttempts(continuing);
+    if (!attempts) {
+      window.location.replace(lessonHref);
+      return;
+    }
+    setRemainingAttempts(continuing, attempts - 1);
+    window.location.replace(`/features/main/${page}${suffix}.html`);
+  }
+
+  if (!hasAttempts) return null;
+
   return <div className="lesson-page test-page" data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
     <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} activeModule={moduleNumber} activeTopic={topicNumber} homeHref={homeHref} />
     <div className="lesson-page__column">
@@ -47,11 +73,15 @@ export default function TestQuestions({ continuing = false }) {
             <header className="test-article__header"><h1>Тема {topicNumber}. Тестовые вопросы</h1><RemainingTime /></header>
             <div className="test-question-list">{questions.map((question, index) => <TestQuestion key={question.title} question={question} number={index + 1} />)}</div>
             <Pagination className="test-pagination" page={1} pages={2} />
-            <footer className="test-article__footer"><Button className="test-article__cancel" size="m" variant="ghost" onClick={() => { window.location.href = `/features/main/lesson-completed${continuing ? '-continue' : ''}.html`; }}>Отменить</Button><Button size="m" onClick={() => { window.location.href = `/features/main/test-result${continuing ? '-continue' : ''}.html`; }}>Далее</Button></footer>
+            <footer className="test-article__footer">
+              <Button className="test-article__cancel" size="m" variant="ghost" onClick={() => setCancellationOpen(true)}>Отменить тестирование</Button>
+              <Button size="m" onClick={() => finishAttempt('test-result')}>Далее</Button>
+            </footer>
           </div>
         </article>
       </main>
       <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
     </div>
+    {cancellationOpen && <TestCancellationDialog onClose={() => setCancellationOpen(false)} onCancel={() => finishAttempt('lesson-completed')} />}
   </div>;
 }

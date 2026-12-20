@@ -104,3 +104,8 @@ html,body{min-width:0}
 .test-dialog__copy h3{margin:0;font:500 14px/20px var(--font-family-base)}
 .test-dialog__copy p{margin:0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
 .test-dialog__footer{display:flex;justify-content:center}
+
+.test-dialog__footer--confirmation{gap:16px}
+.test-dialog__footer--confirmation .ds-button{flex:1;min-width:0;padding-inline:8px}
+.test-dialog__cancel.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
+.test-dialog__cancel.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}

@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
-import { Backdrop, Button } from '../components/DesignSystem';
+import { Button } from '../components/DesignSystem';
 import { CourseMenu, Breadcrumbs, CourseSteps, LessonIconButton, LessonFeedback } from '../components/LessonDesignSystem';
 import { currentTopic } from '../data/courseCurriculum';
+import { getRemainingAttempts } from '../data/testAttempts';
+import { TestIntroductionDialog } from '../components/TestDialogs';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 
@@ -36,52 +37,17 @@ const sections = [
   },
 ];
 
-const testDetails = [
-  { icon: 'question', title: 'В тесте 15 вопросов.', description: 'Может быть несколько правильных вариантов ответа' },
-  { icon: 'pen', title: 'У Вас будет 3 попытки.', description: 'Учитывается лучший результат из всех попыток' },
-  { icon: 'clock', title: 'Время на прохождение 30 минут.', description: 'Время не останавливается при выходе из теста' },
-  { icon: 'like', title: 'Для получения зачета нужно набрать 80% правильных ответов' },
-];
-
-function TestDetailIcon({ name }) {
-  return <span className="test-dialog__icon" aria-hidden="true"><span className={`test-dialog__icon-art test-dialog__icon-art--${name}`} /></span>;
-}
-
-export function TestIntroductionDialog({ onClose, onStart, topicNumber }) {
-  const dialogRef = useRef(null);
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    dialogRef.current?.focus();
-    const onKeyDown = event => {
-      if (event.key === 'Escape') onClose();
-      if (event.key !== 'Tab') return;
-      const buttons = [...dialogRef.current.querySelectorAll('button')];
-      const first = buttons[0];
-      const last = buttons[buttons.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKeyDown); previousFocus?.focus?.(); };
-  }, [onClose]);
-
-  return createPortal(<div className="test-dialog-layer">
-    <Backdrop onClick={onClose} />
-    <section ref={dialogRef} className="test-dialog" role="dialog" aria-modal="true" aria-labelledby="test-dialog-title" aria-describedby="test-dialog-description" tabIndex={-1}>
-      <button className="test-dialog__close" type="button" aria-label="Закрыть" onClick={onClose}><span className="test-dialog__close-art" aria-hidden="true" /></button>
-      <header className="test-dialog__header"><h2 id="test-dialog-title">Тема {topicNumber}. Тестирование</h2><p id="test-dialog-description">После изучения материала Вам необходимо пройти тестирование, чтобы получить оценку</p></header>
-      <div className="test-dialog__details">{testDetails.map(detail => <div className="test-dialog__row" key={detail.icon}><TestDetailIcon name={detail.icon} /><div className="test-dialog__copy"><h3>{detail.title}</h3>{detail.description && <p>{detail.description}</p>}</div></div>)}</div>
-      <div className="test-dialog__footer"><Button className="test-dialog__start" size="m" onClick={onStart}>Начать тестирование</Button></div>
-    </section>
-  </div>, document.body);
-}
-
 export default function LessonCompleted({ continuing = false }) {
   const [menuCollapsed, setMenuCollapsed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [testIntroductionOpen, setTestIntroductionOpen] = useState(false);
+  useEffect(() => {
+    const restoreLesson = event => {
+      if (event.persisted) setTestIntroductionOpen(false);
+    };
+    window.addEventListener('pageshow', restoreLesson);
+    return () => window.removeEventListener('pageshow', restoreLesson);
+  }, []);
   const readKey = `lessonRead-${continuing ? 'continue' : 'entry'}`;
   const [read, setRead] = useState(() => typeof window !== 'undefined' && window.sessionStorage.getItem(readKey) === 'true');
   useEffect(() => {
@@ -125,6 +91,6 @@ export default function LessonCompleted({ continuing = false }) {
       </main>
       <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
     </div>
-    {testIntroductionOpen && <TestIntroductionDialog topicNumber={topicNumber} onClose={() => setTestIntroductionOpen(false)} onStart={() => { window.location.href = `/features/main/test-questions${continuing ? '-continue' : ''}.html`; }} />}
+    {testIntroductionOpen && <TestIntroductionDialog attempts={getRemainingAttempts(continuing)} topicNumber={topicNumber} onClose={() => setTestIntroductionOpen(false)} onStart={() => { window.location.href = `/features/main/test-questions${continuing ? '-continue' : ''}.html`; }} />}
   </div>;
 }
