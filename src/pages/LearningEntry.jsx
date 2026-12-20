@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
 import { Backdrop, Bonus } from '../components/DesignSystem';
 import CurrentCourseCard from '../components/CurrentCourseCard';
+import CourseProgressPanel from '../components/CourseProgressPanel';
 import Sidebar from '../components/Sidebar';
 import WebinarCard from '../components/WebinarCard';
 import ProgramCard from '../components/ProgramCard';
@@ -12,6 +13,7 @@ import { get, set } from '../storage';
 import { courseTitle, currentTopic } from '../data/courseCurriculum';
 import '../styles/learning-entry.css';
 export default function LearningPage() {
+  const showCurrentCourses = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tab') === 'current';
   const [collapsed, setCollapsed] = useState(false);
   const [webinars, setWebinars] = useState(initialWebinars);
   const [programs, setPrograms] = useState(initialPrograms);
@@ -29,9 +31,9 @@ export default function LearningPage() {
     <>
       <div className={"canvas" + (collapsed ? " sidebar-collapsed" : "")}>
         <Topbar balance={0} />
-        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="learning" />
+        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav={showCurrentCourses ? "current" : "learning"} continuing={false} />
         <main className="main-shell" aria-label="Содержимое страницы">
-          <section className="current-courses" aria-label="Текущий курс">
+          <section className={showCurrentCourses ? "current-courses" : undefined} aria-label={showCurrentCourses ? "Текущие курсы" : "Текущий курс"}>
             <CurrentCourseCard
               heading="h1"
               module="Модуль 1"
@@ -43,6 +45,7 @@ export default function LearningPage() {
               actionLabel="Начать учиться"
               lessonHref="/features/main/lesson-completed.html"
               passportHref="/features/main/course-passport.html?from=entry"
+              progressPanel={!showCurrentCourses && <CourseProgressPanel />}
             />
           </section>
           <section className="achievements" aria-labelledby="achievements-title">
