@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
 import { Bonus } from '../components/DesignSystem';
 import CurrentCourseCard from '../components/CurrentCourseCard';
+import CourseProgressPanel from '../components/CourseProgressPanel';
 import Sidebar from '../components/Sidebar';
 import WebinarCard from '../components/WebinarCard';
 import ProgramCard from '../components/ProgramCard';
@@ -12,6 +13,7 @@ import { get, set } from '../storage';
 import { courseTitle, currentTopic } from '../data/courseCurriculum';
 
 export default function LearningPage() {
+  const showCurrentCourses = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tab') === 'current';
   const [collapsed, setCollapsed] = useState(false);
   const [webinars, setWebinars] = useState(initialWebinars);
   const [programs, setPrograms] = useState(initialPrograms);
@@ -25,9 +27,9 @@ export default function LearningPage() {
     <>
       <div className={"canvas" + (collapsed ? " sidebar-collapsed" : "")}>
         <Topbar balance={36} />
-        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="current" />
+        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav={showCurrentCourses ? "current" : "learning"} continuing />
         <main className="main-shell" aria-label="Содержимое страницы">
-          <section className="current-courses" aria-label="Текущие курсы">
+          <section className={showCurrentCourses ? "current-courses" : undefined} aria-label={showCurrentCourses ? "Текущие курсы" : "Текущий курс"}>
             <CurrentCourseCard
               heading="h1"
               module="Модуль 2"
@@ -38,15 +40,16 @@ export default function LearningPage() {
               activeSegments={28}
               lessonHref="/features/main/lesson-completed-continue.html"
               passportHref="/features/main/course-passport-continue.html"
+              progressPanel={!showCurrentCourses && <CourseProgressPanel continuing />}
             />
-            <CurrentCourseCard
+            {showCurrentCourses && <CurrentCourseCard
               module="Модуль 3"
               lessonCount="Занятие 3 из 15"
               title="Тема 3. Психологические нарушения у подростков в дисфункциональных семьях"
               course="и подростковая психология"
               progress={32}
               activeSegments={34}
-            />
+            />}
           </section>
           <section className="achievements" aria-labelledby="achievements-title">
             <h2 className="achievements__title" id="achievements-title">

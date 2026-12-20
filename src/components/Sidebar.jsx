@@ -1,6 +1,8 @@
 import React from 'react';
 import { useState } from 'react';
-export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
+export default function Sidebar({ collapsed, setCollapsed, initialNav, continuing }) {
+  const continuingScenario = continuing ?? (typeof window !== 'undefined' && window.sessionStorage.getItem('learnerScenario') === 'continue');
+  const learningHref = `/features/main/learning-${continuingScenario ? 'continue' : 'entry'}.html`;
   const [selected, setSelected] = useState(initialNav);
   const [open, setOpen] = useState(initialNav === 'learning' || initialNav === 'current');
   function choose(nav) {
@@ -12,7 +14,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
     <aside className="ds-sidebar" aria-label="Боковое меню" data-sidebar-state={collapsed ? "collapsed" : "expanded"}>
       <div className="ds-sidebar__upper">
         <div className="ds-sidebar__brand">
-          <a className="ds-sidebar__logo-link" href="/features/main/learning-entry.html" aria-label="Моё обучение">
+          <a className="ds-sidebar__logo-link" href={learningHref} aria-label="Моё обучение">
             <img className="ds-sidebar__logo ds-sidebar__logo--full" src="/assets/4dd404db214c01d6.svg" alt="" />
             <img className="ds-sidebar__logo ds-sidebar__logo--icon" src="/assets/cab50d245f06b7f3.svg" alt="" />
           </a>
@@ -22,7 +24,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
         </div>
         <nav className="ds-sidebar__groups" aria-label="Разделы кабинета">
           <div className="ds-sidebar__group ds-sidebar__group--learning">
-            <a className="ds-sidebar__item ds-sidebar__item--learning" href="/features/main/learning-entry.html" data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-current={selected === "learning" ? "page" : undefined}>
+            <a className="ds-sidebar__item ds-sidebar__item--learning" href={learningHref} data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-current={selected === "learning" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "learning" ? "/assets/bfaa518118924214.svg" : "/assets/4823777bbec65077.svg"} data-default-src="/assets/4823777bbec65077.svg" data-active-src="/assets/bfaa518118924214.svg" alt="" />
               <span className="ds-sidebar__label">
                 {"Мое обучение"}
@@ -30,7 +32,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
               <img className="ds-sidebar__chevron" src={open ? "/assets/2349901bbbe7b24d.svg" : "/assets/fdcb1b074bc8d1e6.svg"} data-collapsed-src="/assets/fdcb1b074bc8d1e6.svg" data-expanded-src="/assets/2349901bbbe7b24d.svg" alt="" />
             </a>
             <div className="ds-sidebar__submenu" id="sidebar-learning-submenu" hidden={!open}>
-              <a className="ds-sidebar__item ds-sidebar__subitem" href="/features/main/learning-continue.html" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} aria-current={selected === "current" ? "page" : undefined}>
+              <a className="ds-sidebar__item ds-sidebar__subitem" href={`${learningHref}?tab=current`} data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} aria-current={selected === "current" ? "page" : undefined}>
                 <span className="ds-sidebar__label">
                   {"Прохожу сейчас"}
                 </span>

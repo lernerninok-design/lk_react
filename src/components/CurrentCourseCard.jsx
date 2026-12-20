@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from './DesignSystem';
 import '../styles/current-courses.css';
 
-export default function CurrentCourseCard({ heading: Heading = 'h2', module, lessonCount, title, course, progress, activeSegments, actionLabel = 'Продолжить обучение', lessonHref, passportHref }) {
+export default function CurrentCourseCard({ heading: Heading = 'h2', module, lessonCount, title, course, progress, activeSegments, actionLabel = 'Продолжить обучение', lessonHref, passportHref, progressPanel }) {
   const Passport = passportHref ? 'a' : 'span';
 
   return (
@@ -42,6 +42,7 @@ export default function CurrentCourseCard({ heading: Heading = 'h2', module, les
           </Passport>
         </div>
       </div>
+      {progressPanel}
     </article>
   );
 }
