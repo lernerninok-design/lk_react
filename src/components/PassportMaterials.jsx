@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
 import '../styles/passport-materials.css';
 import { courseModules } from '../data/courseCurriculum';
+import FilterSelect from './FilterSelect';
+
+const typeOptions = [
+  { value: 'webinar', label: 'Вебинар' },
+  { value: 'lecture', label: 'Лекция' },
+  { value: 'checklist', label: 'Чек-лист' },
+  { value: 'presentation', label: 'Презентация' },
+];
+const statusOptions = [
+  { value: 'done', label: 'Завершено' },
+  { value: 'half', label: 'В процессе' },
+  { value: 'none', label: 'Не начато' },
+];
 
 const topicStatus = (continuing, moduleNumber, topicNumber) => continuing && moduleNumber === 1 ? 'done' : continuing && moduleNumber === 2 && topicNumber <= 3 ? 'done' : continuing && moduleNumber === 2 && topicNumber === 4 ? 'half' : 'none';
 
@@ -27,14 +40,14 @@ function MaterialRow({ item, lessonHref, available }) {
 export default function PassportMaterials({ lessonHref, continuing }) {
   const [openModules, setOpenModules] = useState(() => new Set([continuing ? 2 : 1]));
   const [openTopics, setOpenTopics] = useState(() => new Set([continuing ? '2-4' : '1-1']));
-  const [typeFilter, setTypeFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
   const toggle = (setter, number) => setter(current => { const next = new Set(current); if (next.has(number)) next.delete(number); else next.add(number); return next; });
 
   return <div className="passport-materials" aria-label="Материалы курса">
     <div className="passport-materials__filters">
-      <label><span className="sr-only">Тип материала</span><select value={typeFilter} onChange={event => setTypeFilter(event.target.value)}><option value="all">Все материалы</option><option value="webinar">Вебинар</option><option value="lecture">Лекция</option><option value="checklist">Чек-лист</option><option value="presentation">Презентация</option></select></label>
-      <label><span className="sr-only">Статус материала</span><select value={statusFilter} onChange={event => setStatusFilter(event.target.value)}><option value="all">Все статусы</option><option value="done">Завершено</option><option value="half">В процессе</option><option value="none">Не начато</option></select></label>
+      <FilterSelect label="Тип материала" placeholder="Все материалы" options={typeOptions} value={typeFilter} onChange={setTypeFilter} />
+      <FilterSelect label="Статус материала" placeholder="Все статусы" options={statusOptions} value={statusFilter} onChange={setStatusFilter} />
     </div>
     <div className="passport-materials__modules">{courseModules.map(module => {
       const number = module.number;
@@ -56,7 +69,7 @@ export default function PassportMaterials({ lessonHref, continuing }) {
                 <span>{topic.title}</span><ProgressIcon state={topicStatus(continuing, number, topicNumber)} />
               </button>
               {topicOpen && <div id={`passport-materials-topic-${topicKey}`} className="passport-materials__topic-body">
-                {topic.materials.filter(item => (typeFilter === 'all' || item.type === typeFilter) && (statusFilter === 'all' || topicStatus(continuing, number, topicNumber) === statusFilter)).length ? <ul>{topic.materials.filter(item => (typeFilter === 'all' || item.type === typeFilter) && (statusFilter === 'all' || topicStatus(continuing, number, topicNumber) === statusFilter)).map(item => <MaterialRow key={item.key} item={{ ...item, action: 'Смотреть', status: topicStatus(continuing, number, topicNumber) }} lessonHref={lessonHref} available={continuing ? number === 2 && topicNumber === 4 : number === 1 && topicNumber === 1} />)}</ul> : <p>Материалы по выбранным фильтрам не найдены</p>}
+                {topic.materials.filter(item => (!typeFilter || item.type === typeFilter) && (!statusFilter || topicStatus(continuing, number, topicNumber) === statusFilter)).length ? <ul>{topic.materials.filter(item => (!typeFilter || item.type === typeFilter) && (!statusFilter || topicStatus(continuing, number, topicNumber) === statusFilter)).map(item => <MaterialRow key={item.key} item={{ ...item, action: 'Смотреть', status: topicStatus(continuing, number, topicNumber) }} lessonHref={lessonHref} available={continuing ? number === 2 && topicNumber === 4 : number === 1 && topicNumber === 1} />)}</ul> : <p>Материалы по выбранным фильтрам не найдены</p>}
               </div>}
             </div>;
           })}

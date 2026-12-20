@@ -1,12 +1,8 @@
 .passport-materials{margin-top:24px}
-.passport-materials .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.passport-materials__filters{display:flex;align-items:center;gap:8px;margin-bottom:24px}
-.passport-materials__filters label{position:relative;display:block}
-.passport-materials__filters select{appearance:none;height:36px;padding:0 40px 0 16px;border:1px solid var(--color-border-tertiary);border-radius:12px;background:transparent url('/assets/course-passport/material-filter-chevron.svg') right 12px center/20px 20px no-repeat;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);cursor:pointer}
-.passport-materials__filters label:first-child select{width:174px}
-.passport-materials__filters label:last-child select{width:148px}
-.passport-materials__filters select:hover{background-color:transparent;color:var(--color-text-primary);border-color:var(--color-text-primary)}
-.passport-materials__filters select:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
+.passport-materials__filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px}
+.passport-materials__filters select:first-child{width:174px}
+.passport-materials__filters select:last-child{width:148px}
+.passport-materials__filters select:hover{color:var(--color-text-primary);border-color:var(--color-text-primary)}
 .passport-materials__modules{display:flex;flex-direction:column;gap:8px}
 .passport-materials__module{padding:24px;border-radius:16px;background:var(--color-white)}
 .passport-materials__module-toggle{width:100%;height:36px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--color-text-primary);font:500 16px/20px var(--font-family-base);text-align:left;cursor:pointer}

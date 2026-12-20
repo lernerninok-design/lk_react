@@ -57,7 +57,11 @@ html,body{min-width:0}
 .lesson-article__time{display:flex;align-items:center;gap:8px}
 .lesson-time-dot{width:12px;height:12px;padding:4px;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .lesson-time-dot::after{content:"";width:4px;height:4px;display:block;border-radius:50%;background:var(--color-border-tertiary)}
-.lesson-article__tools{display:flex;gap:4px}
+.lesson-article__tools{display:flex;gap:4px;flex:none}
+.lesson-read-status{display:inline-flex;align-items:center;gap:4px;color:var(--color-border-success);font:400 12px/16px var(--font-family-base)}
+.lesson-read-status__badge{width:28px;height:28px;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--color-background-disabled);color:var(--color-text-disabled)}
+.lesson-read-status[data-read="true"] .lesson-read-status__badge{background:#e9f9ef;color:inherit} /* Figma colors/background/success */
+.lesson-read-status__badge .lesson-icon-button__icon{background:currentColor}
 .lesson-icon-button{width:28px;height:28px;padding:6px;border:0;border-radius:var(--radius-8);background:var(--color-background-secondary);display:grid;place-items:center;cursor:pointer}
 .lesson-icon-button__icon{width:16px;height:16px;display:block;background:var(--color-accent-500);mask-position:center;mask-repeat:no-repeat;mask-size:16px 16px}
 .lesson-icon-button__icon--check{mask-image:url('/assets/lesson/check-16.svg')}

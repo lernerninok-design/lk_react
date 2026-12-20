@@ -83,7 +83,7 @@ export default function LessonCompleted({ continuing = false }) {
   const [saved, setSaved] = useState(false);
   const [testIntroductionOpen, setTestIntroductionOpen] = useState(false);
   const readKey = `lessonRead-${continuing ? 'continue' : 'entry'}`;
-  const [read, setRead] = useState(() => window.sessionStorage.getItem(readKey) === 'true');
+  const [read, setRead] = useState(() => typeof window !== 'undefined' && window.sessionStorage.getItem(readKey) === 'true');
   useEffect(() => {
     const markAtEnd = () => {
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
@@ -106,7 +106,18 @@ export default function LessonCompleted({ continuing = false }) {
         <CourseSteps />
         <article className="lesson-article">
           <div className="lesson-article__inner">
-            <header className="lesson-article__header"><div><h1>{currentTopic(continuing).title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div><div className="lesson-article__tools"><LessonIconButton icon="check" label={read ? 'Лекция прочитана' : 'Лекция не прочитана'} pressed={read} disabled={!read} /><LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} /></div></header>
+            <header className="lesson-article__header">
+              <div><h1>{currentTopic(continuing).title}</h1><p className="lesson-article__time"><span>Время изучения: 1 час 30 минут</span><span className="lesson-time-dot" aria-hidden="true" /><span>2 акад. часа</span></p></div>
+              <div className="lesson-article__tools">
+                <span className="lesson-read-status" data-read={read} role="status">
+                  {read && <span>Прочитана</span>}
+                  <span className="lesson-read-status__badge" role={read ? undefined : 'img'} aria-label={read ? undefined : 'Лекция не прочитана'} aria-hidden={read || undefined}>
+                    <span className="lesson-icon-button__icon lesson-icon-button__icon--check" />
+                  </span>
+                </span>
+                <LessonIconButton icon="bookmark" label={saved ? 'Удалить из закладок' : 'Добавить в закладки'} pressed={saved} onClick={() => setSaved(value => !value)} />
+              </div>
+            </header>
             <div className="lesson-article__body">{sections.map(section => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}</div>
             <footer className="lesson-article__footer"><LessonFeedback /><Button className="lesson-next" size="m" onClick={() => setTestIntroductionOpen(true)}>Следующее задание</Button></footer>
           </div>

@@ -27,9 +27,9 @@
 .library-filter{height:36px;max-width:180px;padding:0 16px;border:1px solid #aeb8c9;border-radius:12px;background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);white-space:nowrap;cursor:pointer}
 select.library-filter{appearance:none;padding-right:40px;background-image:url('/assets/course-passport/material-filter-chevron.svg');background-position:right 12px center;background-size:20px 20px;background-repeat:no-repeat}
 select.library-filter[aria-label="Программа"]{field-sizing:content}
-.library-filter.is-active,.library-filter--selected{border-color:var(--color-brand-700);background:var(--color-brand-700);color:#fff}
-.library-filter--selected{display:inline-flex;align-items:center;gap:12px;max-width:none}
-.library-filter--selected img{display:block;width:16px;height:16px;filter:brightness(0) invert(1)}
+.library-filter.is-active{border-color:var(--color-brand-700);background:var(--color-brand-700);color:#fff}
+.library-filters__primary{--filter-border:#aeb8c9}
+.library-filters__primary select.filter-control{max-width:180px}
 .library-filter option{color:#202226;background:#fff}
 .library-clear{height:36px;padding:0 16px;border:0;background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);cursor:pointer;white-space:nowrap}
 .library-clear[data-active="true"],.library-clear:hover{color:var(--color-brand-700);text-decoration:none}

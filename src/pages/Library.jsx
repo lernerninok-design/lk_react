@@ -3,12 +3,18 @@ import Topbar from '../components/Topbar';
 import Sidebar from '../components/Sidebar';
 import ProgramCard from '../components/ProgramCard';
 import Pagination from '../components/Pagination';
+import FilterSelect from '../components/FilterSelect';
 import { libraryMaterials, libraryRecommendations } from '../data/library-materials';
 import morePrograms from '../data/learning-continue-programs.json';
 import '../styles/learning-entry.css';
 import '../styles/library.css';
 
-const types = ['Вебинар', 'Лекция', 'Чек-лист', 'Презентация'];
+const typeOptions = [
+  { value: 'Вебинар', label: 'Вебинары' },
+  { value: 'Лекция', label: 'Лекция' },
+  { value: 'Чек-лист', label: 'Чек-лист' },
+  { value: 'Презентация', label: 'Презентация' },
+];
 const tone = { 'Вебинар': 'blue', 'Лекция': 'yellow', 'Чек-лист': 'cyan', 'Презентация': 'purple' };
 const typeIcon = { 'Вебинар': 'material-webinar.svg', 'Лекция': 'material-lecture.svg', 'Чек-лист': 'material-checklist.svg', 'Презентация': 'material-presentation.svg' };
 const sourceIcon = { 'Из каталога': 'source-catalog.svg', 'Бесплатно': 'source-free.svg', 'Из моего курса': 'source-my-course.svg' };
@@ -80,7 +86,7 @@ export default function Library() {
       .catch(error => { if (error.name !== 'AbortError') setLoadError(error.message); });
     return () => controller.abort();
   }, []);
-  const teachers = [...new Set(materials.map(item => item.teacher).filter(Boolean))];
+  const teacherOptions = [...new Set(materials.map(item => item.teacher).filter(Boolean))].map(value => ({ value, label: value }));
   const programs = [...new Set(materials.map(item => item.program).filter(Boolean))];
   const results = useMemo(() => {
     const q = query.toLocaleLowerCase('ru');
@@ -106,7 +112,14 @@ export default function Library() {
         <label className="library-switch"><input type="checkbox" checked={availableOnly} onChange={event => {setAvailableOnly(event.target.checked);setPage(1);}} /><span className="library-switch__track" aria-hidden="true" /><span>Только доступные мне</span></label>
       </form>
       <div className="library-filters" aria-label="Фильтры материалов">
-        <div className="library-filters__primary"><button type="button" className={`library-filter${!type ? ' is-active' : ''}`} onClick={() => {setType('');setPage(1);}}>Все материалы</button>{type ? <button type="button" className="library-filter library-filter--selected" aria-label={`Сбросить фильтр ${type}`} onClick={() => {setType('');setPage(1);}}>{type === 'Вебинар' ? 'Вебинары' : type}<img src="/assets/lesson/test-close-24.svg" alt="" /></button> : <select className="library-filter" aria-label="Тип материала" value={type} onChange={event => {setType(event.target.value);setPage(1);}}><option value="">Тип материала</option>{types.map(value => <option key={value} value={value}>{value === 'Вебинар' ? 'Вебинары' : value}</option>)}</select>}<select className="library-filter" aria-label="Преподаватель" value={teacher} onChange={event => {setTeacher(event.target.value);setPage(1);}}><option value="">Преподаватель</option>{teachers.map(value => <option key={value}>{value}</option>)}</select><select className="library-filter" aria-label="Программа" value={program} onChange={event => {setProgram(event.target.value);setPage(1);}}><option value="">Программа</option>{programs.map(value => <option key={value}>{value}</option>)}</select></div>
+        <div className="library-filters__primary">
+          <button type="button" className={`library-filter${!type ? ' is-active' : ''}`} onClick={() => { setType(''); setPage(1); }}>Все материалы</button>
+          <FilterSelect label="Тип материала" options={typeOptions} value={type} onChange={value => { setType(value); setPage(1); }} />
+          <FilterSelect label="Преподаватель" options={teacherOptions} value={teacher} onChange={value => { setTeacher(value); setPage(1); }} />
+          <select className="library-filter" aria-label="Программа" value={program} onChange={event => { setProgram(event.target.value); setPage(1); }}>
+            <option value="">Программа</option>{programs.map(value => <option key={value}>{value}</option>)}
+          </select>
+        </div>
         <div className="library-filters__actions"><button type="button" className="library-clear" data-active={Boolean(query || input || availableOnly || type || teacher || program || sortDesc)} onClick={reset}>Очистить все</button><button type="button" className="library-sort" aria-label={sortDesc ? 'Обычный порядок' : 'Обратный порядок'} aria-pressed={sortDesc} onClick={() => {setSortDesc(!sortDesc);setPage(1);}}><img src="/assets/library/material/sort-20.svg" alt="" /></button></div>
       </div>
       <section className="library-results" aria-label="Учебные материалы">

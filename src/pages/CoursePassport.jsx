@@ -90,8 +90,12 @@ function ModuleTopics({ moduleNumber, topics, continuing, lessonHref }) {
 }
 
 function Curriculum({ continuing, lessonHref }) {
-  const [activeTab, setActiveTab] = useState(() => new URLSearchParams(window.location.search).get('tab') === 'plan' ? 'Учебный план' : continuing ? 'Материалы' : 'Учебный план');
-  const [openModules, setOpenModules] = useState(() => new Set([Number(window.location.hash.match(/^#passport-module-(\d+)$/)?.[1]) || (continuing ? 2 : 1)]));
+  const location = typeof window === 'undefined' ? undefined : window.location;
+  const [activeTab, setActiveTab] = useState(() => {
+    const showPlan = new URLSearchParams(location?.search).get('tab') === 'plan';
+    return continuing && !showPlan ? 'Материалы' : 'Учебный план';
+  });
+  const [openModules, setOpenModules] = useState(() => new Set([Number(location?.hash.match(/^#passport-module-(\d+)$/)?.[1]) || (continuing ? 2 : 1)]));
   const toggleModule = number => setOpenModules(current => {
     const next = new Set(current);
     if (next.has(number)) next.delete(number); else next.add(number);

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HighlightedText, SearchResultTitle, findPages, materialHref, searchResultsHref } from './SearchContent';
+import { HighlightedText, SearchResultTitle, findPages, searchResultsHref } from './SearchContent';
 import NotificationDrawer from './NotificationDrawer';
 import CatalogButton from './CatalogButton';
 import headerHeart from '../../design-system/assets/header/heart.svg';
@@ -54,11 +54,11 @@ export default function Topbar({ balance }) {
           </form>
           {showSuggestions && <div className="search-suggestions" id="global-search-suggestions" role="region" aria-label="Подсказки поиска">
             <div className="search-suggestions__items">
-              {pageSuggestions.map(page => <a className="search-suggestions__item" href={page.href} key={page.href}>
+              {pageSuggestions.map(page => <a className="search-suggestions__item" href={searchResultsHref(page.title)} key={page.href}>
                 <SearchResultTitle item={page} query={query} />
                 <span className="search-suggestions__excerpt"><HighlightedText text={page.excerpt} query={query} /></span>
               </a>)}
-              {suggestions.map(item => <a className="search-suggestions__item" href={materialHref(item)} key={item.id}>
+              {suggestions.map(item => <a className="search-suggestions__item" href={searchResultsHref(item.title.length <= 200 ? item.title : query)} key={item.id}>
                 <SearchResultTitle item={item} query={query} />
                 <span className="search-suggestions__excerpt"><HighlightedText text={item.excerpt || item.program} query={query} /></span>
               </a>)}
