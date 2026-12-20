@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import Topbar from '../components/Topbar';
-import { Button } from '../components/DesignSystem';
+import { Button, Tooltip } from '../components/DesignSystem';
 import { Breadcrumbs, CourseMenu } from '../components/LessonDesignSystem';
 import PassportMaterials from '../components/PassportMaterials';
+import { courseModules, courseTitle } from '../data/courseCurriculum';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 import '../styles/course-passport.css';
 import '../../design-system/components/tab-item.css';
 
-const courseTitle = 'Психоаналитический подход в клинической практике';
 const courseDescription = 'Дистанционный курс посвящён тому, как глубинные бессознательные процессы, детские травмы и внутренние конфликты влияют на формирование психических расстройств у взрослых. Мы рассмотрим, как эти факторы могут проявляться в повседневной жизни и влиять на отношения.';
+const courseDescriptionExtra = ' На занятиях слушатели учатся собирать семейный анамнез, замечать повторяющиеся сценарии и формулировать проверяемые клинические гипотезы. Отдельное внимание уделено границам в семье, переносу и контрпереносу, работе с сопротивлением и этике консультирования. Практические разборы помогают связать теорию с запросами клиентов и составить план терапии.';
 const facts = [
   ['начало курса', '01 апреля 2026'],
   ['длительность', '650 ак.ч'],
@@ -22,29 +23,21 @@ const progress = [
   { label: 'Тестирование', total: 100, current: 30, tone: 'yellow' },
 ];
 const curriculumTabs = ['Учебный план', 'Материалы', 'Задания', 'Оценки', 'Сертификат'];
-const curriculumModules = [15, 15, 12, 13];
-const sampleTopics = [1, 2, 3, 4, 5].map(number => ({
-  title: `Тема ${number}. Интерпретация травмы`,
-  hours: '3 ак.ч',
-  teacher: 'Соколова Анна',
-  deadline: '23 окт, 18:00',
-  available: number === 1,
-}));
-
 function CourseInformation({ lessonHref, continuing }) {
-  return <section className="passport-card passport-information" aria-labelledby="passport-title">
+  const [expanded, setExpanded] = useState(false);
+  return <section className="passport-card passport-information" data-expanded={expanded} aria-labelledby="passport-title">
     <div className="passport-overview">
       <div className="passport-tags"><span>онлайн формат</span><span>повышение квалификации</span></div>
       <div className="passport-introduction">
         <h1 id="passport-title">{courseTitle}</h1>
-        <p>{courseDescription}</p>
-        <span className="passport-more">Подробнее о программе</span>
+        <p>{courseDescription}{courseDescriptionExtra}</p>
+        <button className="passport-more" type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Скрыть информацию о программе' : 'Подробнее о программе'}</button>
       </div>
     </div>
     <div className="passport-facts">
       {facts.map(([label, value]) => <div className="passport-fact" key={label}>
         <span className="passport-fact__label">{label}</span>
-        <span className="passport-fact__value">{value}{label === 'документ' && <span className="passport-info-icon" aria-hidden="true">i</span>}</span>
+        <span className="passport-fact__value">{value}{label === 'документ' && <Tooltip id="passport-document-tooltip" text="Сертификат о профессиональной переподготовке и Аттестат прохождения"><button className="passport-info-icon" type="button" aria-label="Виды документов" aria-describedby="passport-document-tooltip">i</button></Tooltip>}</span>
       </div>)}
       <div className="passport-fact passport-fact--teachers">
         <span className="passport-fact__label">преподаватели</span>
@@ -83,11 +76,11 @@ function ModuleTopics({ moduleNumber, topics, continuing, lessonHref }) {
       <colgroup><col className="passport-module__col-name" /><col className="passport-module__col-hours" /><col className="passport-module__col-teacher" /><col className="passport-module__col-deadline" /><col className="passport-module__col-status" /><col className="passport-module__col-grade" /><col className="passport-module__col-action" /></colgroup>
       <thead><tr><th>Название</th><th>Часы</th><th>Преподаватель</th><th>Дедлайн</th><th>Статус</th><th>Оценка</th><th aria-label="Действие" /></tr></thead>
       <tbody>{topics.map((topic, index) => {
-        const status = continuing ? moduleNumber === 1 ? 'done' : moduleNumber === 2 ? index === 0 ? 'done' : index === 1 ? 'active' : null : null : null;
-        const available = continuing ? moduleNumber === 1 || moduleNumber === 2 && index < 2 : topic.available;
+        const status = continuing ? moduleNumber === 1 ? 'done' : moduleNumber === 2 ? index < 3 ? 'done' : index === 3 ? 'active' : null : null : null;
+        const available = continuing ? moduleNumber === 2 && index === 3 : moduleNumber === 1 && index === 0;
         return <tr key={index}>
-        <td>{topic.title}</td><td>{topic.hours}</td>
-        <td><span className="passport-module__teacher"><img src="/assets/course-passport/teacher-anna.png" width="20" height="20" alt="" />{topic.teacher}</span></td>
+        <td>{topic.title}</td><td>{topic.hours} ак.ч</td>
+        <td><span className="passport-module__teacher"><img src={topic.teacher.photo} width="20" height="20" alt="" />{topic.teacher.name}</span></td>
         <td>{topic.deadline}</td><td><TopicStatus state={status} /></td>
         <td>{continuing && status === 'done' ? 'Зачет' : ''}</td>
         <td>{available ? <a className="passport-module__go" href={lessonHref}>Перейти</a> : <button className="passport-module__go" type="button" disabled>Перейти</button>}</td>
@@ -97,8 +90,12 @@ function ModuleTopics({ moduleNumber, topics, continuing, lessonHref }) {
 }
 
 function Curriculum({ continuing, lessonHref }) {
-  const [activeTab, setActiveTab] = useState(continuing ? 'Материалы' : 'Учебный план');
-  const [openModules, setOpenModules] = useState(() => new Set([continuing ? 2 : 1]));
+  const location = typeof window === 'undefined' ? undefined : window.location;
+  const [activeTab, setActiveTab] = useState(() => {
+    const showPlan = new URLSearchParams(location?.search).get('tab') === 'plan';
+    return continuing && !showPlan ? 'Материалы' : 'Учебный план';
+  });
+  const [openModules, setOpenModules] = useState(() => new Set([Number(location?.hash.match(/^#passport-module-(\d+)$/)?.[1]) || (continuing ? 2 : 1)]));
   const toggleModule = number => setOpenModules(current => {
     const next = new Set(current);
     if (next.has(number)) next.delete(number); else next.add(number);
@@ -107,15 +104,15 @@ function Curriculum({ continuing, lessonHref }) {
   return <section className="passport-curriculum" aria-label="Разделы паспорта курса">
     <div className="passport-curriculum__tabs" role="tablist" aria-label="Разделы паспорта курса">{curriculumTabs.map(tab => tab === 'Учебный план' || tab === 'Материалы' ? <button className="ds-tab-item passport-curriculum__tab" role="tab" aria-selected={activeTab === tab} data-state={activeTab === tab ? 'active' : 'default'} onClick={() => setActiveTab(tab)} key={tab}>{tab}</button> : <span className="ds-tab-item passport-curriculum__tab" data-state="default" key={tab}>{tab}</span>)}</div>
     {activeTab === 'Материалы' ? <PassportMaterials lessonHref={lessonHref} continuing={continuing} /> : <div className="passport-curriculum__modules">
-      {curriculumModules.map((total, index) => <article className="passport-module" data-open={openModules.has(index + 1)} key={index}>
-        <button className="passport-module__toggle" type="button" aria-expanded={openModules.has(index + 1)} aria-controls={`passport-module-${index + 1}-topics`} onClick={() => toggleModule(index + 1)}>
+      {courseModules.map((module, index) => <article className="passport-module" id={`passport-module-${module.number}`} data-open={openModules.has(module.number)} key={module.number}>
+        <button className="passport-module__toggle" type="button" aria-expanded={openModules.has(module.number)} aria-controls={`passport-module-${module.number}-topics`} onClick={() => toggleModule(module.number)}>
           <span className="passport-module__main">
             <img className="passport-module__icon" src={`/assets/lesson/${continuing ? index === 0 ? 'progress-complete-16' : index === 1 ? 'progress-half-16' : 'progress-16' : 'progress-16'}.svg`} width="20" height="20" alt="" />
-            <span className="passport-module__text"><span className="passport-module__title">Модуль {index + 1}. Введение в психоанализ</span><span className="passport-module__meta">5 тем <span aria-hidden="true">•</span> 65 акад.ч</span></span>
+            <span className="passport-module__text"><span className="passport-module__title">{module.title}</span><span className="passport-module__meta">{module.topics.length} тем <span aria-hidden="true">•</span> {module.hours} акад.ч</span></span>
           </span>
-          <span className="passport-module__status"><span>{continuing && index === 0 ? 15 : continuing && index === 1 ? 3 : 0} из {total}</span><span className="passport-module__track" aria-hidden="true">{continuing && index < 2 && <span className="passport-module__track-fill" style={{ width: `${index === 0 ? 100 : 20}%` }} />}</span><img src={openModules.has(index + 1) ? '/assets/lesson/chevron-up-16.svg' : '/assets/lesson/chevron-down-primary-16.svg'} width="20" height="20" alt="" /></span>
+          <span className="passport-module__status"><span>{continuing && index === 0 ? 5 : continuing && index === 1 ? 3 : 0} из {module.topics.length}</span><span className="passport-module__track" aria-hidden="true">{continuing && index < 2 && <span className="passport-module__track-fill" style={{ width: `${index === 0 ? 100 : 60}%` }} />}</span><img src={openModules.has(module.number) ? '/assets/lesson/chevron-up-16.svg' : '/assets/lesson/chevron-down-primary-16.svg'} width="20" height="20" alt="" /></span>
         </button>
-        {openModules.has(index + 1) && <ModuleTopics moduleNumber={index + 1} topics={sampleTopics} continuing={continuing} lessonHref={lessonHref} />}
+        {openModules.has(module.number) && <ModuleTopics moduleNumber={module.number} topics={module.topics} continuing={continuing} lessonHref={lessonHref} />}
       </article>)}
       <article className="passport-module passport-module--final">
         <div className="passport-module__main">

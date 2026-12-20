@@ -1,0 +1,12 @@
+.ds-tooltip-wrap{position:relative;display:inline-flex}
+.ds-tooltip{position:absolute;z-index:5;width:max-content;max-width:300px;display:flex;align-items:center;filter:drop-shadow(0 4px 3px #8585851f) drop-shadow(0 -8px 4px #85858514);opacity:0;visibility:hidden;pointer-events:none}
+.ds-tooltip[data-direction="down"]{left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);flex-direction:column}
+.ds-tooltip[data-direction="up"]{left:50%;top:calc(100% + 4px);transform:translateX(-50%);flex-direction:column}
+.ds-tooltip[data-direction="left"]{right:calc(100% + 4px);top:50%;transform:translateY(-50%);flex-direction:row}
+.ds-tooltip[data-direction="right"]{left:calc(100% + 4px);top:50%;transform:translateY(-50%);flex-direction:row}
+.ds-tooltip__body{max-width:300px;padding:4px 8px;border-radius:4px;background:var(--color-white);color:var(--color-text-primary);font:400 12px/17px var(--font-family-base);white-space:normal;word-break:break-word}
+.ds-tooltip__arrow{display:block;width:12px;height:6px;flex:none}
+.ds-tooltip[data-direction="down"] .ds-tooltip__arrow{transform:rotate(180deg)}
+.ds-tooltip[data-direction="left"] .ds-tooltip__arrow{transform:rotate(-90deg)}
+.ds-tooltip[data-direction="right"] .ds-tooltip__arrow{transform:rotate(90deg)}
+.ds-tooltip-wrap:hover .ds-tooltip,.ds-tooltip-wrap:focus-within .ds-tooltip{opacity:1;visibility:visible}

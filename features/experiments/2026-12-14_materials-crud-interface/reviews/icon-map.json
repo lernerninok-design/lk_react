@@ -1,0 +1,8 @@
+{
+  "scopeFiles": [
+    "features/main/materials-admin.html",
+    "src/pages/MaterialsAdmin.jsx",
+    "src/styles/materials-admin.css"
+  ],
+  "icons": []
+}

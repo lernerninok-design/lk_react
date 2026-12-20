@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Установить приложение</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-content: center; gap: 20px; padding: 24px; background: #fff; font: 16px/1.4 Arial, sans-serif; text-align: center; }
+    button { border: 0; border-radius: 10px; padding: 16px 24px; background: #1c5fa6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #174f8b; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #1c5fa6; outline-offset: 3px; }
+    a { color: #1c5fa6; }
+  </style>
+</head>
+<body>
+  <button id="install" type="button">Установить приложение</button>
+  <a href="/">Открыть приложение для MacBook</a>
+  <script>
+    let installPrompt;
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      installPrompt = event;
+    });
+    document.getElementById('install').addEventListener('click', async () => {
+      if (installPrompt) {
+        const prompt = installPrompt;
+        installPrompt = undefined;
+        await prompt.prompt();
+        return;
+      }
+      const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Edg/.test(navigator.userAgent);
+      if (isAppleMobile) alert('Откройте приложение и выберите в Safari: Поделиться → На экран «Домой».');
+      else if (isSafari) alert('Откройте приложение и выберите в Safari: Файл → Добавить в Dock.');
+      else alert('Откройте приложение и выберите в меню браузера пункт установки приложения.');
+      location.href = '/';
+    });
+  </script>
+</body>
+</html>

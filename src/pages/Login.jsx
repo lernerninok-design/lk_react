@@ -25,6 +25,7 @@ export default function Login() {
     if (first) { document.querySelector(`[name="${first}"]`)?.focus(); setStatus(next[first]); return; }
     try {
       await authenticate(email.trim(), password);
+      window.sessionStorage.removeItem('notificationsSeen');
       await set('authChoicesReady', true);
       setChoices(true);
     } catch (error) {
@@ -80,10 +81,10 @@ export default function Login() {
           </p>
         </form>
         <div className="auth-card__choices" id="auth-choices" role="group" aria-label="Выберите путь" hidden={!choices}>
-          <Button as="a" className="ds-auth-button" href="/features/main/learning-entry.html" onClick={async event => { event.preventDefault(); const href = event.currentTarget.href; await set("showLearningOnboarding", true); location.href = href; }}>
+          <Button as="a" className="ds-auth-button" href="/features/main/learning-entry.html" onClick={async event => { event.preventDefault(); const href = event.currentTarget.href; window.sessionStorage.removeItem('notificationsSeen'); window.sessionStorage.setItem('learnerScenario', 'entry'); await set("showLearningOnboarding", true); location.href = href; }}>
             {"Новый пользователь"}
           </Button>
-          <Button as="a" className="ds-auth-button" href="/features/main/learning-continue.html">
+          <Button as="a" className="ds-auth-button" href="/features/main/learning-continue.html" onClick={() => { window.sessionStorage.removeItem('notificationsSeen'); window.sessionStorage.setItem('learnerScenario', 'continue'); }}>
             {"Уже прохожу курс"}
           </Button>
         </div>

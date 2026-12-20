@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createMaterial, deleteMaterial, getMaterial, initializeMaterials, listMaterials, materialTypes, updateMaterial, validateMaterial } from './materials.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -23,6 +24,7 @@ db.exec(`
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   ) STRICT;
 `);
+initializeMaterials(db);
 const selectState = db.prepare('SELECT value_json FROM state WHERE key = ?');
 const insertState = db.prepare('INSERT INTO state (key, value_json) VALUES (?, ?) ON CONFLICT(key) DO NOTHING');
 const upsertState = db.prepare('INSERT INTO state (key, value_json) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = CURRENT_TIMESTAMP');
@@ -61,10 +63,10 @@ async function staticFile(request, response, pathname) {
   const target = resolve(dist, '.' + (name.endsWith('/') ? `${name}index.html` : name));
   const pathWithinDist = relative(dist, target);
   if (pathWithinDist.startsWith('..') || isAbsolute(pathWithinDist)) return json(response, 403, { error: 'Доступ запрещён' });
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json; charset=utf-8' };
   try {
     const bytes = await readFile(target);
-    response.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
+    response.writeHead(200, { 'Content-Type': types[extname(target)] || 'application/octet-stream', 'Cache-Control': name === '/sw.js' ? 'no-cache' : 'public, max-age=0', 'X-Content-Type-Options': 'nosniff' });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch { json(response, 404, { error: 'Файл не найден. Запустите npm run build.' }); }
 }
@@ -78,6 +80,31 @@ const server = createServer(async (request, response) => {
       if (credentials?.email !== login) return json(response, 401, { error: 'invalid_login' });
       if (credentials?.password !== password) return json(response, 401, { error: 'invalid_password' });
       return json(response, 200, { ok: true });
+    }
+    if (url.pathname === '/api/material-types' && request.method === 'GET') return json(response, 200, { items: materialTypes });
+    if (url.pathname === '/api/materials') {
+      if (request.method === 'GET') return json(response, 200, listMaterials(db, url.searchParams));
+      if (request.method === 'POST') return json(response, 201, createMaterial(db, validateMaterial(await body(request))));
+      return json(response, 405, { error: 'Метод не поддерживается' });
+    }
+    if (url.pathname.startsWith('/api/materials/')) {
+      let id;
+      try { id = decodeURIComponent(url.pathname.slice('/api/materials/'.length)); }
+      catch { return json(response, 400, { error: 'Некорректный id' }); }
+      if (!/^[a-zA-Z0-9_-]+$/.test(id)) return json(response, 400, { error: 'Некорректный id' });
+      if (request.method === 'GET') {
+        const item = getMaterial(db, id);
+        return json(response, item ? 200 : 404, item || { error: 'Материал не найден' });
+      }
+      if (request.method === 'PUT') {
+        const item = updateMaterial(db, validateMaterial(await body(request), id));
+        return json(response, item ? 200 : 404, item || { error: 'Материал не найден' });
+      }
+      if (request.method === 'DELETE') {
+        const deleted = deleteMaterial(db, id);
+        return json(response, deleted ? 200 : 404, deleted ? { deleted: true } : { error: 'Материал не найден' });
+      }
+      return json(response, 405, { error: 'Метод не поддерживается' });
     }
     if (url.pathname.startsWith('/api/state/')) {
       let key;

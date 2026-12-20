@@ -26,7 +26,7 @@ metadata:
    ask for explicit approval to publish to the named branch. Ask
    separately before opening a PR unless the user already approved it.
    For the React migration in `lk_react`, run
-   `python scripts/validate.py --react-migration` instead. It checks the three
+   `python scripts/validate.py --react-migration` instead. It checks all active
    React entries against their saved HTML sources, the component mapping and
    CSS in the local design-system cache, the local `main` branch, the
    `lernerninok-design/lk_react` origin, plus the Vite build. The React

@@ -1,11 +1,17 @@
 import React from 'react';
 import '../../design-system/components/program-button.css';
+import '../../design-system/components/program-card.css';
 import { Button, EventChip } from './DesignSystem';
 import { useEffect, useRef, useState } from 'react';
 import { get, set } from '../storage';
+import ProgramCardMediaActions, { ProgramCategoryChip } from './ProgramCardMediaActions';
 
 export default function ProgramCard({ item, inert = false }) {
+  const passportHref = typeof window !== 'undefined' && window.location.pathname.includes('learning-continue')
+    ? '/features/main/course-passport-continue.html'
+    : '/features/main/course-passport.html';
   const [favorite, setFavorite] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const changed = useRef(false);
   useEffect(() => {
     get('favorite:' + item.title).then(value => {
@@ -18,18 +24,18 @@ export default function ProgramCard({ item, inert = false }) {
     setFavorite(next);
     set('favorite:' + item.title, next);
   }
+  useEffect(() => {
+    if (!detailsOpen) return;
+    const onKeyDown = event => { if (event.key === 'Escape') setDetailsOpen(false); };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [detailsOpen]);
   return (
+    <>
     <article aria-hidden={inert ? "true" : undefined} inert={inert} className="ds-program-card">
       <div className="ds-program-card__media">
         <img className="ds-program-card__image" src={item.image} alt={item.alt || ""} />
-        <div className="ds-program-card__media-actions">
-          <span className={"ds-program-card__category" + (item.darkImage ? " ds-program-card__category--solid" : "")}>
-            {item.category}
-          </span>
-          <button className="ds-program-card__favorite" type="button" aria-label={favorite ? "Удалить из избранного" : "Добавить в избранное"} aria-pressed={String(favorite)} onClick={toggleFavorite}>
-            <img className="ds-program-card__favorite-icon" src="/assets/468e74038194429a.svg" alt="" />
-          </button>
-        </div>
+        <ProgramCardMediaActions category={item.category} favorite={favorite} onToggle={toggleFavorite} />
       </div>
       <div className="ds-program-card__body">
         <div className="ds-program-card__copy">
@@ -46,9 +52,21 @@ export default function ProgramCard({ item, inert = false }) {
             <EventChip icon="/assets/185a903b4d958f90.svg">5 месяцев</EventChip>
             <EventChip icon="/assets/562d9763dccdf4d3.svg">3 потока</EventChip>
           </div>
-          <Button className="ds-program-button">Посмотреть программу</Button>
+          {item.title === 'Психоаналитический подход в клинической практике'
+            ? <Button as="a" href={passportHref} className="ds-program-button">Посмотреть программу</Button>
+            : <Button className="ds-program-button" onClick={() => setDetailsOpen(true)}>Посмотреть программу</Button>}
         </div>
       </div>
     </article>
+    {detailsOpen && <div className="program-details-layer" onClick={() => setDetailsOpen(false)}>
+      <section className="program-details" role="dialog" aria-modal="true" aria-label={item.title} onClick={event => event.stopPropagation()}>
+        <button type="button" className="program-details__close" aria-label="Закрыть описание программы" onClick={() => setDetailsOpen(false)}>×</button>
+        <img src={item.image} alt={item.alt || ''} />
+        <ProgramCategoryChip>{item.category}</ProgramCategoryChip>
+        <h2>{item.title}</h2>
+        <p>{item.description}</p>
+      </section>
+    </div>}
+    </>
   );
 }

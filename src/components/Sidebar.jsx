@@ -2,7 +2,7 @@ import React from 'react';
 import { useState } from 'react';
 export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
   const [selected, setSelected] = useState(initialNav);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(initialNav === 'learning');
   function choose(nav) {
     if (nav === 'learning') { if (collapsed) setCollapsed(false); setOpen(collapsed || !open); }
     else if (!['current','completed','certificates'].includes(nav)) setOpen(false);
@@ -22,19 +22,19 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
         </div>
         <nav className="ds-sidebar__groups" aria-label="Разделы кабинета">
           <div className="ds-sidebar__group ds-sidebar__group--learning">
-            <button className="ds-sidebar__item ds-sidebar__item--learning" type="button" data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-expanded={String(open)} aria-controls="sidebar-learning-submenu" onClick={() => choose("learning")} aria-current={selected === "learning" ? "page" : undefined}>
+            <a className="ds-sidebar__item ds-sidebar__item--learning" href="/features/main/learning-entry.html" data-nav="learning" data-selected={String(selected === "learning")} aria-label="Мое обучение" aria-current={selected === "learning" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "learning" ? "/assets/bfaa518118924214.svg" : "/assets/4823777bbec65077.svg"} data-default-src="/assets/4823777bbec65077.svg" data-active-src="/assets/bfaa518118924214.svg" alt="" />
               <span className="ds-sidebar__label">
                 {"Мое обучение"}
               </span>
               <img className="ds-sidebar__chevron" src={open ? "/assets/2349901bbbe7b24d.svg" : "/assets/fdcb1b074bc8d1e6.svg"} data-collapsed-src="/assets/fdcb1b074bc8d1e6.svg" data-expanded-src="/assets/2349901bbbe7b24d.svg" alt="" />
-            </button>
+            </a>
             <div className="ds-sidebar__submenu" id="sidebar-learning-submenu" hidden={!open}>
-              <button className="ds-sidebar__item ds-sidebar__subitem" type="button" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} onClick={() => choose("current")} aria-current={selected === "current" ? "page" : undefined}>
+              <a className="ds-sidebar__item ds-sidebar__subitem" href="/features/main/learning-continue.html" data-nav="current" aria-label="Прохожу сейчас" data-selected={String(selected === "current")} aria-current={selected === "current" ? "page" : undefined}>
                 <span className="ds-sidebar__label">
                   {"Прохожу сейчас"}
                 </span>
-              </button>
+              </a>
               <button className="ds-sidebar__item ds-sidebar__subitem" type="button" data-nav="completed" data-selected={String(selected === "completed")} aria-current={selected === "completed" ? "page" : undefined} aria-label="Завершенные курсы" onClick={() => choose("completed")}>
                 <span className="ds-sidebar__label">
                   {"Завершенные курсы"}
@@ -80,12 +80,12 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
                 {"Новости"}
               </span>
             </button>
-            <button className="ds-sidebar__item ds-sidebar__item--library" type="button" data-nav="library" aria-label="Библиотека" data-selected={String(selected === "library")} onClick={() => choose("library")} aria-current={selected === "library" ? "page" : undefined}>
+            <a className="ds-sidebar__item ds-sidebar__item--library" href="/features/main/library.html" data-nav="library" aria-label="Библиотека" data-selected={String(selected === "library")} aria-current={selected === "library" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "library" ? "/assets/b3f71f10ea322b4a.svg" : "/assets/ea93f52f748834d5.svg"} data-default-src="/assets/ea93f52f748834d5.svg" data-active-src="/assets/b3f71f10ea322b4a.svg" alt="" />
               <span className="ds-sidebar__label">
                 {"Библиотека"}
               </span>
-            </button>
+            </a>
             <button className="ds-sidebar__item" type="button" data-nav="chat" aria-label="Чат слушателей" data-selected={String(selected === "chat")} onClick={() => choose("chat")} aria-current={selected === "chat" ? "page" : undefined}>
               <img className="ds-sidebar__icon" src={selected === "chat" ? "/assets/2ba925583b4fc746.svg" : "/assets/1e0e8c754d2c0698.svg"} data-default-src="/assets/1e0e8c754d2c0698.svg" data-active-src="/assets/2ba925583b4fc746.svg" alt="" />
               <span className="ds-sidebar__label">
@@ -96,7 +96,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
         </nav>
       </div>
       <div className="ds-sidebar__lower">
-        <button className="ds-sidebar__promo" type="button" data-nav="mobile" aria-label="Мобильное приложение" data-selected={String(selected === "mobile")} onClick={() => choose("mobile")} aria-current={selected === "mobile" ? "page" : undefined}>
+        <a className="ds-sidebar__promo" href="/install.html" data-nav="mobile" aria-label="Мобильное приложение">
           <span className="ds-sidebar__promo-label">
             {"Мобильное"}
             <br />
@@ -104,7 +104,7 @@ export default function Sidebar({ collapsed, setCollapsed, initialNav }) {
           </span>
           <img className="ds-sidebar__phone" src="/assets/029d2dcd5cb4fd93.png" alt="" />
           <img className="ds-sidebar__smartphone" src="/assets/ce51c41d15329eff.svg" alt="" />
-        </button>
+        </a>
         <button className="ds-sidebar__item ds-sidebar__support" type="button" data-nav="support" aria-label="Служба поддержки" data-selected={String(selected === "support")} onClick={() => choose("support")} aria-current={selected === "support" ? "page" : undefined}>
           <img className="ds-sidebar__icon" src={selected === "support" ? "/assets/1193fbc880fd5336.svg" : "/assets/99c9b48bc840c552.svg"} data-default-src="/assets/99c9b48bc840c552.svg" data-active-src="/assets/1193fbc880fd5336.svg" alt="" />
           <span className="ds-sidebar__label">

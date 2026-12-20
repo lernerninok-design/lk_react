@@ -1,4 +1,4 @@
-"""Check the three React pages against their saved HTML and local DS cache."""
+"""Check active React pages against their saved HTML and local DS cache."""
 
 from __future__ import annotations
 
@@ -77,9 +77,9 @@ def check(root: Path, manifest_file: Path) -> list[str]:
     if manifest.get("schemaVersion") != 1:
         failures.append("unsupported manifest version")
     pages = manifest.get("pages", [])
-    if {p["page"] for p in pages} != {
-        str(p.relative_to(root)) for p in (root / "features/main").glob("*.html")
-    }:
+    active_pages = {str(p.relative_to(root)) for p in (root / "features/main").glob("*.html")}
+    listed_pages = [p["page"] for p in pages]
+    if len(listed_pages) != len(set(listed_pages)) or set(listed_pages) != active_pages:
         failures.append("manifest must cover every active HTML page exactly once")
     indexed = {component["id"]: component for component in catalog["components"]}
     mapped = manifest.get("components", {})
@@ -119,6 +119,10 @@ def check(root: Path, manifest_file: Path) -> list[str]:
         missing_headings = set(original.headings) - set(current.headings)
         if missing_headings:
             failures.append(f"{label}: missing headings {sorted(missing_headings)}")
+        expected_headings = set(page.get("expectedHeadings", []))
+        missing_expected = expected_headings - set(current.headings)
+        if missing_expected:
+            failures.append(f"{label}: missing expected React headings {sorted(missing_expected)}")
         page_rules = css_rules(style.read_text(encoding="utf-8"))
         ds_rules: dict[str, set[str]] = {}
         for css_file in (root / "design-system/components").glob("*.css"):

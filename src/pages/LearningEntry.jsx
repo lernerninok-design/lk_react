@@ -8,6 +8,7 @@ import ProgramCard from '../components/ProgramCard';
 import initialWebinars from '../data/learning-entry-webinars.json';
 import initialPrograms from '../data/learning-entry-programs.json';
 import { get, set } from '../storage';
+import { currentTopic } from '../data/courseCurriculum';
 import '../styles/learning-entry.css';
 export default function LearningPage() {
   const [collapsed, setCollapsed] = useState(false);
@@ -41,7 +42,7 @@ export default function LearningPage() {
                   </span>
                   <div className="course-card__heading">
                     <h1 className="course-card__title">
-                      {"Тема 1. Семейные сценарии и созависимость: диагностика, динамика, терапия"}
+                      {currentTopic(false).title}
                     </h1>
                     <p className="course-card__subtitle">
                       {"Психоаналитический подход в клинической практике"}
@@ -50,6 +51,7 @@ export default function LearningPage() {
                 </div>
                 <div className="course-card__progress" aria-label="Прогресс курса: 0 процентов">
                   <span className="course-card__segments" aria-hidden="true">
+                    {Array.from({ length: 80 }, (_, index) => <span key={index} />)}
                   </span>
                   <span className="course-card__progress-value">
                     {"0%"}
@@ -144,9 +146,9 @@ export default function LearningPage() {
               <h2 className="recommendations-section__title" id="recommendations-title">
                 {"Рекомендации специально для вас"}
               </h2>
-              <button className="recommendations-section__all" type="button">
+              <a className="recommendations-section__all" href="/features/main/library.html#library-recommendations-title">
                 {"все программы"}
-              </button>
+              </a>
             </div>
             <div className="recommendations-section__cards" id="program-cards">
               {[...programs, ...programs.slice(-1), ...programs.slice(-1)].map((item, index) => <ProgramCard key={index} item={item} inert={index >= programs.length} />)}

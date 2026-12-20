@@ -1,6 +1,7 @@
-.ds-sidebar{position:absolute;left:0;top:0;width:240px;height:1664px;padding:var(--space-16);background:var(--color-white);display:flex;flex-direction:column;align-items:flex-start;gap:120px;color:var(--sidebar-text);font-family:var(--font-family-base);z-index:2}
+.ds-sidebar{position:fixed;left:max(0px,calc((100vw - 1440px)/2));top:0;width:240px;height:100dvh;overflow-y:auto;scrollbar-width:none;padding:var(--space-16);background:var(--color-white);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:120px;color:var(--sidebar-text);font-family:var(--font-family-base);z-index:21}
+.ds-sidebar::-webkit-scrollbar{display:none}
 .ds-sidebar *{box-sizing:border-box}
-.ds-sidebar__upper{width:208px;display:flex;flex-direction:column;gap:40px}
+.ds-sidebar__upper{width:208px;flex:none;display:flex;flex-direction:column;gap:40px}
 .ds-sidebar__brand{width:208px;height:36px;display:flex;align-items:center;justify-content:space-between}
 .ds-sidebar__logo--full{width:156.6px;height:36px;display:block}
 .ds-sidebar__logo--icon{display:none;width:43px;height:36px}
@@ -23,7 +24,7 @@
 .ds-sidebar__subitem{height:34px;padding-left:36px;color:var(--sidebar-submenu-text);font-weight:var(--typography-body-s-medium-weight)}
 .ds-sidebar__subitem[data-selected="true"]{color:var(--sidebar-text);font-weight:var(--typography-body-s-medium-weight)}
 .ds-sidebar__item--library{height:34px}
-.ds-sidebar__lower{width:208px;display:flex;flex-direction:column;gap:12px}
+.ds-sidebar__lower{width:208px;flex:none;display:flex;flex-direction:column;gap:12px}
 .ds-sidebar__promo{width:208px;height:52px;border:0;border-radius:var(--radius-12);background:var(--sidebar-promo-bg);position:relative;overflow:visible;padding:8px 16px;color:var(--color-accent-500);font:var(--typography-button-s-weight) 14px/18px var(--font-family-base);text-align:left;cursor:pointer;transition:color .14s ease,background-color .14s ease}
 .ds-sidebar__promo:hover{color:var(--sidebar-promo-hover-text)}
 .ds-sidebar__promo:active{background:var(--sidebar-hover-bg)}

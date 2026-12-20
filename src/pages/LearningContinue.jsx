@@ -1,8 +1,6 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
-import NotificationDrawer from '../components/NotificationDrawer';
-import '../styles/notifications.css';
 import { Bonus, Button } from '../components/DesignSystem';
 import Sidebar from '../components/Sidebar';
 import WebinarCard from '../components/WebinarCard';
@@ -10,10 +8,10 @@ import ProgramCard from '../components/ProgramCard';
 import initialWebinars from '../data/learning-continue-webinars.json';
 import initialPrograms from '../data/learning-continue-programs.json';
 import { get, set } from '../storage';
+import { currentTopic } from '../data/courseCurriculum';
 import '../styles/learning-continue.css';
 export default function LearningPage() {
   const [collapsed, setCollapsed] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [webinars, setWebinars] = useState(initialWebinars);
   const [programs, setPrograms] = useState(initialPrograms);
   const [onboarding, setOnboarding] = useState(false);
@@ -25,8 +23,7 @@ export default function LearningPage() {
   return (
     <>
       <div className={"canvas" + (collapsed ? " sidebar-collapsed" : "")}>
-        <Topbar balance={36} notificationsOpen={notificationsOpen} onNotificationsToggle={() => setNotificationsOpen(value => !value)} />
-        {notificationsOpen && <NotificationDrawer onClose={() => setNotificationsOpen(false)} />}
+        <Topbar balance={36} />
         <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} initialNav="learning" />
         <main className="main-shell" aria-label="Содержимое страницы">
           <section className="course-card" aria-label="Текущий курс">
@@ -41,7 +38,7 @@ export default function LearningPage() {
                   </span>
                   <div className="course-card__heading">
                     <h1 className="course-card__title">
-                      {"Тема 4. Семейные сценарии и созависимость: диагностика, динамика, терапия"}
+                      {currentTopic(true).title}
                     </h1>
                     <p className="course-card__subtitle">
                       {"Психоаналитический подход в клинической практике"}
@@ -50,6 +47,7 @@ export default function LearningPage() {
                 </div>
                 <div className="course-card__progress" aria-label="Прогресс курса: 25 процентов">
                   <span className="course-card__segments" aria-hidden="true">
+                    {Array.from({ length: 80 }, (_, index) => <span className={index < 20 ? 'is-complete' : undefined} key={index} />)}
                   </span>
                   <span className="course-card__progress-value">
                     {"25%"}
@@ -369,9 +367,9 @@ export default function LearningPage() {
               <h2 className="recommendations-section__title" id="recommendations-title">
                 {"Рекомендации специально для вас"}
               </h2>
-              <button className="recommendations-section__all" type="button">
+              <a className="recommendations-section__all" href="/features/main/library.html#library-recommendations-title">
                 {"все программы"}
-              </button>
+              </a>
             </div>
             <div className="recommendations-section__cards" id="program-cards">
               {[...programs, ...programs.slice(-1), ...programs.slice(-1)].map((item, index) => <ProgramCard key={index} item={item} inert={index >= programs.length} />)}

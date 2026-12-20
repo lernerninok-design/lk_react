@@ -54,16 +54,26 @@ function ready() {
 }
 
 export async function get(key) {
+  if (import.meta.env.PROD) {
+    const value = localStorage.getItem(`lk:${key}`);
+    if (value === null) return null;
+    try { return JSON.parse(value); }
+    catch { return null; }
+  }
   await ready();
   return (await api(`/api/state/${encodeURIComponent(key)}`)).value;
 }
 
 export async function set(key, value) {
+  if (import.meta.env.PROD) {
+    localStorage.setItem(`lk:${key}`, JSON.stringify(value));
+    return;
+  }
   await ready();
   await api(`/api/state/${encodeURIComponent(key)}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value }) });
 }
 
 export async function authenticate(email, password) {
-  await ready();
+  if (!import.meta.env.PROD) await ready();
   return api('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
 }
