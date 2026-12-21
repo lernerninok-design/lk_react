@@ -1,18 +1,23 @@
 import React from 'react';
 import { useEffect, useState } from 'react';
 import { authenticate, get, set } from '../storage';
-import { EmailField, PasswordField, AuthCheckbox, AuthLink } from '../components/AuthControls';
+import AuthField from '../components/AuthField';
+import { AuthCheckbox, AuthLink } from '../components/AuthControls';
 import { Button } from '../components/DesignSystem';
 import '../styles/index.css';
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [consent, setConsent] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [choices, setChoices] = useState(false);
   const [status, setStatus] = useState('');
   const [errors, setErrors] = useState({ email: '', password: '', consent: '' });
   useEffect(() => { get('authChoicesReady').then(value => setChoices(Boolean(value))).catch(() => setStatus('Локальный сервер недоступен')); }, []);
+  function updateField(name, value) {
+    (name === 'email' ? setEmail : setPassword)(value);
+    setErrors(current => ({ ...current, [name]: '' }));
+  }
+
   async function submit(event) {
     event.preventDefault();
     const next = {
@@ -63,8 +68,31 @@ export default function Login() {
           </div>
         </div>
         <form className="auth-card__form" id="login-form" noValidate={true} onSubmit={submit} hidden={choices}>
-          <EmailField email={email} setEmail={setEmail} errors={errors} setErrors={setErrors} setStatus={setStatus} />
-          <PasswordField password={password} setPassword={setPassword} visible={visible} setVisible={setVisible} errors={errors} setErrors={setErrors} setStatus={setStatus} />
+          <AuthField
+            name="email"
+            label="Логин"
+            type="email"
+            placeholder="demo@example.com"
+            autoComplete="username"
+            value={email}
+            error={errors.email}
+            clearLabel="Очистить логин"
+            onValueChange={value => { updateField('email', value); setStatus(''); }}
+            onClear={() => updateField('email', '')}
+          />
+          <div className="password-group">
+            <AuthField
+              name="password"
+              label="Пароль"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              error={errors.password}
+              clearLabel="Очистить пароль"
+              onValueChange={value => { updateField('password', value); setStatus(''); }}
+              onClear={() => updateField('password', '')}
+            />
+          </div>
           <div className="forgot-wrap">
             <AuthLink id="forgot-password" onClick={() => setStatus("Восстановление пароля пока не подключено")}>
               {"Не помню пароль"}

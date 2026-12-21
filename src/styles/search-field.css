@@ -1,0 +1,105 @@
+.ds-search-field {
+  height: 44px;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--search-field-border, var(--color-border-secondary));
+  border-radius: var(--radius-12);
+}
+
+.ds-search-field:focus-within {
+  border-color: var(--color-border-accent);
+}
+
+.ds-search-field__input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-16);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-weight-regular) 14px/20px var(--font-family-base);
+}
+
+.ds-search-field__input::placeholder {
+  color: var(--color-text-additional);
+  opacity: 1;
+}
+
+.ds-search-field__clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 6px;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.ds-search-field__clear:focus-visible {
+  outline: 2px solid var(--color-border-accent);
+  outline-offset: 2px;
+}
+
+.ds-search-field:not([data-variant="library"]) .ds-search-field__clear:hover {
+  background: var(--color-background-primary);
+}
+
+.ds-search-field__clear-icon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url('/assets/lesson/test-close-24.svg') center / contain no-repeat;
+}
+
+.ds-search-field[data-variant="library"] {
+  --search-field-border: #dfe5ef;
+  background: var(--color-white);
+}
+
+.ds-search-field[data-variant="library"] .ds-search-field__clear {
+  margin-inline-end: var(--space-8);
+  color: var(--color-text-primary);
+}
+
+.ds-search-field[data-variant="header"] {
+  position: relative;
+  height: 32px;
+  border: 0;
+}
+
+.ds-search-field[data-variant="header"] .ds-search-field__input {
+  appearance: none;
+  padding-inline-end: var(--space-40);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: inherit;
+  background: var(--color-white);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ds-search-field[data-variant="header"] .ds-search-field__input:focus-visible {
+  border-color: var(--color-border-accent);
+}
+
+.ds-search-field__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.ds-search-field[data-variant="header"] .ds-search-field__clear {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 2px;
+  border-radius: 6px;
+}

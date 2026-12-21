@@ -4,7 +4,7 @@
   "sourceOfTruth": "design-system/components.json и design-system/tokens.css",
   "lastCheckedAgainstFilesAt": "2026-12-13",
   "componentCount": 18,
-  "tokenCount": 76,
+  "tokenCount": 83,
   "componentsById": {
     "auth-button": {
       "name": "Основная кнопка входа",
@@ -779,6 +779,11 @@
       "value": "#1f222680",
       "source": "design-system/tokens.css"
     },
+    "--color-background-accent": {
+      "value": "var(--color-accent-500)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1677"
+    },
     "--color-background-brand": {
       "value": "#1c5fa6",
       "source": "design-system/tokens.css"
@@ -798,6 +803,16 @@
     "--color-border-accent": {
       "value": "#3b82f6",
       "source": "design-system/tokens.css"
+    },
+    "--color-border-brand": {
+      "value": "var(--color-brand-700)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1699"
+    },
+    "--color-border-secondary": {
+      "value": "var(--color-grey-100)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1697"
     },
     "--color-border-success": {
       "value": "#22c55e",
@@ -824,11 +839,11 @@
       "source": "design-system/tokens.css"
     },
     "--color-button-filled-focus": {
-      "value": "var(--color-accent-500)",
+      "value": "var(--color-background-accent)",
       "source": "design-system/tokens.css"
     },
     "--color-button-filled-hover": {
-      "value": "var(--color-accent-500)",
+      "value": "var(--color-background-accent)",
       "source": "design-system/tokens.css"
     },
     "--color-error-bg": {
@@ -851,13 +866,28 @@
       "value": "#f0f6fe80",
       "source": "design-system/tokens.css"
     },
+    "--color-text-accent": {
+      "value": "var(--color-accent-500)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1780"
+    },
     "--color-text-additional": {
       "value": "#a9b1be",
       "source": "design-system/tokens.css"
     },
+    "--color-text-brand": {
+      "value": "var(--color-brand-700)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1779"
+    },
     "--color-text-disabled": {
       "value": "#c4c9d2",
       "source": "design-system/tokens.css"
+    },
+    "--color-text-inverse": {
+      "value": "var(--color-white)",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:2372:1782"
     },
     "--color-text-primary": {
       "value": "#1f2226",
@@ -966,6 +996,11 @@
     "--space-40": {
       "value": "40px",
       "source": "design-system/tokens.css"
+    },
+    "--space-48": {
+      "value": "48px",
+      "source": "design-system/tokens.css",
+      "figmaVariableId": "VariableID:4268:1923"
     },
     "--space-8": {
       "value": "8px",

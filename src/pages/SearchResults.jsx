@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Topbar from '../components/Topbar';
 import Pagination from '../components/Pagination';
+import { Button } from '../components/DesignSystem';
+import SearchField from '../components/SearchField';
 import { HighlightedText, SearchResultTitle, findPages, materialHref } from '../components/SearchContent';
 import '../styles/learning-entry.css';
 import '../styles/search.css';
@@ -13,7 +15,6 @@ export default function SearchResults() {
   const [results, setResults] = useState([]);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState('');
-  const inputRef = useRef(null);
   const pageResults = findPages(submitted);
   useEffect(() => {
     const controller = new AbortController();
@@ -31,8 +32,8 @@ export default function SearchResults() {
     <main className="search-page__shell">
       <section className="search-page__content" aria-label="Результаты поиска">
         <form className="search-page__form" role="search" onSubmit={submit}>
-          <div className="search-page__field"><input ref={inputRef} value={query} onChange={event => setQuery(event.target.value)} aria-label="Поисковый запрос" />{query && <button type="button" aria-label="Очистить запрос" onClick={() => { setQuery(''); inputRef.current?.focus(); }}><span className="search-page__clear-icon" aria-hidden="true" /></button>}</div>
-          <button className="search-page__submit" type="submit">Найти</button>
+          <SearchField aria-label="Поисковый запрос" value={query} onValueChange={setQuery} onClear={() => setQuery('')} />
+          <Button className="search-page__submit" size="m" type="submit">Найти</Button>
         </form>
         <div className="search-page__results">
           <p className="search-page__count">Результаты по запросу ({total + pageResults.length})</p>

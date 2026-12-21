@@ -1,5 +1,5 @@
 .passport-materials{margin-top:24px}
-.passport-materials__filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px}
+.passport-materials__filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin-bottom:var(--space-24)}
 .passport-materials__filters select[aria-label="Тип материала"]{width:174px}
 .passport-materials__filters select[aria-label="Статус материала"]{width:148px}
 .passport-materials__filters select:hover{color:var(--color-text-primary);border-color:var(--color-text-primary)}

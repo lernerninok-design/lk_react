@@ -1,23 +1,22 @@
 /* Auth controls; source for the portable prototype's inlined component styles. */
 .ds-auth-field { display: block; }
-.ds-auth-field__label { display: block; font-size: var(--font-size-14); line-height: var(--typography-body-s-height); margin-bottom: 4px; }
-.ds-auth-field__control { display: block; width: 344px; height: 44px; padding: 0 15px; border: 1px solid var(--color-grey-100); border-radius: var(--radius-12); background: var(--auth-field-bg); color: var(--auth-text); font: var(--font-weight-regular) var(--typography-body-s-size)/var(--typography-body-s-height) var(--font-family-base); outline: none; }
+.ds-auth-field__label { display: block; font-size: var(--font-size-14); line-height: var(--typography-body-s-height); margin-bottom: var(--space-4); }
+.ds-auth-field__control { display: block; width: 344px; height: 44px; padding: 0 15px; border: 1px solid var(--color-border-secondary); border-radius: var(--radius-12); background: var(--auth-field-bg); color: var(--auth-text); font: var(--font-weight-regular) var(--typography-body-s-size)/var(--typography-body-s-height) var(--font-family-base); outline: none; }
 .ds-auth-field__control::placeholder { color: var(--auth-placeholder); opacity: 1; }
 .ds-auth-field__control[data-filled="true"] { background: transparent; }
-.ds-auth-field__control:hover:not(:disabled):not([aria-invalid="true"]) { border-color: var(--color-grey-100); }
 .ds-auth-field__control:focus-visible,.ds-auth-field__control[data-state="focus"] { border-color: var(--color-border-accent); box-shadow: none; }
 .ds-auth-field__control:disabled,.ds-auth-field__control[data-state="disable"] { color: var(--color-text-disabled); background: var(--color-background-disabled); cursor: not-allowed; }
 .ds-auth-field__control[data-state="success"] { border-color: var(--color-border-success); }
 .ds-auth-field__control:-webkit-autofill, .ds-auth-field__control:-webkit-autofill:hover, .ds-auth-field__control:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 1000px var(--color-white) inset !important; -webkit-text-fill-color: var(--auth-text); caret-color: var(--auth-text); }
 .ds-auth-field__input, .ds-auth-field__password { position: relative; width: 344px; }
-.ds-auth-field__input .ds-auth-field__control { padding-right: 48px; }
+.ds-auth-field__input .ds-auth-field__control { padding-right: var(--space-48); }
 .ds-auth-field__password .ds-auth-field__control { padding-right: 80px; }
-.ds-auth-field__eye { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--auth-eye); cursor: pointer; }
+.ds-auth-field__eye { position: absolute; top: 6px; right: var(--space-8); width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--auth-eye); cursor: pointer; }
 .ds-auth-field__eye svg { width: 18px; height: 18px; }
-.ds-auth-field__clear { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--auth-eye); cursor: pointer; }
+.ds-auth-field__clear { position: absolute; top: 6px; right: var(--space-8); width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: var(--auth-eye); cursor: pointer; }
 .ds-auth-field__clear svg { width: 16px; height: 16px; }
 .ds-auth-field__clear[hidden] { display: none; }
-.ds-auth-field__password .ds-auth-field__clear { right: 40px; }
+.ds-auth-field__password .ds-auth-field__clear { right: var(--space-40); }
 .ds-auth-field__clear:focus-visible, .ds-auth-field__eye:focus-visible, .ds-auth-link:focus-visible, .ds-auth-checkbox__box:focus-visible { outline: 2px solid var(--color-border-accent); outline-offset: 2px; }
 .ds-auth-link { display: inline-block; padding: 0; border: 0; background: transparent; color: var(--auth-muted); font: var(--font-weight-medium) var(--font-size-12)/15px var(--font-family-base); cursor: pointer; text-align: left; }
 .ds-auth-link:hover { text-decoration: underline; }
@@ -35,7 +34,7 @@
 /* Figma text field / state=error; semantic error tokens from the DS export. */
 .ds-auth-field__control[aria-invalid="true"] { border-color: var(--color-error-border); background: var(--auth-field-bg); }
 .ds-auth-field__control[aria-invalid="true"]:focus-visible { border-color: var(--color-error-border); box-shadow: none; }
-.ds-auth-field__error { display: flex; align-items: center; gap: 4px; min-height: 17px; margin: 4px 0 0; color: var(--color-error-text); font-size: var(--font-size-12); line-height: 17px; }
+.ds-auth-field__error { display: flex; align-items: center; gap: var(--space-4); min-height: 17px; margin: var(--space-4) 0 0; color: var(--color-error-text); font-size: var(--font-size-12); line-height: 17px; }
 .ds-auth-field__error[hidden] { display: none; }
 .ds-auth-field__error svg, .ds-auth-field__error img { display: block; width: 12px; height: 12px; flex: 0 0 12px; }
 .ds-auth-checkbox__box[aria-invalid="true"] { border-color: var(--color-error-border); background: #fff; }

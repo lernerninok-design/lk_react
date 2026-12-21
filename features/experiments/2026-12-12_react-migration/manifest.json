@@ -108,8 +108,8 @@
       "symbol": "Button"
     },
     "auth-field": {
-      "module": "src/components/AuthControls.jsx",
-      "symbol": "EmailField"
+      "module": "src/components/AuthField.jsx",
+      "symbol": "AuthField"
     },
     "auth-checkbox": {
       "module": "src/components/AuthControls.jsx",

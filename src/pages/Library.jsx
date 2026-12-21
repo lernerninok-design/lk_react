@@ -4,6 +4,8 @@ import Sidebar from '../components/Sidebar';
 import ProgramCard from '../components/ProgramCard';
 import Pagination from '../components/Pagination';
 import FilterSelect from '../components/FilterSelect';
+import { Button } from '../components/DesignSystem';
+import SearchField from '../components/SearchField';
 import { libraryMaterials, libraryRecommendations } from '../data/library-materials';
 import morePrograms from '../data/learning-continue-programs.json';
 import '../styles/learning-entry.css';
@@ -87,7 +89,7 @@ export default function Library() {
     return () => controller.abort();
   }, []);
   const teacherOptions = [...new Set(materials.map(item => item.teacher).filter(Boolean))].map(value => ({ value, label: value }));
-  const programs = [...new Set(materials.map(item => item.program).filter(Boolean))];
+  const programOptions = [...new Set(materials.map(item => item.program).filter(Boolean))].map(value => ({ value, label: value }));
   const results = useMemo(() => {
     const q = query.toLocaleLowerCase('ru');
     let rows = materials.filter(item => {
@@ -99,9 +101,26 @@ export default function Library() {
   }, [materials, query, availableOnly, type, teacher, program, sortDesc]);
   const pageCount = Math.max(1, Math.ceil(results.length / 4));
   const visible = results.slice((page - 1) * 4, page * 4);
-  const allMaterialsSelected = !type && !teacher;
+  const allMaterialsSelected = !type && !teacher && !program;
   function submit(event) { event.preventDefault(); setQuery(input.trim()); setPage(1); }
-  function reset() { setInput(''); setQuery(''); setAvailableOnly(false); setType(''); setTeacher(''); setProgram(''); setSortDesc(false); setPage(1); }
+  function clearSearch() {
+    setInput('');
+    setQuery('');
+    setPage(1);
+  }
+  function resetMaterialFilters() {
+    setType('');
+    setTeacher('');
+    setProgram('');
+    setPage(1);
+  }
+  function reset() {
+    resetMaterialFilters();
+    setInput('');
+    setQuery('');
+    setAvailableOnly(false);
+    setSortDesc(false);
+  }
   function toggleSaved(id) { setSaved(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]); }
   return <div className={`canvas library-canvas${collapsed ? ' sidebar-collapsed' : ''}`}>
     <Topbar balance={36} />
@@ -109,17 +128,26 @@ export default function Library() {
     <main className="main-shell library-main">
       <header className="library-heading"><h1>Библиотека</h1><p>Материалы ваших курсов, бесплатные лекции и программы института</p></header>
       <form className="library-search" role="search" onSubmit={submit}>
-        <div className="library-search__main"><div className="library-search__field"><input value={input} onChange={event => setInput(event.target.value)} aria-label="Поиск по учебным материалам" placeholder="Поиск по учебным материалам" />{input && <button type="button" aria-label="Очистить запрос" onClick={() => {setInput('');setQuery('');setPage(1);}}><img src="/assets/lesson/test-close-24.svg" alt="" /></button>}</div><button className="library-search__submit" type="submit">Найти</button></div>
+        <div className="library-search__main">
+          <SearchField
+            variant="library"
+            aria-label="Поиск по учебным материалам"
+            placeholder="Поиск по учебным материалам"
+            value={input}
+            onValueChange={setInput}
+            onClear={clearSearch}
+            restoreFocusOnClear={false}
+          />
+          <Button className="library-search__submit" size="m" type="submit">Найти</Button>
+        </div>
         <label className="library-switch"><input type="checkbox" checked={availableOnly} onChange={event => {setAvailableOnly(event.target.checked);setPage(1);}} /><span className="library-switch__track" aria-hidden="true" /><span>Только доступные мне</span></label>
       </form>
       <div className="library-filters" aria-label="Фильтры материалов">
         <div className="library-filters__primary">
-          <button type="button" className={`library-filter${allMaterialsSelected ? ' is-active' : ''}`} aria-pressed={allMaterialsSelected} onClick={() => { setType(''); setTeacher(''); setPage(1); }}>Все материалы</button>
+          <button type="button" className={`library-filter${allMaterialsSelected ? ' is-active' : ''}`} aria-pressed={allMaterialsSelected} onClick={resetMaterialFilters}>Все материалы</button>
           <FilterSelect label="Тип материала" options={typeOptions} value={type} onChange={value => { setType(value); setPage(1); }} />
           <FilterSelect label="Преподаватель" options={teacherOptions} value={teacher} onChange={value => { setTeacher(value); setPage(1); }} />
-          <select className="library-filter" aria-label="Программа" value={program} onChange={event => { setProgram(event.target.value); setPage(1); }}>
-            <option value="">Программа</option>{programs.map(value => <option key={value}>{value}</option>)}
-          </select>
+          <FilterSelect label="Программа" options={programOptions} value={program} onChange={value => { setProgram(value); setPage(1); }} />
         </div>
         <div className="library-filters__actions"><button type="button" className="library-clear" data-active={Boolean(query || input || availableOnly || type || teacher || program || sortDesc)} onClick={reset}>Очистить все</button><button type="button" className="library-sort" aria-label={sortDesc ? 'Обычный порядок' : 'Обратный порядок'} aria-pressed={sortDesc} onClick={() => {setSortDesc(!sortDesc);setPage(1);}}><img src="/assets/library/material/sort-20.svg" alt="" /></button></div>
       </div>

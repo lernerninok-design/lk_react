@@ -6,36 +6,26 @@
 .library-heading h1{margin:0;color:var(--color-text-primary);font:500 18px/24px var(--font-family-base)}
 .library-heading p{margin:8px 0 0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
 .library-search{min-height:92px;margin-top:24px;padding:24px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.library-search__main{width:700px;max-width:70%;display:flex;gap:16px}
-.library-search__field{height:44px;min-width:0;flex:1;display:flex;align-items:center;border:1px solid #dfe5ef;border-radius:12px;background:#fff}
-.library-search__field:focus-within{border-color:var(--color-accent-500)}
-.library-search__field input{width:100%;height:100%;padding:0 16px;border:0;outline:0;background:transparent;color:var(--color-text-primary);font:400 14px/20px var(--font-family-base)}
-.library-search__field input::placeholder{color:var(--color-text-additional)}
-.library-search__field button{width:32px;height:32px;margin-right:8px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer}
-.library-search__field button img{width:20px;height:20px;display:block}
-.library-search__submit{width:95px;height:44px;border:0;border-radius:12px;background:var(--color-brand-700);color:#fff;font:500 14px/16px var(--font-family-base);cursor:pointer}
-.library-search__submit:hover{background:var(--color-accent-500)}
-.library-switch{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;cursor:pointer;font:400 14px/20px var(--font-family-base)}
+.library-search__main{width:700px;max-width:70%;display:flex;gap:var(--space-16)}
+.library-search__submit{flex:none;width:95px}
+.library-switch{display:inline-flex;align-items:center;gap:var(--space-12);white-space:nowrap;cursor:pointer;font:400 14px/20px var(--font-family-base)}
 .library-switch input{position:absolute;width:1px;height:1px;opacity:0}
-.library-switch__track{width:48px;height:28px;padding:2px;border-radius:99px;background:#e5e9f0;display:block;transition:background .15s}
-.library-switch__track::before{content:'';display:block;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
-.library-switch input:checked+.library-switch__track{background:#3b82f6}
+.library-switch__track{width:48px;height:28px;padding:2px;border-radius:99px;background:var(--color-grey-100);display:block;transition:background .15s}
+.library-switch__track::before{content:'';display:block;width:24px;height:24px;border-radius:50%;background:var(--color-white);transition:transform .15s}
+.library-switch input:checked+.library-switch__track{background:var(--color-background-accent)}
 .library-switch input:checked+.library-switch__track::before{transform:translateX(20px)}
-.library-switch input:focus-visible+.library-switch__track{outline:2px solid #3b82f6;outline-offset:3px}
-.library-filters{margin-top:24px;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.library-filters__primary,.library-filters__actions{display:flex;align-items:center;gap:8px}
-.library-filter{height:36px;max-width:180px;padding:0 16px;border:1px solid #aeb8c9;border-radius:12px;background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);white-space:nowrap;cursor:pointer}
-select.library-filter{appearance:none;padding-right:40px;background-image:url('/assets/course-passport/material-filter-chevron.svg');background-position:right 12px center;background-size:20px 20px;background-repeat:no-repeat}
-select.library-filter[aria-label="Программа"]{field-sizing:content}
-.library-filter.is-active{border-color:var(--color-brand-700);background:var(--color-brand-700);color:#fff}
-.library-filters__primary{--filter-border:#aeb8c9}
+.library-switch input:focus-visible+.library-switch__track{outline:2px solid var(--color-border-accent);outline-offset:3px}
+.library-filters{--filter-border:#aeb8c9;margin-top:var(--space-24);min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
+.library-filters__primary,.library-filters__actions{display:flex;align-items:center;gap:var(--space-8)}
+.library-filter{height:36px;max-width:180px;padding:0 var(--space-16);border:1px solid var(--filter-border);border-radius:var(--radius-12);background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);white-space:nowrap;cursor:pointer}
+.library-filter.is-active{border-color:var(--color-border-brand);background:var(--color-background-brand);color:var(--color-text-inverse)}
 .library-filters__primary select.filter-control{max-width:180px}
-.library-filter option{color:#202226;background:#fff}
-.library-clear{height:36px;padding:0 16px;border:0;background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);cursor:pointer;white-space:nowrap}
-.library-clear[data-active="true"],.library-clear:hover{color:var(--color-brand-700);text-decoration:none}
-.library-sort{width:36px;height:36px;border:0;border-radius:12px;background:#fff;color:#202226;font:18px/1 Arial,sans-serif;cursor:pointer}
+.library-filters__primary select.filter-control[aria-label="Программа"]{field-sizing:content}
+.library-clear{height:36px;padding:0 var(--space-16);border:0;background:transparent;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base);cursor:pointer;white-space:nowrap}
+.library-clear[data-active="true"],.library-clear:hover{color:var(--color-text-brand);text-decoration:none}
+.library-sort{width:36px;height:36px;border:0;border-radius:var(--radius-12);background:var(--color-white);color:#202226;font:18px/1 Arial,sans-serif;cursor:pointer}
 .library-sort img{display:block;width:20px;height:20px;margin:auto}
-.library-sort[aria-pressed="true"]{background:#e5e9f0}
+.library-sort[aria-pressed="true"]{background:var(--color-grey-100)}
 .library-main button:focus-visible,.library-main select:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
 .library-results{margin-top:32px}
 .library-results:has(.library-results__count){margin-top:52px}

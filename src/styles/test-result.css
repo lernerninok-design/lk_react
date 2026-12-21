@@ -28,7 +28,7 @@
 .result-action__link.ds-button:hover{background:transparent;color:var(--color-text-primary);text-decoration:none}
 .result-action__chevron{width:20px;height:20px;flex:none;background:currentColor;mask:url('/assets/lesson/result-chevron-right-20.svg') center / 20px 20px no-repeat}
 .result-footer{margin-top:40px;display:flex;justify-content:space-between;align-items:center}
-.result-footer .ds-button{height:44px;padding:8px 24px;font:500 14px/16px var(--font-family-base);cursor:default}
+.result-footer .ds-button{height:44px;padding:var(--space-8) var(--space-24);font:500 14px/16px var(--font-family-base);cursor:default}
 .result-footer__retry.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
 .result-footer__retry.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
 .result-footer__next.ds-button{cursor:pointer;text-decoration:none}

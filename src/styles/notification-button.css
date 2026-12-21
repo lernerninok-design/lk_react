@@ -1,0 +1,27 @@
+.ds-notification-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-12);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.ds-notification-button:hover,
+.ds-notification-button:focus-visible {
+  background: var(--color-background-primary);
+}
+
+.ds-notification-button__badge {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 19px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-error-border);
+}

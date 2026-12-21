@@ -1,7 +1,5 @@
 .topbar{position:sticky;top:0;z-index:20}
 .topbar__notifications{position:relative}
-.topbar__notifications .topbar__icon-button{position:relative}
-.topbar__notification-badge{position:absolute;right:5px;top:4px;width:7px;height:7px;border-radius:50%;background:#ee3d49;border:1px solid #fff}
 .notification-drawer{position:fixed;top:58px;right:max(8px,calc((100vw - 1440px)/2 + 8px));z-index:30;width:min(566px,calc(100vw - 16px));max-height:calc(100dvh - 74px);padding:32px 24px;display:flex;flex-direction:column;gap:24px;overflow:hidden;border:1px solid var(--color-grey-100);border-radius:16px;background:#fff;box-shadow:0 10px 32px -4px #8585851a,0 6px 14px -6px #8585851f;color:var(--color-text-primary)}
 .notification-drawer h2{margin:0;font:500 18px/24px var(--font-family-base)}
 .notification-drawer__close{position:absolute;top:16px;right:16px;width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
@@ -34,12 +32,7 @@
 .notification-drawer__item-action[data-tone="error"]{background:var(--color-error-bg);color:var(--color-error-text)}
 .notification-drawer__empty{padding:12px;color:var(--color-text-secondary);font:400 12px/16px var(--font-family-base)}
 .topbar__search-wrap{position:relative;width:230px;flex:none}
-.topbar__search-wrap form{position:relative;margin:0}
-.topbar__search-wrap .topbar__search{appearance:none;padding-right:40px}
-.topbar__search::-webkit-search-cancel-button{appearance:none}
-.topbar__search-clear{position:absolute;right:4px;top:4px;width:24px;height:24px;padding:2px;border:0;border-radius:6px;background:transparent;color:var(--color-text-secondary);display:grid;place-items:center;cursor:pointer}
-.topbar__search-clear:hover{background:var(--color-background-primary)}
-.topbar__search-clear:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
+.topbar__search-wrap form{margin:0}
 .search-suggestions{position:absolute;top:37px;right:-301px;width:533px;padding:12px 16px 0;background:#fff;border:1px solid var(--color-grey-100);border-radius:16px;box-shadow:0 10px 32px -4px rgba(133,133,133,.10),0 6px 14px -6px rgba(133,133,133,.12);z-index:30}
 .search-suggestions__items{max-height:497px;overflow:auto}
 .search-suggestions__item{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px;border-radius:16px;color:var(--color-text-primary);text-decoration:none}
@@ -61,16 +54,8 @@
 .search-page__shell{max-width:1440px;margin:0 auto;padding:16px 40px 40px}
 .search-page__content{min-height:1054px;padding:64px 32px;background:#fff;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:40px}
 .search-page__form,.search-page__results{width:700px;max-width:100%}
-.search-page__form{display:flex;gap:16px}
-.search-page__field{height:44px;min-width:0;flex:1;display:flex;align-items:center;border:1px solid #e5e9f0;border-radius:12px}
-.search-page__field:focus-within{border-color:var(--color-accent-500)}
-.search-page__field input{width:100%;height:100%;min-width:0;border:0;outline:0;background:transparent;padding:0 16px;font:400 14px/20px var(--font-family-base);color:var(--color-text-primary)}
-.search-page__field button{width:32px;height:32px;margin-right:6px;flex:none;border:0;border-radius:8px;background:transparent;color:var(--color-text-secondary);display:grid;place-items:center;cursor:pointer}
-.search-page__clear-icon{display:block;width:20px;height:20px;background:currentColor;mask:url('/assets/lesson/test-close-24.svg') center/20px 20px no-repeat}
-.search-page__field button:hover{background:#f5f6fa}
-.search-page__field button:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
-.search-page__submit{height:44px;padding:0 24px;border:0;border-radius:12px;background:var(--color-brand-700);color:white;font:500 14px/16px var(--font-family-base);cursor:pointer}
-.search-page__submit:hover{background:var(--color-accent-500)}
+.search-page__form{display:flex;gap:var(--space-16)}
+.search-page__submit{flex:none}
 .search-page__count{margin:0 0 32px;color:var(--color-text-secondary);font:500 14px/16px var(--font-family-base)}
 .search-page__list{display:flex;flex-direction:column;gap:32px}
 .search-page__result{display:flex;flex-direction:column;gap:4px;color:var(--color-text-primary);text-decoration:none}

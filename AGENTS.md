@@ -61,6 +61,10 @@ The full step-by-step algorithm is in `core/workflow.md`. Short form:
 2. Brief validation    → `brief-validating`
 3. Solutions           → `solutions-exploring`
 4. Prototype build     → `prototype-building` + `frontend-building`
+   Before writing new markup, use `frontend-building` to match the mockup's
+   components, variants, and states against the live Figma design system.
+   Reuse the matching React components and design-system tokens. Record
+   any missing match before implementing the affected element.
    Frontend review     → [workflow](knowledge/frontend-review.md#frontend-review-and-ownership)
 5. Task-fit self-check → `taskfit-checking`
 6. DS self-check       → `ds-checking`
