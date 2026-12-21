@@ -23,11 +23,15 @@ export default function Login() {
     const next = {
       email: !email.trim() ? 'Введите логин' : '',
       password: !password ? 'Введите пароль' : '',
-      consent: consent ? '' : 'Подтвердите согласие, чтобы войти'
+      consent: !consent
     };
     setErrors(next);
     const first = Object.keys(next).find(key => next[key]);
-    if (first) { document.querySelector(`[name="${first}"]`)?.focus(); setStatus(next[first]); return; }
+    if (first) {
+      setStatus('');
+      document.querySelector(`[name="${first}"]`)?.focus();
+      return;
+    }
     try {
       await authenticate(email.trim(), password);
       window.sessionStorage.removeItem('notificationsSeen');
@@ -99,7 +103,11 @@ export default function Login() {
             </AuthLink>
           </div>
           <div className="consent-wrap">
-            <AuthCheckbox consent={consent} setConsent={setConsent} errors={errors} setStatus={setStatus} />
+            <AuthCheckbox consent={consent} invalid={Boolean(errors.consent)} onChange={checked => {
+              setConsent(checked);
+              setErrors(current => ({ ...current, consent: false }));
+              setStatus('');
+            }} />
           </div>
           <Button className="ds-auth-button" type="submit">
             {"Войти"}

@@ -50,27 +50,27 @@ function BreadcrumbItem({ children, href, current = false }) {
   return <li className="lesson-breadcrumbs__item">{content}{!current && <img src={breadcrumbChevron} width="12" height="12" alt="" />}</li>;
 }
 
-export function Breadcrumbs({ coursePassport = false, homeHref = '/features/main/learning-entry.html', moduleNumber = 1, topicNumber = 1 }) {
-  const passport = passportHref(moduleNumber === 2 || homeHref.includes('continue'));
+export function Breadcrumbs({ coursePassport = false, homeHref = '/features/main/learning-entry.html', moduleNumber = 1, topicNumber = 1, title = courseTitle, courseHref, topicHref }) {
+  const passport = courseHref || passportHref(moduleNumber === 2 || homeHref.includes('continue'));
   return <nav className="lesson-breadcrumbs" aria-label="Навигация"><ol>
     <BreadcrumbItem href={homeHref}>Моё обучение</BreadcrumbItem>
-    <BreadcrumbItem>Прохожу сейчас</BreadcrumbItem>
-    {coursePassport ? <BreadcrumbItem current>{courseTitle}</BreadcrumbItem> : <>
-      <BreadcrumbItem href={passport}>{courseTitle}</BreadcrumbItem>
-      <BreadcrumbItem href={`${passport}?tab=plan#passport-module-${moduleNumber}`}>Модуль {moduleNumber}</BreadcrumbItem>
+    <BreadcrumbItem href={`${homeHref}?tab=current`}>Прохожу сейчас</BreadcrumbItem>
+    {coursePassport ? <BreadcrumbItem current>{title}</BreadcrumbItem> : <>
+      <BreadcrumbItem href={passport}>{title}</BreadcrumbItem>
+      <BreadcrumbItem href={topicHref || `${passport}?tab=plan#passport-module-${moduleNumber}`}>Модуль {moduleNumber}</BreadcrumbItem>
       <BreadcrumbItem current>Тема {topicNumber}</BreadcrumbItem>
     </>}
   </ol></nav>;
 }
 
 function CourseStep({ label, state, line }) {
-  return <li className="lesson-steps__item" data-state={state}><span className="lesson-steps__marker"><span className="lesson-steps__marker-fill">{state === 'done' ? <span className="lesson-steps__done-icon" aria-hidden="true" /> : <img src={asset(state === 'active' ? 'bolt-12' : 'lock-12')} width="12" height="12" alt="" />}</span></span><span className="lesson-steps__text">{label}</span>{line && <span className="lesson-steps__line" aria-hidden="true" />}</li>;
+  return <li className="lesson-steps__item" data-state={state}><span className="lesson-steps__marker"><span className="lesson-steps__marker-fill">{state === 'done' ? <span className="lesson-steps__done-icon" aria-hidden="true" /> : <img src={asset(state === 'disabled' ? 'lock-12' : 'bolt-12')} width="12" height="12" alt="" />}</span></span><span className="lesson-steps__text">{label}</span>{line && <span className="lesson-steps__line" aria-hidden="true" />}</li>;
 }
 
-export function CourseSteps({ current = 'Лекция' }) {
+export function CourseSteps({ current = 'Лекция', failed = false }) {
   const labels = ['Лекция', 'Задание 1', 'Задание 2', 'Практика', 'Тестирование', 'Оценка'];
   const activeIndex = labels.indexOf(current);
-  return <ol className="lesson-steps" aria-label="Этапы темы">{labels.map((label, index) => <CourseStep key={label} label={label} state={index < activeIndex ? 'done' : index === activeIndex ? 'active' : 'disabled'} line={index < labels.length - 1} />)}</ol>;
+  return <ol className="lesson-steps" aria-label="Этапы темы">{labels.map((label, index) => <CourseStep key={label} label={label} state={index < activeIndex ? 'done' : index === activeIndex ? (failed ? 'failed' : 'active') : 'disabled'} line={index < labels.length - 1} />)}</ol>;
 }
 
 export function LessonIconButton({ icon, label, disabled = false, pressed, onClick }) {

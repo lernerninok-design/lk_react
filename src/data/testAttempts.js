@@ -46,3 +46,19 @@ export function saveActiveAttempt(continuing, attempt) {
 export function clearActiveAttempt(continuing) {
   window.sessionStorage.removeItem(activeAttemptKey(continuing));
 }
+
+export function saveSubmittedAnswers(continuing, answers, pending = false) {
+  const key = `${attemptsKey(continuing)}-${pending ? 'pending' : 'submitted'}`;
+  window.sessionStorage.setItem(key, JSON.stringify(answers));
+}
+
+export function getSubmittedAnswers(continuing, pending = false) {
+  if (typeof window === 'undefined') return [];
+  const key = `${attemptsKey(continuing)}-${pending ? 'pending' : 'submitted'}`;
+  try {
+    const answers = JSON.parse(window.sessionStorage.getItem(key));
+    return Array.isArray(answers) ? answers.filter(answer => typeof answer === 'string') : [];
+  } catch {
+    return [];
+  }
+}

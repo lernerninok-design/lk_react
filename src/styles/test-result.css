@@ -33,3 +33,30 @@
 .result-footer__retry.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
 .result-footer__next.ds-button{cursor:pointer;text-decoration:none}
 .result-footer__next.ds-button:hover{background:var(--color-button-filled-hover);text-decoration:none}
+
+.result-page--failed .result-status{background:var(--color-error-bg);color:var(--color-error-text)}
+.result-status__cross{position:relative;display:block;width:16px;height:16px;flex:none}
+.result-status__cross::before,.result-status__cross::after{content:"";position:absolute;left:2px;top:7px;width:12px;height:1.2px;background:currentColor;transform:rotate(45deg)}
+.result-status__cross::after{transform:rotate(-45deg)}
+.result-page--failed .result-score{background:linear-gradient(180deg,#fbfcfe 0%,#fde9eb 100%)}
+.result-page--failed .result-score__value strong{color:var(--color-error-text)}
+.result-page--failed .result-score__medal{width:215px;height:auto}
+.result-page--failed .result-footer{justify-content:flex-end}
+.result-page--pending .result-status{background:#fff8e5;color:#e9aa00}
+.result-status__clock{display:block;width:16px;height:16px;flex:none;background:currentColor;mask:url('/assets/lesson/linear-clock-circle-16.svg') center / 16px 16px no-repeat}
+.result-page--pending .result-score{background:linear-gradient(180deg,#fbfcfe 0%,#fff9e6 100%)}
+.result-page--pending .result-score__value strong{color:#e9aa00}
+
+.result-dialog{width:448px;max-width:calc(100% - 48px);max-height:calc(100vh - 48px);overflow:auto;padding:var(--space-32);border:0;border-radius:var(--radius-16);background:var(--color-white);color:var(--color-text-primary)}
+.result-dialog[open]{display:flex;flex-direction:column;align-items:center;gap:var(--space-24)}
+.result-dialog::backdrop{background:var(--color-backdrop)}
+.result-dialog__notice{margin:0;text-align:center}
+.result-dialog__notice h2{margin:0;font:500 18px/24px var(--font-family-base)}
+.result-dialog__notice p,.result-dialog__question p{margin:0;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
+.result-dialog__illustration{display:block;width:128px;height:98px;object-fit:contain}
+.result-dialog__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-16)}
+.result-dialog__actions .ds-button{text-decoration:none}
+.result-dialog__passport.ds-button{background:var(--color-background-secondary);color:var(--color-text-accent)}
+.result-dialog__question{display:grid;gap:var(--space-12);width:100%}
+.result-dialog__question textarea{width:100%;padding:var(--space-12);border:1px solid var(--color-border-secondary);border-radius:var(--radius-12);font:inherit;resize:vertical}
+.result-dialog__question textarea:focus-visible{outline:2px solid var(--color-border-accent)}

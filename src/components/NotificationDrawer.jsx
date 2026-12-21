@@ -3,7 +3,7 @@ import closeIcon from '../../design-system/assets/notifications/close.svg';
 
 const sampleNotifications = [
   { id: 1, title: 'Новости о курсе', detail: 'Изменение названия курса по психологии', date: '10 сентября', tone: 'accent' },
-  { id: 2, title: 'Тест не пройден', detail: 'Результат 10 из 40', date: '10 сентября', tone: 'error', action: 'Посмотреть ошибки и пересдать', continuingOnly: true, important: true },
+  { id: 2, title: 'Тест не пройден', detail: 'Результат 10 из 40', date: '10 сентября', tone: 'error', action: 'Посмотреть ошибки и пересдать', href: '/features/main/test-result-failed.html', continuingOnly: true, important: true },
   { id: 3, title: 'Новости о курсе', detail: 'Изменение названия курса по психологии', date: '10 сентября', tone: 'accent' },
   { id: 4, title: 'Новости о курсе', detail: 'Изменение названия курса по психологии', date: '10 сентября', action: 'Смотреть подробнее', read: true },
   { id: 5, title: 'Новости о курсе', detail: 'Изменение названия курса по психологии', date: '10 сентября', read: true },
@@ -26,7 +26,8 @@ function NotificationItem({ item, read, onMarkRead }) {
         <div className="notification-drawer__item-copy"><strong>{item.title}</strong><span>{item.detail}</span></div>
         <div className="notification-drawer__item-side"><time>{item.date}</time><button type="button" className="notification-drawer__more" aria-label={`Отметить как прочитанное: ${item.title}`} onClick={onMarkRead}>···</button></div>
       </div>
-      {item.action && <span className="notification-drawer__item-action" data-tone={item.tone || 'default'}>{item.action}</span>}
+      {item.href ? <a className="notification-drawer__item-action" data-tone={item.tone} href={item.href}>{item.action}</a>
+        : item.action && <span className="notification-drawer__item-action">{item.action}</span>}
     </div>
   </li>;
 }

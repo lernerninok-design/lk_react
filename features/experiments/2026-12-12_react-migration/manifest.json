@@ -79,6 +79,34 @@
       "style": "src/styles/test-result.css"
     },
     {
+      "source": "features/experiments/2026-12-21_learner-interface-follow-up/prototype/test-answers-failed.html",
+      "page": "features/main/test-answers-failed.html",
+      "entry": "src/test-answers-failed.jsx",
+      "component": "src/pages/TestQuestions.jsx",
+      "style": "src/styles/test-questions.css"
+    },
+    {
+      "source": "features/experiments/2026-12-21_learner-interface-follow-up/prototype/test-questions-retry.html",
+      "page": "features/main/test-questions-retry.html",
+      "entry": "src/test-questions-retry.jsx",
+      "component": "src/pages/TestQuestions.jsx",
+      "style": "src/styles/test-questions.css"
+    },
+    {
+      "source": "features/experiments/2026-12-21_learner-interface-follow-up/prototype/test-result-failed.html",
+      "page": "features/main/test-result-failed.html",
+      "entry": "src/test-result-failed.jsx",
+      "component": "src/pages/TestResult.jsx",
+      "style": "src/styles/test-result.css"
+    },
+    {
+      "source": "features/experiments/2026-12-21_learner-interface-follow-up/prototype/test-result-pending.html",
+      "page": "features/main/test-result-pending.html",
+      "entry": "src/test-result-pending.jsx",
+      "component": "src/pages/TestResult.jsx",
+      "style": "src/styles/test-result.css"
+    },
+    {
       "source": "features/experiments/2026-12-14_global-search/prototype/index.html",
       "page": "features/main/search-results.html",
       "entry": "src/search-results.jsx",

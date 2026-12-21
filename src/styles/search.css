@@ -8,10 +8,11 @@
 .notification-drawer__tabs{display:flex;gap:8px}
 .notification-drawer__tabs button,.notification-drawer__read-all{height:24px;padding:4px 8px;border:0;border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);font:500 12px/16px var(--font-family-base);white-space:nowrap;cursor:pointer}
 .notification-drawer__tabs button.is-active{background:var(--color-background-brand);color:#fff}
-.notification-drawer__list{width:100%;max-height:502px;min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c1c8d4 var(--color-background-primary)}
-.notification-drawer__list::-webkit-scrollbar{width:8px}
-.notification-drawer__list::-webkit-scrollbar-track{background:var(--color-background-primary)}
-.notification-drawer__list::-webkit-scrollbar-thumb{border:1px solid var(--color-background-primary);border-radius:64px;background:#c1c8d4}
+.notification-drawer__list{width:100%;max-height:502px;min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto}
+.notification-drawer__list::-webkit-scrollbar{width:6px}
+.notification-drawer__list::-webkit-scrollbar-track{background:transparent}
+.notification-drawer__list::-webkit-scrollbar-thumb{border-inline:1px solid transparent;border-radius:999px;background:var(--color-background-primary);background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){.notification-drawer__list{scrollbar-width:thin;scrollbar-color:var(--color-background-primary) transparent}}
 .notification-drawer__item{width:100%;padding:12px;border-radius:16px;display:flex;align-items:flex-start;gap:12px}
 .notification-drawer__item:hover{background:#f8f9fc}
 .notification-drawer__icon{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--color-background-secondary);color:var(--color-accent-500)}
@@ -30,6 +31,7 @@
 .notification-drawer__more:hover{background:var(--color-background-primary)}
 .notification-drawer__item-action{align-self:flex-start;min-height:24px;padding:4px 8px;border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);font:500 12px/16px var(--font-family-base)}
 .notification-drawer__item-action[data-tone="error"]{background:var(--color-error-bg);color:var(--color-error-text)}
+.notification-drawer a.notification-drawer__item-action{text-decoration:none}
 .notification-drawer__empty{padding:12px;color:var(--color-text-secondary);font:400 12px/16px var(--font-family-base)}
 .topbar__search-wrap{position:relative;width:230px;flex:none}
 .topbar__search-wrap form{margin:0}

@@ -109,3 +109,5 @@ html,body{min-width:0}
 .test-dialog__footer--confirmation .ds-button{flex:1;min-width:0;padding-inline:var(--space-8)}
 .test-dialog__cancel.ds-button{background:var(--color-background-primary);color:var(--color-text-primary)}
 .test-dialog__cancel.ds-button:hover{background:var(--color-grey-100);color:var(--color-text-primary)}
+
+.lesson-steps__item[data-state="failed"] .lesson-steps__marker-fill{background:var(--color-error-border)}

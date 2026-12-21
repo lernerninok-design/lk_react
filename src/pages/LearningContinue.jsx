@@ -11,6 +11,7 @@ import initialWebinars from '../data/learning-continue-webinars.json';
 import initialPrograms from '../data/learning-continue-programs.json';
 import { get, set } from '../storage';
 import { courseTitle, currentTopic } from '../data/courseCurriculum';
+import { parallelCourse } from '../data/parallelCourse';
 
 export default function LearningPage() {
   const showCurrentCourses = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('tab') === 'current';
@@ -45,10 +46,12 @@ export default function LearningPage() {
             {showCurrentCourses && <CurrentCourseCard
               module="Модуль 3"
               lessonCount="Занятие 3 из 15"
-              title="Тема 3. Психологические нарушения у подростков в дисфункциональных семьях"
-              course="и подростковая психология"
+              title={parallelCourse.topic}
+              course={parallelCourse.title}
               progress={32}
               activeSegments={34}
+              lessonHref={parallelCourse.lessonHref}
+              passportHref={parallelCourse.passportHref}
             />}
           </section>
           <section className="achievements" aria-labelledby="achievements-title">

@@ -4,5 +4,5 @@
 .lesson-breadcrumbs__item{display:flex;align-items:center;gap:4px;flex:none}
 .lesson-breadcrumbs__item img{width:12px;height:12px;margin-right:4px}
 .lesson-breadcrumbs__item a{color:inherit;text-decoration:none}
-.lesson-breadcrumbs__item a:hover{color:var(--color-text-secondary);text-decoration:none}
+.lesson-breadcrumbs__item a:is(:hover,:focus-visible,:active){color:var(--color-text-secondary);text-decoration:none}
 .lesson-breadcrumbs__item [aria-current="page"]{color:var(--color-text-primary)}
