@@ -30,4 +30,6 @@
 .test-page--review .test-question__option--correct input:checked{background:var(--color-border-success)}
 .test-question__explanation{margin:var(--space-8) 0 0 44px;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}
 .test-question__explanation a{color:var(--color-text-brand);text-decoration:none}
+.test-page--failed-review .test-question__explanation{color:var(--color-error-text)}
+.test-page--failed-review .test-question__explanation a{color:inherit}
 .test-article__footer a.ds-button{text-decoration:none}

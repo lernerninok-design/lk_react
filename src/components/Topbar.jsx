@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HighlightedText, SearchResultTitle, findPages, searchResultsHref } from './SearchContent';
+import { HighlightedText, SearchResultTitle, findPages, searchResultsHref, searchScenario } from './SearchContent';
 import NotificationDrawer from './NotificationDrawer';
 import NotificationButton from './NotificationButton';
 import CatalogButton from './CatalogButton';
@@ -37,7 +37,7 @@ export default function Topbar({ balance }) {
   }, [query]);
   const showSuggestions = open && query.trim().length > 0;
   const pageSuggestions = findPages(query).slice(0, 3);
-  const continuing = typeof window !== 'undefined' && (window.sessionStorage.getItem('learnerScenario') === 'continue' || window.location.pathname.includes('-continue'));
+  const continuing = searchScenario() === 'continue';
   const submit = event => { event.preventDefault(); if (query.trim()) window.location.href = searchResultsHref(query); };
   function clearSearch() {
     setQuery('');

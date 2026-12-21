@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import '../../design-system/components/breadcrumb.css';
 import breadcrumbChevron from '../../design-system/assets/breadcrumb/chevron-right-12.svg';
-import { courseModules, courseTitle, passportHref } from '../data/courseCurriculum';
+import { courseModules, courseTitle, passportHref, topicHref as courseTopicHref, topicProgress } from '../data/courseCurriculum';
 
 const asset = name => `/assets/lesson/${name}.svg`;
 
@@ -14,16 +14,16 @@ function CourseMenuItem({ children, level = 'first', icon, chevron, expanded, on
   </Element>;
 }
 
-export function CourseMenu({ collapsed, onCollapse, initialModuleOpen = true, initialTopicSelected = true, activeModule = 1, activeTopic = 1, homeHref = '/features/main/learning-entry.html' }) {
-  const [openModule, setOpenModule] = useState(initialModuleOpen ? activeModule : null);
-  const lessonHref = `/features/main/lesson-completed${activeModule === 2 ? '-continue' : ''}.html`;
+export function CourseMenu({ collapsed, onCollapse, initialModuleOpen = true, initialTopicSelected = true, activeModule = 1, activeTopic = 1, selectedModule = activeModule, selectedTopic = activeTopic, homeHref = '/features/main/learning-entry.html' }) {
+  const [openModule, setOpenModule] = useState(initialModuleOpen ? selectedModule : null);
+  const continuing = homeHref.includes('learning-continue');
   return <aside className="lesson-menu" data-menu-state={collapsed ? 'hidden' : 'type4'} aria-label="Учебный план">
     <div className="lesson-menu__brand">
       <a className="lesson-menu__logo-link" href={homeHref} aria-label="Моё обучение"><img className="lesson-menu__logo" src={collapsed ? '/assets/cab50d245f06b7f3.svg' : '/assets/4dd404db214c01d6.svg'} alt="" /></a>
       <button className="lesson-menu__collapse" type="button" onClick={onCollapse} aria-label={collapsed ? 'Развернуть боковое меню' : 'Свернуть боковое меню'} aria-expanded={!collapsed}><img src={asset('window-menu-20')} width="20" height="20" alt="" /></button>
     </div>
     {!collapsed && <>
-      <a className="lesson-menu__course" href={passportHref(activeModule === 2)}>{courseTitle}</a>
+      <a className="lesson-menu__course" href={passportHref(continuing)}>{courseTitle}</a>
       <div className="lesson-menu__label">Учебный план:</div>
       <nav className="lesson-menu__nav" aria-label="Модули курса">
         {courseModules.map(module => {
@@ -34,9 +34,10 @@ export function CourseMenu({ collapsed, onCollapse, initialModuleOpen = true, in
             : 'progress-16';
           return <React.Fragment key={module.title}>
             <CourseMenuItem icon={progressIcon} chevron={expanded ? 'chevron-up-16' : number === activeModule ? 'chevron-down-primary-16' : 'chevron-down-16'} expanded={expanded} onClick={() => setOpenModule(current => current === number ? null : number)}>{module.title}</CourseMenuItem>
-            {expanded && <div className="lesson-menu__topics">{module.topics.map((topic, topicIndex) => {
-              const available = number === activeModule && topicIndex === activeTopic - 1;
-              return <CourseMenuItem key={topic.title} level="secondary" icon="progress-topic-16" selected={available && initialTopicSelected} href={available ? lessonHref : undefined} disabled={!available}>{topic.title}</CourseMenuItem>;
+            {expanded && <div className="lesson-menu__topics">{module.topics.map(topic => {
+              const available = topicProgress(continuing, number, topic.number) !== 'none';
+              const selected = initialTopicSelected && number === selectedModule && topic.number === selectedTopic;
+              return <CourseMenuItem key={topic.title} level="secondary" icon="progress-topic-16" selected={selected} href={available ? courseTopicHref(continuing, number, topic.number) : undefined} disabled={!available}>{topic.title}</CourseMenuItem>;
             })}</div>}
           </React.Fragment>;
         })}

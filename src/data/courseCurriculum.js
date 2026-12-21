@@ -63,3 +63,17 @@ export const courseModules = outlines.map((module, moduleIndex) => ({
 
 export const currentTopic = continuing => courseModules[continuing ? 1 : 0].topics[continuing ? 3 : 0];
 export const passportHref = continuing => `/features/main/course-passport${continuing ? '-continue' : ''}.html`;
+
+export function topicProgress(continuing, moduleNumber, topicNumber) {
+  if (!continuing) return moduleNumber === 1 && topicNumber === 1 ? 'active' : 'none';
+  if (moduleNumber === 1 || (moduleNumber === 2 && topicNumber <= 3)) return 'done';
+  return moduleNumber === 2 && topicNumber === 4 ? 'active' : 'none';
+}
+
+export function topicHref(continuing, moduleNumber, topicNumber, material) {
+  const base = `/features/main/lesson-completed${continuing ? '-continue' : ''}.html`;
+  if (topicProgress(continuing, moduleNumber, topicNumber) !== 'done') return base;
+  const params = new URLSearchParams({ module: moduleNumber, topic: topicNumber });
+  if (material) params.set('material', material);
+  return `${base}?${params}`;
+}

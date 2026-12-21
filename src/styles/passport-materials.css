@@ -16,7 +16,7 @@
 .passport-materials__topic-toggle{width:100%;min-height:50px;padding:0 8px;border:0;background:transparent;display:flex;align-items:center;gap:8px;color:var(--color-text-primary);font:500 14px/20px var(--font-family-base);text-align:left;cursor:pointer}
 .passport-materials__topic-toggle>img:first-child{width:20px;height:20px;flex:none}
 .passport-materials__topic-toggle span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.passport-materials__progress-icon{display:block;width:20px;height:20px;flex:none}
+.passport-materials__progress-icon{display:block;width:16px;height:16px;flex:none}
 .passport-materials__topic-body{padding:8px 8px 24px 40px}
 .passport-materials__topic-body ul,.passport-materials__filtered-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .passport-materials__topic-body p,.passport-materials__empty{margin:8px 0 0 8px;color:var(--color-text-secondary);font:400 14px/20px var(--font-family-base)}

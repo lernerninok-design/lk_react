@@ -3,7 +3,7 @@ import Topbar from '../components/Topbar';
 import { Button, Tooltip } from '../components/DesignSystem';
 import { Breadcrumbs, CourseMenu } from '../components/LessonDesignSystem';
 import PassportMaterials from '../components/PassportMaterials';
-import { courseModules, courseTitle } from '../data/courseCurriculum';
+import { courseModules, courseTitle, topicHref, topicProgress } from '../data/courseCurriculum';
 import '../styles/learning-entry.css';
 import '../styles/lesson-completed.css';
 import '../styles/course-passport.css';
@@ -67,33 +67,34 @@ function CourseProgress({ continuing }) {
 
 function TopicStatus({ state }) {
   if (!state) return null;
-  return <img className="passport-topic-status" src={`/assets/course-passport/status-${state === 'done' ? 'check' : 'clock'}.svg`} width="32" height="32" alt={state === 'done' ? 'Завершено' : 'В процессе'} />;
+  return <img className="passport-topic-status" src={`/assets/course-passport/status-${state === 'done' ? 'check' : 'clock'}.svg`} width="24" height="24" alt={state === 'done' ? 'Завершено' : 'В процессе'} />;
 }
 
-function ModuleTopics({ moduleNumber, topics, continuing, lessonHref }) {
+function ModuleTopics({ moduleNumber, topics, continuing }) {
   return <div className="passport-module__body" id={`passport-module-${moduleNumber}-topics`}>
     <table className="passport-module__table">
       <colgroup><col className="passport-module__col-name" /><col className="passport-module__col-hours" /><col className="passport-module__col-teacher" /><col className="passport-module__col-deadline" /><col className="passport-module__col-status" /><col className="passport-module__col-grade" /><col className="passport-module__col-action" /></colgroup>
       <thead><tr><th>Название</th><th>Часы</th><th>Преподаватель</th><th>Дедлайн</th><th>Статус</th><th>Оценка</th><th aria-label="Действие" /></tr></thead>
       <tbody>{topics.map((topic, index) => {
-        const status = continuing ? moduleNumber === 1 ? 'done' : moduleNumber === 2 ? index < 3 ? 'done' : index === 3 ? 'active' : null : null : null;
-        const available = continuing ? moduleNumber === 2 && index === 3 : moduleNumber === 1 && index === 0;
+        const progress = topicProgress(continuing, moduleNumber, topic.number);
+        const status = continuing && progress !== 'none' ? progress : null;
+        const available = progress !== 'none';
         return <tr key={index}>
         <td>{topic.title}</td><td>{topic.hours} ак.ч</td>
         <td><span className="passport-module__teacher"><img src={topic.teacher.photo} width="20" height="20" alt="" />{topic.teacher.name}</span></td>
         <td>{topic.deadline}</td><td><TopicStatus state={status} /></td>
         <td>{continuing && status === 'done' ? 'Зачет' : ''}</td>
-        <td>{available ? <a className="passport-module__go" href={lessonHref}>Перейти</a> : <button className="passport-module__go" type="button" disabled>Перейти</button>}</td>
+        <td>{available ? <a className="passport-module__go" href={topicHref(continuing, moduleNumber, topic.number)}>Перейти</a> : <button className="passport-module__go" type="button" disabled>Перейти</button>}</td>
       </tr>})}</tbody>
     </table>
   </div>;
 }
 
-function Curriculum({ continuing, lessonHref }) {
+function Curriculum({ continuing }) {
   const location = typeof window === 'undefined' ? undefined : window.location;
   const [activeTab, setActiveTab] = useState(() => {
-    const showPlan = new URLSearchParams(location?.search).get('tab') === 'plan';
-    return continuing && !showPlan ? 'Материалы' : 'Учебный план';
+    const tab = new URLSearchParams(location?.search).get('tab');
+    return tab === 'materials' || (continuing && tab !== 'plan') ? 'Материалы' : 'Учебный план';
   });
   const [openModules, setOpenModules] = useState(() => new Set([Number(location?.hash.match(/^#passport-module-(\d+)$/)?.[1]) || (continuing ? 2 : 1)]));
   const toggleModule = number => setOpenModules(current => {
@@ -103,7 +104,7 @@ function Curriculum({ continuing, lessonHref }) {
   });
   return <section className="passport-curriculum" aria-label="Разделы паспорта курса">
     <div className="passport-curriculum__tabs" role="tablist" aria-label="Разделы паспорта курса">{curriculumTabs.map(tab => tab === 'Учебный план' || tab === 'Материалы' ? <button className="ds-tab-item passport-curriculum__tab" role="tab" aria-selected={activeTab === tab} data-state={activeTab === tab ? 'active' : 'default'} onClick={() => setActiveTab(tab)} key={tab}>{tab}</button> : <span className="ds-tab-item passport-curriculum__tab" data-state="default" key={tab}>{tab}</span>)}</div>
-    {activeTab === 'Материалы' ? <PassportMaterials lessonHref={lessonHref} continuing={continuing} /> : <div className="passport-curriculum__modules">
+    {activeTab === 'Материалы' ? <PassportMaterials continuing={continuing} /> : <div className="passport-curriculum__modules">
       {courseModules.map((module, index) => <article className="passport-module" id={`passport-module-${module.number}`} data-open={openModules.has(module.number)} key={module.number}>
         <button className="passport-module__toggle" type="button" aria-expanded={openModules.has(module.number)} aria-controls={`passport-module-${module.number}-topics`} onClick={() => toggleModule(module.number)}>
           <span className="passport-module__main">
@@ -112,7 +113,7 @@ function Curriculum({ continuing, lessonHref }) {
           </span>
           <span className="passport-module__status"><span>{continuing && index === 0 ? 5 : continuing && index === 1 ? 3 : 0} из {module.topics.length}</span><span className="passport-module__track" aria-hidden="true">{continuing && index < 2 && <span className="passport-module__track-fill" style={{ width: `${index === 0 ? 100 : 60}%` }} />}</span><img src={openModules.has(module.number) ? '/assets/lesson/chevron-up-16.svg' : '/assets/lesson/chevron-down-primary-16.svg'} width="20" height="20" alt="" /></span>
         </button>
-        {openModules.has(module.number) && <ModuleTopics moduleNumber={module.number} topics={module.topics} continuing={continuing} lessonHref={lessonHref} />}
+        {openModules.has(module.number) && <ModuleTopics moduleNumber={module.number} topics={module.topics} continuing={continuing} />}
       </article>)}
       <article className="passport-module passport-module--final">
         <div className="passport-module__main">
@@ -137,7 +138,7 @@ export default function CoursePassport({ continuing = false }) {
       <main className="lesson-main passport-main">
         <Breadcrumbs coursePassport homeHref={homeHref} />
         <div className="passport-summary"><CourseInformation lessonHref={lessonHref} continuing={isContinuing} /><CourseProgress continuing={isContinuing} /></div>
-        <Curriculum continuing={isContinuing} lessonHref={lessonHref} />
+        <Curriculum continuing={isContinuing} />
       </main>
       <footer className="lesson-page__copyright">АНО "Национальный исследовательский университет дополнительного образования и профессионального обучения имени К.Д. Ушинского" © 2026</footer>
     </div>

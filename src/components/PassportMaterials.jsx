@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import '../styles/passport-materials.css';
-import { courseModules } from '../data/courseCurriculum';
+import { courseModules, topicHref, topicProgress } from '../data/courseCurriculum';
 import FilterSelect from './FilterSelect';
 
 const typeOptions = [
@@ -15,8 +15,6 @@ const statusOptions = [
   { value: 'none', label: 'Не начато' },
 ];
 
-const topicStatus = (continuing, moduleNumber, topicNumber) => continuing && moduleNumber === 1 ? 'done' : continuing && moduleNumber === 2 && topicNumber <= 3 ? 'done' : continuing && moduleNumber === 2 && topicNumber === 4 ? 'half' : 'none';
-
 function MaterialIcon({ type }) {
   // Figma DS: material chip (87780:1985), colour bg variants.
   return <img src={`/assets/course-passport/material-${type}.svg`} width="16" height="16" alt="" />;
@@ -24,7 +22,7 @@ function MaterialIcon({ type }) {
 
 function ProgressIcon({ state }) {
   const asset = state === 'done' ? 'progress-complete-16.svg' : state === 'half' ? 'progress-half-16.svg' : 'progress-16.svg';
-  return <img className="passport-materials__progress-icon" src={`/assets/lesson/${asset}`} width="20" height="20" alt={state === 'done' ? 'Завершено' : state === 'half' ? 'В процессе' : 'Не начато'} />;
+  return <img className="passport-materials__progress-icon" src={`/assets/lesson/${asset}`} width="16" height="16" alt={state === 'done' ? 'Завершено' : state === 'half' ? 'В процессе' : 'Не начато'} />;
 }
 
 function MaterialRow({ item, lessonHref, available, topicNumber }) {
@@ -45,7 +43,7 @@ function MaterialRow({ item, lessonHref, available, topicNumber }) {
   </li>;
 }
 
-export default function PassportMaterials({ lessonHref, continuing }) {
+export default function PassportMaterials({ continuing }) {
   const [openModules, setOpenModules] = useState(() => new Set([continuing ? 2 : 1]));
   const [openTopics, setOpenTopics] = useState(() => new Set([continuing ? '2-4' : '1-1']));
   const [typeFilter, setTypeFilter] = useState('');
@@ -54,19 +52,23 @@ export default function PassportMaterials({ lessonHref, continuing }) {
   const toggle = (setter, number) => setter(current => { const next = new Set(current); if (next.has(number)) next.delete(number); else next.add(number); return next; });
   const modules = courseModules.map(module => ({
     ...module,
-    topics: module.topics.map(topic => ({
-      ...topic,
-      status: topicStatus(continuing, module.number, topic.number),
-      available: continuing ? module.number === 2 && topic.number === 4 : module.number === 1 && topic.number === 1,
-      materials: topic.materials.filter(item => !typeFilter || item.type === typeFilter),
-    })),
+    topics: module.topics.map(topic => {
+      const progress = topicProgress(continuing, module.number, topic.number);
+      return {
+        ...topic,
+        moduleNumber: module.number,
+        status: continuing && progress === 'active' ? 'half' : progress === 'done' ? 'done' : 'none',
+        available: progress !== 'none',
+        materials: topic.materials.filter(item => !typeFilter || item.type === typeFilter),
+      };
+    }),
   }));
   const matchingModules = typeFilter
     ? modules.filter(module => module.topics.some(topic => topic.materials.length && (!statusFilter || topic.status === statusFilter)))
     : modules;
   const renderMaterial = (item, topic, compact = false) => <MaterialRow
     key={item.key} item={{ ...item, action: 'Смотреть', status: topic.status }}
-    topicNumber={compact ? topic.number : undefined} lessonHref={lessonHref} available={topic.available}
+    topicNumber={compact ? topic.number : undefined} lessonHref={topicHref(continuing, topic.moduleNumber, topic.number, item.type)} available={topic.available}
   />;
 
   return <div className="passport-materials" aria-label="Материалы курса">

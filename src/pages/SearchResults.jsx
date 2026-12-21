@@ -3,7 +3,7 @@ import Topbar from '../components/Topbar';
 import Pagination from '../components/Pagination';
 import { Button } from '../components/DesignSystem';
 import SearchField from '../components/SearchField';
-import { HighlightedText, SearchResultTitle, findPages, materialHref } from '../components/SearchContent';
+import { HighlightedText, SearchResultTitle, findPages, materialHref, searchResultsHref, searchScenario } from '../components/SearchContent';
 import '../styles/learning-entry.css';
 import '../styles/search.css';
 
@@ -25,10 +25,11 @@ export default function SearchResults() {
       .catch(cause => { if (cause.name !== 'AbortError') setError(cause.message); });
     return () => controller.abort();
   }, [submitted, page]);
-  const submit = event => { event.preventDefault(); if (!query.trim()) return; setSubmitted(query.trim()); setPage(1); history.replaceState(null, '', `?q=${encodeURIComponent(query.trim())}`); };
+  const scenario = searchScenario();
+  const submit = event => { event.preventDefault(); if (!query.trim()) return; setSubmitted(query.trim()); setPage(1); history.replaceState(null, '', searchResultsHref(query)); };
   return <div className="search-page">
-    <a className="search-page__logo" href="/features/main/learning-entry.html" aria-label="На главную страницу"><img src="/assets/cab50d245f06b7f3.svg" width="40" height="40" alt="" /></a>
-    <Topbar balance={0} />
+    <a className="search-page__logo" href={`/features/main/learning-${scenario}.html`} aria-label="На главную страницу"><img src="/assets/cab50d245f06b7f3.svg" width="40" height="40" alt="" /></a>
+    <Topbar balance={scenario === 'continue' ? 36 : 0} />
     <main className="search-page__shell">
       <section className="search-page__content" aria-label="Результаты поиска">
         <form className="search-page__form" role="search" onSubmit={submit}>

@@ -1,7 +1,21 @@
 import React from 'react';
 
 export const searchResultHref = '/features/main/lesson-completed.html';
-export const searchResultsHref = query => `/features/main/search-results.html?q=${encodeURIComponent(query.trim())}`;
+export function searchScenario() {
+  if (typeof window === 'undefined') return 'entry';
+  const { pathname, search } = window.location;
+  const params = new URLSearchParams(search);
+  const scenario = params.get('scenario') ?? params.get('from');
+  if (scenario === 'entry' || scenario === 'continue') return scenario;
+  if (pathname.includes('-continue')) return 'continue';
+  if (pathname.endsWith('/learning-entry.html')) return 'entry';
+  return window.sessionStorage.getItem('learnerScenario') === 'continue' ? 'continue' : 'entry';
+}
+
+export function searchResultsHref(query) {
+  const q = encodeURIComponent(query.trim());
+  return `/features/main/search-results.html?q=${q}&scenario=${searchScenario()}`;
+}
 export const materialHref = item => item.href || `/features/main/library.html?q=${encodeURIComponent(item.title)}`;
 
 export const searchablePages = [

@@ -41,8 +41,7 @@ export default function TestResultDialog({ kind, continuing, passportHref, homeH
     </form>}
     {kind === 'submitted' && <>
       <div className="result-dialog__notice">
-        <p>Преподаватель проверит результаты в течение 48 часов.</p>
-        <p>Демонстрационное состояние.</p>
+        <p>Преподаватель проверит результаты<br />в течение 48 часов.</p>
       </div>
       <img className="result-dialog__illustration" src="/assets/test-result-review-illustration.png" width="128" height="98" alt="" />
       <div className="result-dialog__actions">

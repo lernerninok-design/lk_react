@@ -2,6 +2,7 @@
 
 .current-courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--space-16);max-width:1096px;margin-top:2px}
 .sidebar-collapsed .current-courses{max-width:none}
+.current-courses:has(> .course-card:only-child){grid-template-columns:repeat(auto-fill,minmax(min(100%,max(440px,calc((100% - var(--space-16)) / 2))),1fr))}
 .current-courses .course-card{display:flex;min-height:0}
 .current-courses .course-card__content{flex:1;padding:var(--space-16)}
 .current-courses .course-card__subtitle{line-height:20px}

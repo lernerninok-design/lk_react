@@ -86,9 +86,9 @@
 .passport-module__table td:first-child,.passport-module__table td:nth-child(6){font-weight:500}
 .passport-module__teacher{display:inline-flex;align-items:center;gap:8px}
 .passport-module__teacher img{display:block;width:20px;height:20px;border-radius:50%;object-fit:cover}
-.passport-topic-status{display:block;width:32px;height:32px}
+.passport-topic-status{display:block;width:24px;height:24px}
 .passport-module__go{height:32px;min-width:90px;padding:0 12px;border:0;border-radius:12px;background:var(--color-background-secondary);color:var(--color-accent-500);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:500 14px/16px var(--font-family-base);cursor:pointer}
 .passport-module__go:disabled{background:var(--color-background-disabled);color:var(--color-text-disabled);cursor:default}
 .passport-module__go:focus-visible{outline:2px solid var(--color-accent-500);outline-offset:2px}
 .passport-module--final{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.passport-module__final-button.ds-button{min-width:118px;height:36px;min-height:36px;border-radius:var(--radius-12);font:500 14px/18px var(--font-family-base)}
+.passport-module__final-button.ds-button{flex:none}

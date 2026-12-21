@@ -130,7 +130,7 @@ export default function TestQuestions({ continuing = false, reviewFailed = false
 
   if (!review && !hasAttempts) return null;
 
-  return <div className={`lesson-page test-page${review ? ' test-page--review' : ''}`} data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
+  return <div className={`lesson-page test-page${review ? ' test-page--review' : ''}${reviewFailed ? ' test-page--failed-review' : ''}`} data-menu-state={menuCollapsed ? 'hidden' : 'type4'}>
     <CourseMenu collapsed={menuCollapsed} onCollapse={() => setMenuCollapsed(value => !value)} activeModule={moduleNumber} activeTopic={topicNumber} homeHref={homeHref} />
     <div className="lesson-page__column">
       <Topbar balance={continuing ? 36 : 0} />
