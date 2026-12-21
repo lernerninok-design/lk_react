@@ -6,6 +6,11 @@ metadata:
   tags: [pipeline, frontend, components, html, css]
 ---
 
+### LK React (takes precedence)
+Reuse React components and tokens. Preserve the Figma component, variant and state matching, including icon mapping for affected elements. Verify the actual React route instead of running the standalone HTML artifact validator.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 
 Own the quality of the page's HTML/CSS and component hierarchy. Preserve the

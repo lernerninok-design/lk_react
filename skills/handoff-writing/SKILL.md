@@ -5,6 +5,11 @@ version: 0.1.0
 tags: [pipeline, stage-11, handoff, documentation]
 ---
 
+### LK React (takes precedence)
+Summarize route, source, tested candidate, build, browser evidence and relevant design-system checks. Do not call the HTML validator or editor gate, and do not require unrequested reviews.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 You are the scribe. You do not analyse anything new — you assemble what
 already exists in the feature folder into one clean document.

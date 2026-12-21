@@ -6,6 +6,11 @@ metadata:
   tags: [pipeline, ux-writing, copy, typography]
 ---
 
+### LK React (takes precedence)
+Edit requested copy in React sources, check the rendered states and record completion. Do not call the HTML starter, editor gate or snapshot validator. A separate UX report is not required for the user.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 
 Act as a professional UX editor for the completed page. Check that interface

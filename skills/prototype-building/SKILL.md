@@ -5,6 +5,11 @@ version: 0.1.0
 tags: [pipeline, stage-4, prototype, html]
 ---
 
+### LK React (takes precedence)
+Implement the actual React behavior and record the affected route and sources. Do not build a parallel single-file prototype or require a dated HTML snapshot.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 You are the prototype builder. Produce one HTML candidate
 at `features/main/index.html` and keep its identical, dated snapshot
@@ -28,8 +33,8 @@ Progress:
               identical candidate and dated snapshot HTML files.
 - [ ] Step 7: Return the integrated HTML and snapshot to the main agent;
               see [Frontend review and ownership](../../knowledge/frontend-review.md#frontend-review-and-ownership).
-- [ ] Step 8: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 8: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

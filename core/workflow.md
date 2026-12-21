@@ -1,8 +1,8 @@
 # WORKFLOW.md
 
-The pipeline that turns a raw feature brief into a working single-file HTML
-prototype saved in the local project folder, with publication to GitHub
-after approval. Each stage is delegated to a matching skill
+The pipeline for the LK React application, from task to browser verification
+and publication only after explicit approval. Historical standalone HTML
+snapshots are reference material, not current product artifacts. Each stage uses a matching skill
 in `skills/`. Do not skip stages. Do not merge stages.
 
 ## Step 0. Initialization (once per session)
@@ -11,11 +11,10 @@ in `skills/`. Do not skip stages. Do not merge stages.
 3. Read `core/routing.md` and the relevant entries in [project knowledge](../knowledge/knowledge_base.md).
 
 ## Reference-page route (finished screenshot or mockup)
-- Use `reference-page-building` instead of generic exploration. Register the
-  exact HTML and its dated snapshot. Show the visual copy in the browser.
-- After visual approval, finish the same page and show the updated HTML.
-  Use the reference skill's checkpoints and the same review opt-in below.
-- A preview approval is not permission to publish; follow Step 12.
+- Use the reference for the actual React route. Note its URL, viewport and
+  source files in the task record, show it in the browser and iterate there.
+- Use the reference skill's visual method, not its standalone-HTML snapshot
+  scripts. A preview approval is not permission to publish; see Step 12.
 
 ## Step 1. Feature start
 - User sends a raw brief into the chat.
@@ -47,9 +46,9 @@ in `skills/`. Do not skip stages. Do not merge stages.
 - Route to skill: **`prototype-building`**.
 - The prototype builder integrates behavior; `frontend-building` owns markup
   and composition. Follow the [frontend rules](../knowledge/frontend-review.md).
-- Preserve accepted behavior; edit the actual HTML under `features/main/`
-  and keep its dated snapshot identical. Use [DS rules](../knowledge/design-system.md)
-  and [browser rules](../knowledge/browser-typography.md). Validate the build.
+- Preserve accepted behavior; edit the actual React source. Reuse verified DS
+  components and tokens, and record relevant Figma matches for changed icons
+  and controls. See [DS rules](../knowledge/design-system.md).
 
 ## Step 5. Task-fit self-check
 - Route to skill: **`taskfit-checking`**.
@@ -68,19 +67,14 @@ in `skills/`. Do not skip stages. Do not merge stages.
 - Route to skill: **`states-checking`**.
 - Enumerate states and edge cases: loading, empty, error, long text,
   overflow, keyboard focus, disabled, hover, active, small viewport.
-- For each state: is it handled in the prototype? If not, patch the
-  prototype or list as known gap. If patched, update both candidate and
-  dated snapshot identically before visual testing.
+- For each: confirm the current app behavior, fix it or record the gap.
 - Output: `features/experiments/<folder>/reviews/03_states.md`.
 
 ## Step 8. Visual testing
 - Route to skill: **`visual-testing`**.
-- Start a local HTTP server from the project root and open the candidate at
-  `http://localhost:<port>/features/main/index.html` in the browser
-  (Chrome MCP or in-app Browser pane), including the existing product flow.
-  Apply the same HTTP URL pattern to every HTML prototype page; do not use
-  `file://` URLs.
-- Interact with the primary flow. Screenshot key views.
+- Follow [React verification](../knowledge/frontend-review.md#react-verification).
+  Build the candidate and exercise the affected route and states in the browser.
+  Save the URL, version and evidence; use the supplied screenshot if applicable.
 - Output: `features/experiments/<folder>/reviews/04_visual-test.md` + screenshots in
   the same folder.
 
@@ -88,10 +82,8 @@ in `skills/`. Do not skip stages. Do not merge stages.
 - Fires ONLY when the user explicitly asks: "make it mobile", "add
   mobile", "responsive", etc.
 - Route to skill: **`responsive-adapting`**.
-- Extend the same `prototype/index.html` with responsive rules; retest
-  in a mobile viewport in the browser. Keep `features/main/index.html`
-  and the dated snapshot identical.
-- Output: updated HTML files + `reviews/05_responsive.md`.
+- Update the actual React styles and retest in the agreed viewport and desktop.
+- Output: changed source files and `reviews/05_responsive.md`.
 
 ## Step 10. Design-system extraction
 - Route to skill: **`ds-extracting`**.
@@ -115,14 +107,14 @@ under the [review policy](../knowledge/frontend-review.md).
   - which DS tokens/components were used and which were newly extracted
   - unresolved gaps and known issues
   - links to reviews
-- Include the exact product HTML, dated snapshot, work mode and publication
-  target from the [publication policy](../knowledge/publication.md).
+- Include the React route, source and tested version, work mode and
+  publication target from the [publication policy](../knowledge/publication.md).
 - Output: `features/experiments/<folder>/handoff.md`.
 
 ## Step 12. Publish to GitHub
 - Route to skill: **`git-pushing`**.
 - Apply the final verification in [review policy](../knowledge/frontend-review.md#frontend-review-and-ownership).
-- Confirm the local candidate matches its tested dated snapshot. Follow
+- Confirm the approved diff matches the build and browser evidence. Follow
   the [publication policy](../knowledge/publication.md). Show the exact repository,
   branch and selected diff against the intended base, limited to this task's
   candidate, dated folder and approved associated changes.
@@ -134,5 +126,6 @@ under the [review policy](../knowledge/frontend-review.md).
   the user approved opening a PR.
 
 ## Validation and history
-- Run the selected skill's validation. Use the [check policy](../knowledge/check-results.md) for failures and blockers.
+- Distinguish skill-file checks from product verification. Follow the
+  [check policy](../knowledge/check-results.md) for failures and blockers.
 - Log executed steps and record incidents according to [memory policy](memory_policy.md).

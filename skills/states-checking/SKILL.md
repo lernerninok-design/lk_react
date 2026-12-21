@@ -21,8 +21,8 @@ Progress:
 - [ ] Step 3: Write `reviews/03_states.md`
 - [ ] Step 4: Offer trivial fixes to the user; on approval, patch
               the candidate and dated snapshot identically
-- [ ] Step 5: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 5: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

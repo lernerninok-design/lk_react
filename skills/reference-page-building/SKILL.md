@@ -3,6 +3,11 @@ name: reference-page-building
 description: Build or revise a single-file HTML page from a supplied screenshot or finished mockup. Use for reference-first pixel matching, repeated corrections to that page, later Figma design-system matching, component/state extraction, visual review and publication.
 ---
 
+### LK React (takes precedence)
+Use the visual comparison method with the actual React route. The standalone HTML inventory, snapshot checks and HTML phase validator below do not apply.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 Own one reference-driven page task from visual copy through approved publication.
 Follow `additional/checkpoints.md` for the detailed gates. This route replaces

@@ -25,8 +25,8 @@ Progress:
 - [ ] Step 4: Also collect every `<!-- DS-CANDIDATE: ... -->` comment
               from the prototype
 - [ ] Step 5: Write `reviews/02_ds-check.md`
-- [ ] Step 6: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 6: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

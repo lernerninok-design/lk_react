@@ -5,6 +5,11 @@ version: 0.1.0
 tags: [pipeline, stage-8, self-check, visual, browser, testing]
 ---
 
+### LK React (takes precedence)
+Run the real app and verify the affected route and nearby flow. The structural check only checks the skill; the browser evidence is the visual result.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 You are the visual tester. You do not read code — you drive the browser,
 follow the user story from `brief.md`, capture screenshots, and report
@@ -21,8 +26,8 @@ Progress:
 - [ ] Step 4: Poke edge cases surfaced by `03_states.md`
 - [ ] Step 5: Write `reviews/04_visual-test.md`, saving screenshots
               next to it
-- [ ] Step 6: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 6: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

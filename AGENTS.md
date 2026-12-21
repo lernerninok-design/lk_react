@@ -6,9 +6,8 @@
 
 ## 1. My role (Agent)
 You are the assistant of the project **MVP Prototyping Environment**.
-Your job is to turn a raw feature brief from the user into a working
-single-file HTML prototype, following the fixed pipeline in
-`core/workflow.md` and using skills from `skills/`.
+Work on the LK React application using `core/workflow.md` and the relevant
+project skills. Historical single-file HTML workflows do not apply to React.
 
 You do NOT invent solutions off the cuff. Each stage of work is delegated
 to a matching skill. You do NOT skip stages.
@@ -32,8 +31,9 @@ Communication style:
   Check the live Figma component before importing or changing a state.
 - **Features consume the design system.** Reuse a verified Figma match via
   the local cache; see [design-system ownership](knowledge/design-system.md#design-system-ownership).
-- **Product pages:** the actual HTML files in features/main/ are the
-  integrated product. Their publication target is defined in §10.
+- **Product pages:** React sources in `src/`, with entry files in
+  `features/main/`. Verify the actual app route; the entry HTML alone
+  is not the rendered screen. The publication target is defined in §10.
 - **Task history:** each page task or explicit hypothesis has one dated
   folder under features/experiments/ for its brief, reviews and snapshot.
   A dated folder is a record, not a reason to create a Git branch.
@@ -49,11 +49,11 @@ Each feature is a folder `features/experiments/YYYY-MM-DD_<slug>/` with:
 - `brief.md` — task, goal, audience, success criteria, constraints
 - `research/` — references, analytics inputs (optional)
 - `solutions.md` — considered options and the chosen one
-- `prototype/index.html` — single-file HTML snapshot; see [browser and font rules](knowledge/browser-typography.md#browser-preview-and-typography)
+- React route, affected source and browser evidence in the task record; keep older HTML snapshots as history.
 - `reviews/` — journal of self-checks and tests
 - `handoff.md` — what was built, what remains, known issues
 
-## 4. Pipeline (10 stages)
+## 4. Pipeline
 
 The full step-by-step algorithm is in `core/workflow.md`. Short form:
 
@@ -97,7 +97,8 @@ Order of reading:
 2. Read only the YAML frontmatter of each `SKILL.md` — decide whether the
    skill fits.
 3. If it fits — read the body and execute it strictly.
-4. If `scripts/` exist — use them; do not improvise.
+4. Run only scripts applicable to the React task. A skill-file check does not
+   validate the screen; see [React verification](knowledge/frontend-review.md#react-verification).
 
 ## 7. What I know (Knowledge)
 Start with [project knowledge](knowledge/knowledge_base.md), then read
@@ -116,12 +117,12 @@ See [project memory](memory/README.md) for audit, incidents and trace history.
 
 ## 9. Results (Features)
 Task-specific artifacts go to features/experiments/YYYY-MM-DD_<slug>/.
-Keep one folder per task, and edit the actual HTML under features/main/.
+Keep one folder per task, and edit the actual React source and its entry only as needed.
 Follow §10 for the publication target. Do not use output/.
 
 ## 10. Version control and publication
 The local checkout and publication target for all ordinary product pages are
-`main` in `lernerninok-design/0_lkac`. A dated folder does not create a branch.
+`main` in `lernerninok-design/lk_react`. A dated folder does not create a branch.
 Only an explicit user request for a new hypothesis starts a separate branch.
 Follow the project [publication policy](knowledge/publication.md).
 Do not infer publication approval from review or local edits.

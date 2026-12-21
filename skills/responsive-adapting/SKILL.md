@@ -5,6 +5,11 @@ version: 0.1.0
 tags: [pipeline, stage-9, optional, responsive, mobile]
 ---
 
+### LK React (takes precedence)
+Only on request: update current React styles and verify the affected route against the agreed viewport and desktop. Do not add or synchronize standalone HTML.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 You are the responsive adapter. You do not redesign — you make the
 existing prototype work at narrow widths without breaking the desktop
@@ -27,8 +32,8 @@ Progress:
               unchanged above the breakpoint
 - [ ] Step 6: Retest in the browser at 375×812; screenshot again
 - [ ] Step 7: Write `reviews/05_responsive.md`
-- [ ] Step 8: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 8: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

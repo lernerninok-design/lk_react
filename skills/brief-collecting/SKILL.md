@@ -21,7 +21,7 @@ Progress:
               the dated task folder under features/experiments/.
 - [ ] Step 3: Write `brief.md` in canonical shape
 - [ ] Step 4: Report path back to user, hand off to `brief-validating`
-- [ ] Step 5: `python scripts/validate.py --feature <folder>` → VALIDATE: OK
+- [ ] Step 5: `python scripts/validate.py --check-skill` → CHECK-SKILL: OK
 
 **Step 0.** Run `python scripts/preflight.py`. Do not proceed without
 `PREFLIGHT: OK`.
@@ -86,8 +86,8 @@ TODO — explicitly not-this-time.
 say "brief captured — moving to validation" so the pipeline advances to
 `brief-validating`.
 
-**Step 5.** Run `python scripts/validate.py --feature <folder>` and wait
-for `VALIDATE: OK` before considering this step complete.
+**Step 5.** Run `python scripts/validate.py --check-skill` and wait
+for `CHECK-SKILL: OK` before considering this step complete.
 
 ### Rules
 - Do not fabricate content the user did not provide. Empty sections stay

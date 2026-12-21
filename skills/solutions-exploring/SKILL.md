@@ -20,7 +20,7 @@ Progress:
 - [ ] Step 4: Write `solutions.md`
 - [ ] Step 5: Ask the user to choose
 - [ ] Step 6: Mark the chosen variant in `solutions.md`
-- [ ] Step 7: `python scripts/validate.py --feature <folder>` → VALIDATE: OK
+- [ ] Step 7: `python scripts/validate.py --check-skill` → CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

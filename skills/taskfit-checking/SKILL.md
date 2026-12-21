@@ -22,8 +22,8 @@ Progress:
 - [ ] Step 5: If any FAIL — surface a short remediation list to the
               user; do NOT auto-fix; ask whether to re-enter
               `prototype-building`
-- [ ] Step 6: `python scripts/validate.py --feature <folder>` →
-              VALIDATE: OK
+- [ ] Step 6: `python scripts/validate.py --check-skill` →
+              CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 

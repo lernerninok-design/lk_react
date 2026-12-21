@@ -6,6 +6,11 @@ metadata:
   tags: [pipeline, frontend, audit]
 ---
 
+### LK React (takes precedence)
+Audit the actual React route and affected modules only on explicit request. Record evidence and reviewed version; do not edit the candidate or require a matching standalone HTML snapshot.
+Follow [React verification](../../knowledge/frontend-review.md#react-verification).
+The standalone HTML commands below are historical. Run a relevant skill preflight or structural check as needed, but do not treat it as product verification.
+
 ### Role
 
 Review the exact HTML delivered by `frontend-building`. Find only major defects

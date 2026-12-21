@@ -1,10 +1,10 @@
 # Version control and publication
-- This policy applies to lernerninok-design/0_lkac. Verify the repository with
+- This policy applies to lernerninok-design/lk_react. Verify the repository with
   git remote get-url origin without changing it. Select the exact repository
   and publication branch explicitly before publishing.
 - **Default: product work → local and remote main.** Build all ordinary
   product pages, layouts from a reference, fixes and refinements in the local
-  `main` checkout and publish to `main` in `lernerninok-design/0_lkac` after
+  `main` checkout and publish to `main` in `lernerninok-design/lk_react` after
   approval. Do not create a branch or PR for ordinary product work. A new page,
   dated folder or internal variant does not make a hypothesis. If a task starts
   in an older feature checkout, safely align the local checkout with `main`
@@ -23,7 +23,7 @@
   Save and validate working files without requiring staging or a local
   commit. If unrelated local edits make switching branches unsafe, do not
   switch or move them silently. Keep the approved diff isolated.
-- Before every publication, pass the final validation gates and show the
+- Before React publication, follow [React verification](frontend-review.md#react-verification) and show the
   exact repository, branch and selected diff. With explicit approval,
   commit only those files to that target. Use the GitHub plugin by default;
   a user request to commit and push local changes authorizes local Git.

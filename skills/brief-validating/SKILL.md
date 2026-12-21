@@ -21,7 +21,7 @@ Progress:
 - [ ] Step 4: Merge answers back into `brief.md`
 - [ ] Step 5: Ask user for explicit "ok" to close the stage
 - [ ] Step 6: Mark `Status: brief-validated`
-- [ ] Step 7: `python scripts/validate.py --feature <folder>` → VALIDATE: OK
+- [ ] Step 7: `python scripts/validate.py --check-skill` → CHECK-SKILL: OK
 
 **Step 0.** Preflight gate.
 
@@ -53,7 +53,7 @@ proceed on ambiguous replies.
   - `Status: brief-validated`
   - `Validated: YYYY-MM-DD`
 
-**Step 7.** Run the validator and wait for `VALIDATE: OK`.
+**Step 7.** Run the validator and wait for `CHECK-SKILL: OK`.
 
 ### Rules
 - Do not proceed past Step 5 without an explicit affirmative from the
